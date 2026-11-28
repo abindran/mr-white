@@ -1,5 +1,5 @@
 ---
-status: Draft
+status: Ready
 supersedes: []
 ---
 
@@ -411,8 +411,8 @@ step.
 
 ### `REQ-HRN-014`. Deterministic web export
 
-The system shall produce a web export whose bytes depend only on the
-commit and the pinned toolchain.
+The system shall produce a web export that does not change between
+builds of the same commit.
 
 IF two clean exports of the same commit, built in directories at
 different paths on the same operating system with the same toolchain,
@@ -446,11 +446,12 @@ in CI.
 
 ### `REQ-HRN-016`. Native builds on demand
 
-WHEN the owner runs the native build command for a target, which the
-repository README documents, the system shall produce a build of the shell app with the build tool
-in the tech stack. For Android, the build is a package that installs
-on an Android device or emulator. For iOS, the build is one that
-installs on a registered iOS device or on the iOS simulator.
+WHEN the owner runs the native build command for a target, the system
+shall produce a build of the shell app with the build tool in the tech
+stack. The repository README documents the command. For Android, the
+build is a package that installs on an Android device or emulator. For
+iOS, the build is one that installs on a registered iOS device or on
+the iOS simulator.
 
 The system shall not hold a signing credential in CI.
 

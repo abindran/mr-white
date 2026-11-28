@@ -95,9 +95,8 @@ section Open questions.
 - MUST use eslint-plugin-jest 29.17.2 and
   eslint-plugin-testing-library 7.16.3 on test files, each on its
   strictest config.
-- MUST use `@eslint-community/eslint-plugin-eslint-comments` 4.8.1 so
-  a disable needs a description and unlimited disables fail.
-- MUST set `linterOptions.reportUnusedDisableDirectives` to `error`.
+- MUST set `linterOptions.noInlineConfig` to true. NEVER disable a
+  rule with a comment.
 - MUST use globals 17.14.0.
 - MUST pass `--max-warnings 0`.
 - MUST use eslint-plugin-jsdoc 65.6.0 to require a summary, `@param`,
