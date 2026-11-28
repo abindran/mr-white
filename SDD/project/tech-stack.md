@@ -140,10 +140,11 @@ section Open questions.
 
 ## CI and host
 
-- GitHub Actions MUST run on every pull request: install, ESLint,
-  markdownlint, `prettier --check`, `tsc --noEmit`, unit tests with
-  coverage, Playwright, the traceability check, TypeDoc, and the web
-  export.
+- GitHub Actions MUST run on every pull request: frozen install, the
+  install check, ESLint, markdownlint, `prettier --check`,
+  `tsc --noEmit`, unit tests with coverage, Playwright, the
+  traceability check, TypeDoc, the web export, and the determinism
+  check of the web export.
 - Each action MUST be pinned by full commit SHA. The proposed actions
   are `actions/checkout` v7.0.1, `actions/setup-node` v7.1.0,
   `pnpm/action-setup` v6.1.1, and `actions/upload-artifact` v7.0.2.
