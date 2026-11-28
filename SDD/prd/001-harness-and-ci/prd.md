@@ -69,6 +69,8 @@ This PRD does not restate them. Terms are in
 - `REQ-HRN-014` added. The web export is byte-identical across builds.
 - `REQ-HRN-015` added. `main` deploys to the web host after merge.
 - `REQ-HRN-016` added. Installable Android and iOS builds on demand.
+- `REQ-HRN-017` added. One documented local command per check, and
+  one command for all of them.
 
 Status, shipped specs, and append-only PRDs:
 [workflow](../../_shared/workflow.md).
@@ -79,9 +81,9 @@ Follow [requirements format](../../_shared/requirements-format.md).
 The area token is `HRN`. The feature does not change shipped behavior,
 so `supersedes` is empty.
 
-An ID is listed by a PRD or a spec when it appears as a heading
-`### REQ-<AREA>-<NNN>` under that document's Requirements section. An
-ID that a PRD marks `removed` in Changes has no such heading.
+An ID is listed by a PRD or a spec when a heading under that
+document's Requirements section begins with ``### `REQ-<AREA>-<NNN>` ``.
+An ID that a PRD marks `removed` in Changes has no such heading.
 
 ### `REQ-HRN-001`. Shell app on three targets
 
@@ -124,6 +126,9 @@ the install check shall fail and name it.
 - Given a runtime version that differs from the pin,
   When the install check runs,
   Then it exits non-zero and names the runtime.
+- Given a package manager version that differs from the pin,
+  When the install check runs,
+  Then it exits non-zero and names the package manager.
 
 ### `REQ-HRN-003`. Strict type checking
 
@@ -168,6 +173,12 @@ or `@returns`, THEN lint shall fail.
 - Given a file that the formatter would change,
   When the format check runs,
   Then it exits non-zero.
+- Given a Markdown file that breaks a Markdown lint rule,
+  When lint runs,
+  Then it exits non-zero and names the file.
+- Given an exported function with a complete TSDoc comment,
+  When lint runs,
+  Then it reports no comment finding.
 
 ### `REQ-HRN-005`. Pre-commit hook
 
@@ -195,6 +206,9 @@ fail and name the file.
 - Given a source file with a branch no test reaches,
   When the unit tests run with coverage,
   Then the run exits non-zero and names the file.
+- Given a source file under `src/` that no test imports,
+  When the unit tests run with coverage,
+  Then the run exits non-zero and names the file.
 - Given tests that reach every line, branch, function, and statement,
   When the unit tests run with coverage,
   Then the run passes.
@@ -216,8 +230,14 @@ export.
 
 ### `REQ-HRN-008`. Traceability of tests
 
-The system shall provide a traceability check. Follow
-[traceability](../../_shared/traceability.md).
+The system shall provide a traceability check that implements the
+rules in [traceability](../../_shared/traceability.md).
+
+A test is a test case in any file that a test runner in the tech stack
+loads. A test references a requirement ID when its name carries
+`[REQ-...]` or it carries the tag `@REQ-...`. An ID is checked against
+the live sources of every feature, whether or not that feature is
+checked in the run.
 
 IF a live requirement of a checked feature has no test tagged with its
 ID, THEN the system shall fail the check and name the ID.
@@ -253,9 +273,9 @@ from its spec.
 An ID is live when the live source lists it, and retired when it does
 not. A superseded spec is not a live source. WHEN a later feature is
 `Delivered` and its PRD `supersedes` another, the system shall drop
-the other spec from the live set. A feature that supersedes another
-MUST restate in its own spec every unchanged ID it keeps. An ID that
-no live spec lists is retired.
+the other spec from the live set. A test for an ID that only the
+dropped spec lists therefore fails the check, so the superseding spec
+has to list every unchanged ID it keeps.
 
 - Given a feature that is `Approved` and a PRD that lists an ID,
   When the check runs,
@@ -268,6 +288,9 @@ no live spec lists is retired.
   `Delivered` feature,
   When the check runs,
   Then the superseded spec adds no live ID.
+- Given a test for an ID that only the superseded spec lists,
+  When the check runs,
+  Then it fails and names the test and the ID.
 
 ### `REQ-HRN-010`. Features a run checks
 
@@ -285,7 +308,8 @@ its spec directory is not in the diff.
 
 IF the diff changes an implementation file, several features are not
 `Delivered`, and the spec directory of one of them is not in the
-diff, THEN the system shall fail the check and name that feature.
+diff, THEN the system shall fail the check and name every such
+feature.
 
 IF the diff changes no implementation file, THEN the system shall
 check only the `Delivered` features, and a missing test for one of
@@ -318,6 +342,9 @@ IF a feature PRD has no `SDD/specs/<feature>/status.md`, or a
 IF the `status` in a feature status file differs from the `status` of
 its PRD, THEN the system shall fail the check and name the feature.
 
+IF a `status` value is not `Draft`, `Ready`, `Approved`, or
+`Delivered`, THEN the system shall fail the check and name the file.
+
 IF a feature `status` is `Delivered` and its spec is missing, THEN the
 system shall fail the check. WHILE a feature `status` is not
 `Delivered`, a missing spec shall not fail the check.
@@ -325,6 +352,15 @@ system shall fail the check. WHILE a feature `status` is not
 IF `SDD/decisions/` or an ADR is missing, THEN the system shall not
 fail the check for that reason.
 
+- Given a missing `SDD/project/tech-stack.md`,
+  When the check runs,
+  Then it fails and names the file.
+- Given a feature PRD with no status file,
+  When the check runs,
+  Then it fails and names the feature.
+- Given a PRD with `status: Done`,
+  When the check runs,
+  Then it fails and names the file.
 - Given a PRD with `status: Approved` and a status file with
   `status: Ready`,
   When the check runs,
@@ -353,10 +389,10 @@ IF the generator reports a warning, THEN the generation shall fail.
 
 ### `REQ-HRN-013`. CI on every pull request
 
-The system shall provide a CI workflow that runs, on each pull
-request, every check required by `REQ-HRN-002` through `REQ-HRN-012`
-and by `REQ-HRN-014`, and the steps the CI section of the tech stack
-names.
+WHEN a pull request is opened or updated, the system shall run a CI
+workflow that runs every check required by `REQ-HRN-002` through
+`REQ-HRN-004`, `REQ-HRN-006` through `REQ-HRN-012`, and `REQ-HRN-014`,
+and the steps the CI section of the tech stack names.
 
 IF any check fails, THEN the workflow shall fail.
 
@@ -379,14 +415,15 @@ The system shall produce a web export whose bytes depend only on the
 commit and the pinned toolchain.
 
 IF two clean exports of the same commit, built in directories at
-different paths, differ in any byte, THEN the determinism check shall
-fail and name the differing files.
+different paths on the same operating system with the same toolchain,
+differ in the set of files or in any byte, THEN the determinism check
+shall fail and name the differing files.
 
 - Given one commit,
   When the export runs twice, once in each of two clean directories at
   different paths,
   Then the hashes of every output file match.
-- Given two exports that differ in one file,
+- Given two exports that differ in one file, or in the set of files,
   When the determinism check compares them,
   Then it exits non-zero and names that file.
 
@@ -396,27 +433,30 @@ WHEN a pull request merges into `main`, the system shall deploy the
 web export of `main` to the host in the tech stack, through the
 owner's connection on that host.
 
-CI shall not deploy and shall not hold a host secret.
+The system shall not deploy from CI and shall not hold a host secret
+in CI.
 
 - Given a merge into `main`,
   When the host's build finishes,
   Then the production website shows the shell heading.
 - Given the workflow files in the repository,
   When the no-secret test scans them,
-  Then none has a deploy step or a host secret reference.
+  Then none has a step that deploys, and none references a secret
+  other than the built-in GitHub token.
 
 ### `REQ-HRN-016`. Native builds on demand
 
-WHEN the owner runs the documented native build command for a target,
-the system shall produce a build of the shell app with the build tool
+WHEN the owner runs the native build command for a target, which the
+repository README documents, the system shall produce a build of the shell app with the build tool
 in the tech stack. For Android, the build is a package that installs
 on an Android device or emulator. For iOS, the build is one that
 installs on a registered iOS device or on the iOS simulator.
 
-CI shall not hold a signing credential.
+The system shall not hold a signing credential in CI.
 
-IF a credential the build needs is missing, THEN the build command
-shall fail and name the credential.
+The build command shall check the credentials first. IF a credential
+the build needs is missing, THEN the build command shall fail and name
+the credential.
 
 - Given the owner's store accounts and credentials (the Google Play,
   Apple Developer, and build tool account steps below),
@@ -430,15 +470,47 @@ shall fail and name the credential.
   Then it exits non-zero and names the missing credential.
 - Given the workflow files in the repository,
   When the no-secret test scans them,
-  Then none references a signing credential.
+  Then none runs the native build command and none references a secret
+  other than the built-in GitHub token.
+
+### `REQ-HRN-017`. Local commands
+
+The system shall provide one command for each of lint, the format
+check, the type check, the unit tests, the end-to-end tests, the
+traceability check, docs generation, the web export, the install
+check, and the determinism check, and one command that runs all of
+them. The repository README shall document them.
+
+The CI workflow shall run the same commands.
+
+IF any check in the all-checks command fails, THEN that command shall
+exit non-zero.
+
+- Given a clean checkout,
+  When the all-checks command runs,
+  Then it runs every check and exits zero when every check passes.
+- Given a lint error,
+  When the all-checks command runs,
+  Then it exits non-zero.
+- Given the workflow file,
+  When the workflow test parses it,
+  Then every check step runs a command that the README documents.
 
 ### Owner-dependent scenarios
 
-The scenarios of `REQ-HRN-015` that need the host, and of
-`REQ-HRN-016` that need store accounts and credentials, cannot run
-before the owner completes the matching owner-only steps. The status
-Validation table records them as `unavailable` until then. Every other
-scenario in this PRD has an automated test.
+These scenarios cannot run before the owner completes the matching
+owner-only steps:
+
+- `REQ-HRN-001`, second scenario: needs the store accounts and
+  credentials.
+- `REQ-HRN-013`, first and third scenarios: need GitHub Actions
+  enabled.
+- `REQ-HRN-015`, first scenario: needs the host.
+- `REQ-HRN-016`, first and second scenarios: need the store accounts
+  and credentials.
+
+The status Validation table records each as `unavailable` until then.
+Every other scenario in this PRD has an automated test.
 
 ## Out of scope
 
@@ -450,7 +522,7 @@ scenario in this PRD has an automated test.
 
 ## Owner-only steps
 
-The agent MUST list these in the Summary section of the pull request
+The agent MUST list these in the Summary section of each pull request
 of this feature and NEVER work around them. The agent cannot perform
 them.
 
@@ -469,13 +541,12 @@ them.
 6. Google Play Console account. Create and hold it. Set the Android
    application identifier. Hold the Android signing credentials.
 7. Apple Developer Program account. Create and hold it. Set the iOS
-   bundle identifier. Hold the iOS signing credentials and App Store
-   Connect access.
+   bundle identifier. Hold the iOS signing credentials.
 8. Build tool account. Create the account and project that the native
    build tool in the tech stack needs, and log in on the machine that
    runs a native build.
-9. Secrets. Create and store every secret that CI or the host needs.
-   The agent never holds one.
+9. Secrets. Create and store any secret the host or the native build
+   tool needs. CI holds none, and the agent never holds one.
 10. Choose the license.
 11. Review and merge every pull request.
 
@@ -523,6 +594,12 @@ the status file under Inputs.
     release. None is added until you do.
 12. **Implementation file.** `REQ-HRN-010` counts any changed file
     outside `SDD/` as implementation, except Markdown files and
-    `LICENSE`. The handover counts any file outside `SDD/`.
-    Recommendation: keep the exception, so a README edit does not
-    demand tests.
+    `LICENSE`. The owner's earlier project counted any file outside
+    `SDD/`. Recommendation: keep the exception, so a README edit does
+    not demand tests.
+13. **Strictness of `REQ-HRN-010`.** With several features that are
+    not `Delivered`, an implementation diff fails unless every one of
+    their spec directories is in the diff. The owner's earlier project
+    had this rule. It can block unrelated work while several features
+    are in flight. Recommendation: keep it, and relax it only if it
+    blocks work in practice.

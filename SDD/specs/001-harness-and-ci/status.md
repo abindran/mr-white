@@ -47,5 +47,9 @@ Each check is one of `local`, `CI`, `unavailable`, or `not applicable`.
 | End-to-end tests | `not applicable` |
 | Traceability check | `unavailable` |
 | CI | `unavailable` |
+| `REQ-HRN-001` Android and iOS build scenario | `unavailable` |
+| `REQ-HRN-013` CI run scenarios | `unavailable` |
+| `REQ-HRN-015` production deploy scenario | `unavailable` |
+| `REQ-HRN-016` native build scenarios | `unavailable` |
 
 NEVER record a check as passed that did not run.
