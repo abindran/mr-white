@@ -88,9 +88,9 @@ An ID that a PRD marks `removed` in Changes has no such heading.
 ### `REQ-HRN-001`. Shell app on three targets
 
 The system shall provide a shell app with one screen that shows the
-text "Mr. White" as its title and no game content, built from one
-codebase for the web, Android, and iOS targets, with the display name
-"Mr. White".
+text "Mr. White" as its on-screen title and no game content, built
+from one codebase for the web, Android, and iOS targets. The app
+display name and the web page title shall be "Mr. White".
 
 The Android application identifier and the iOS bundle identifier shall
 both be `org.uyil.mrwhite`. The minimum Android and iOS versions shall
@@ -98,15 +98,17 @@ be the minimums named in the tech stack.
 
 - Given a clean checkout with dependencies installed,
   When the web build runs,
-  Then opening the result shows the text "Mr. White" as the title.
+  Then opening the result shows the text "Mr. White" as the on-screen
+  title.
 - Given the project's Android and iOS configuration files,
   When the configuration test reads them,
-  Then both identifiers equal `org.uyil.mrwhite`, and the minimum
-  Android and iOS versions equal those in the tech stack.
+  Then both identifiers equal `org.uyil.mrwhite`, the display name and
+  the web page title equal "Mr. White", and the minimum Android and iOS
+  versions equal those in the tech stack.
 - Given the same checkout and the owner's credentials,
   When the Android build and the iOS build run
   ([`REQ-HRN-016`](#req-hrn-016-native-builds-on-demand)),
-  Then each build opens to the same title.
+  Then each build opens to the same on-screen title.
 
 ### `REQ-HRN-002`. Deterministic installs
 
@@ -201,6 +203,9 @@ lint or the comment check shall fail.
 - Given a Markdown file that breaks a Markdown lint rule,
   When lint runs,
   Then it exits non-zero and names the file.
+- Given a public function whose doc comment has no summary line,
+  When the comment check runs,
+  Then it exits non-zero and names the function.
 - Given a public function with a complete doc comment,
   When the comment check runs,
   Then it reports no finding.
@@ -228,7 +233,7 @@ file under `lib/`.
 IF coverage of a file is below the threshold, THEN the test run shall
 fail and name the file.
 
-- Given a source file with an executable line that no test reaches,
+- Given a source file whose line coverage is below the threshold,
   When the unit tests run with coverage,
   Then the run exits non-zero and names the file.
 - Given a source file under `lib/` that no test imports and that
@@ -346,8 +351,8 @@ check only the `Delivered` features, and a missing test for one of
 them shall fail the check. A missing test for a feature that is not
 `Delivered` shall not fail that diff.
 
-- Given a diff that changes a file under `lib/` and one feature that
-  is `Approved`,
+- Given a diff that changes a file under `lib/`, one feature that is
+  `Approved`, and no spec directory,
   When the check runs,
   Then it checks that feature.
 - Given a diff that changes a file under `lib/`, two features that are
@@ -451,7 +456,7 @@ step.
 ### `REQ-HRN-014`. Deterministic web build
 
 The system shall produce a web build that does not change between
-builds of the same commit.
+builds of the same commit, and shall provide a determinism check.
 
 IF two clean web builds of the same commit, built in directories at
 different paths on the same operating system with the same toolchain,
@@ -479,9 +484,16 @@ owner's connection on that host.
 The system shall not deploy from CI and shall not hold a host secret
 in CI.
 
+The repository shall contain the build command that the host runs. The
+command shall install the SDK at the version in the tech stack and
+build the web app.
+
 - Given a merge into `main`,
   When the host's build finishes,
   Then the production website shows the shell title.
+- Given the build command file in the repository,
+  When the host-build test reads it,
+  Then it exists and names the SDK version that the tech stack names.
 - Given the workflow files in the repository,
   When the no-secret test scans them,
   Then none has a step that deploys, and none references a secret
@@ -520,8 +532,8 @@ the credential.
 
 ### `REQ-HRN-017`. Local commands
 
-The system shall provide one command for each of lint, the format
-check, the type check, the unit tests, the end-to-end tests, the
+The system shall provide one command for each of lint, the static
+analysis, the format check, the comment check, the unit tests, the end-to-end tests, the
 traceability check, docs generation, the web build, the install
 check, and the determinism check, and one command that runs all of
 them. The repository README shall document them.
@@ -581,10 +593,10 @@ them.
    the CI checks named in the plan to pass, block direct pushes, and
    apply the rule to administrators.
 4. Enable GitHub Actions for the repository.
-5. Hosting and deploy. Create the Cloudflare Pages project, point the
-   subdomain of `uyil.org` at it, connect this repository, set its
-   build command to the one in the repository, and set it to deploy
-   `main`.
+5. Hosting and deploy. Create the project on the host in the tech
+   stack, point the subdomain of `uyil.org` at it, connect this
+   repository, set its build command to the one in the repository, and
+   set it to deploy `main`.
 6. Google Play Console account. Create and hold it. Hold the Android
    signing credentials.
 7. Apple Developer Program account. Create and hold it. Hold the iOS
@@ -606,8 +618,8 @@ approved.
 | --- | --- |
 | Stack | Flutter (Dart), one codebase for web, Android, and iOS. [tech stack](../../project/tech-stack.md) holds the pins and is still a proposal. |
 | Language version | Moot. The earlier language-version question no longer applies. |
-| Host and domain | Cloudflare Pages, on a subdomain of `uyil.org`. The subdomain is not final. The proposal is `mrwhite.uyil.org`. |
-| Coverage | 100% accepted. |
+| Host and domain | The host named in the tech stack, on a subdomain of `uyil.org`. The subdomain is not final. The proposal is `mrwhite.uyil.org`. |
+| Coverage | The proposed threshold in the tech stack is accepted. |
 | Native end-to-end tests | Deferred until the UI is confirmed. |
 | Native builds | Android and iOS binaries only on demand, when the owner wants to try the apps or release. CI runs analysis and tests on every pull request. |
 | Determinism | Keep `REQ-HRN-014` strict. Relax it only if a tool forces it. It applies to the Flutter web build. |
@@ -615,7 +627,7 @@ approved.
 | Identifiers | Display name "Mr. White". Android application identifier and iOS bundle identifier are both `org.uyil.mrwhite`. Minimum versions are those the pinned Flutter version supports, as [tech stack](../../project/tech-stack.md) states them. |
 | Language | English only. |
 | License | MIT. The `LICENSE` file is added in the pull request that carries this change. |
-| Implementation file | Markdown files and `LICENSE` are excluded from the traceability check. |
+| Implementation file | Markdown files and `LICENSE` are not implementation files for the traceability check. |
 | Spec directories | Loosened. A change includes only the spec directory of each feature it touches. |
 
 ## Open questions
@@ -625,15 +637,15 @@ the status file under Inputs.
 
 1. **Subdomain.** The owner left the exact name open and proposed
    `mrwhite.uyil.org`. Recommendation: confirm that name.
-2. **Deploy path.** Cloudflare Pages does not include the Flutter SDK.
-   Option A: the Pages connection to this repository runs a build
-   command that installs the pinned Flutter SDK, so CI holds no host
+2. **Deploy path.** The host does not include the SDK. Option A: the
+   host's connection to this repository runs the build command in the
+   repository, which installs the pinned SDK, so CI holds no host
    secret. Option B: CI builds and uploads with an API token that you
    store as a secret, which breaks the rule that CI holds no host
    secret. Recommendation: option A.
-3. **Tooling runtime.** The linting hook and Markdown lint come from
-   npm packages, so the repository carries a Node.js version for
-   tooling only. The app does not use it. Recommendation: accept. The
+3. **Tooling runtime.** The commit hook and Markdown lint need a
+   second runtime beside the app's, so the repository carries a pinned
+   tooling runtime for tooling only. The app does not use it. Recommendation: accept. The
    alternative is no pre-commit hook and no Markdown lint, or a
    container for them.
 4. **Copyright holder.** The `LICENSE` file names `abindran`, the
