@@ -65,10 +65,13 @@ section Open questions.
   `flutter test --coverage`.
 - MUST use kiri_check 1.4.0 for property tests of game rules.
   glados 1.1.7 was last published on 2023-12-04 and is not proposed.
-- CI MUST enforce 100% of lines under `lib/`, counting every Dart
-  file under `lib/` whether or not a test imports it. A check script
-  in `tool/` reads `coverage/lcov.info` and fails below the threshold.
-  A file with no executable line is not a gap.
+- CI MUST enforce 100% of executable lines in each file under `lib/`,
+  counting every Dart file under `lib/` whether or not a test imports
+  it. A check script in `tool/` reads `coverage/lcov.info` and fails
+  below the threshold. A file with no executable line is not a gap.
+- Branch coverage is not enforced. The default coverage output is
+  line data. The Plan gate may add branch data if Flutter 3.50.1
+  provides it.
 - MUST use `integration_test` from the Flutter SDK with
   `flutter drive` for web end-to-end tests, against a release web
   build.
@@ -76,8 +79,7 @@ section Open questions.
   ChromeDriver 158.0.8127.88.
 - A test name MUST carry `[REQ-...]`, for unit, widget, property, and
   end-to-end tests alike. Follow
-  [traceability](../_shared/traceability.md). The Playwright tag
-  named there does not apply, because this stack has no Playwright.
+  [traceability](../_shared/traceability.md).
 - Android and iOS end-to-end tests are NOT in this stack. The owner
   defers them until the UI is confirmed.
 
@@ -158,6 +160,11 @@ section Open questions.
   `uyil.org`. The proposed name is `mrwhite.uyil.org`. The owner's
   connection on that host MUST deploy `main` after merge. CI does not
   deploy. The subdomain and the deploy path are open owner decisions.
+- The proposed deploy path is a build command, kept in the repository,
+  that installs Flutter 3.50.1 and builds the web app on the host's
+  build service.
+- Chrome for Testing, ChromeDriver, and `dart doc` on a Flutter
+  package are re-checked at the Plan gate.
 
 ## License
 

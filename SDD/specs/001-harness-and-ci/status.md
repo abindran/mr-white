@@ -97,8 +97,8 @@ Nits left open for the Spec or the tech stack gate:
 
 After review 3, the author made two wording edits with no change in
 meaning: REQ-HRN-014 (claim reworded to match the check) and
-REQ-HRN-016 (sentence order). The tech stack also dropped the
-eslint-comments plugin for `noInlineConfig`. These were not
+REQ-HRN-016 (sentence order). The tech stack also dropped a
+lint-comment plugin for a no-inline-config setting. These were not
 re-reviewed.
 
 ## Validation

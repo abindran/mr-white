@@ -12,7 +12,7 @@ Feature `001`. Status record:
 
 Mr. White is a pass-and-play party game that ships as a website, an
 Android app, and an iOS app. The repository has no toolchain, no
-tests, no CI, and no deploy path. The owner's rule is that no
+tests, no CI, and no deploy path. The project rule is that no
 application feature is built before a harness exists that enforces
 deterministic output, strict lint with zero warnings, tests tied to
 requirements, and a CI gate. Without it, the first game feature has no
@@ -228,14 +228,14 @@ file under `lib/`.
 IF coverage of a file is below the threshold, THEN the test run shall
 fail and name the file.
 
-- Given a source file with a branch no test reaches,
+- Given a source file with an executable line that no test reaches,
   When the unit tests run with coverage,
   Then the run exits non-zero and names the file.
 - Given a source file under `lib/` that no test imports and that
   has executable lines,
   When the unit tests run with coverage,
   Then the run exits non-zero and names the file.
-- Given tests that reach every line, branch, function, and statement,
+- Given tests that reach every executable line,
   When the unit tests run with coverage,
   Then the run passes.
 
@@ -254,6 +254,9 @@ fail and name it.
 - Given a browser version that differs from its pin,
   When the end-to-end run starts,
   Then it exits non-zero and names the browser.
+- Given a driver version that differs from its pin,
+  When the end-to-end run starts,
+  Then it exits non-zero and names the driver.
 
 ### `REQ-HRN-008`. Traceability of tests
 
@@ -262,7 +265,7 @@ rules in [traceability](../../_shared/traceability.md).
 
 A test is a test case in any file that a test runner in the tech stack
 loads. A test references a requirement ID when its name carries
-`[REQ-...]` or it carries the tag `@REQ-...`. An ID is checked against
+`[REQ-...]`. An ID is checked against
 the live sources of every feature, whether or not that feature is
 checked in the run.
 
@@ -279,7 +282,7 @@ shall fail the check and name the test and the ID.
   When the check runs on a diff that changes an implementation file
   (defined in [`REQ-HRN-010`](#req-hrn-010-features-a-run-checks)),
   Then it fails and names the requirement.
-- Given a test with no `[REQ-...]` or `@REQ-...` tag,
+- Given a test with no `[REQ-...]` in its name,
   When the check runs,
   Then it fails and names the test.
 - Given a test tagged with a retired ID,
@@ -325,9 +328,10 @@ The diff of a run is the pull request head against its merge base with
 `main`. A changed file is an implementation file unless it is under
 `SDD/`, is a Markdown file, or is the `LICENSE` file.
 
-A change includes only the spec directory of each feature it touches.
-The check shall not require the spec directory of a feature that the
-change does not touch.
+A diff touches a feature when the `SDD/specs/<feature>/` directory of
+that feature is in the diff. The system shall not fail the check
+because the spec directory of a feature that the diff does not touch
+is absent from the diff.
 
 IF the diff changes an implementation file, THEN the system shall check
 every `Delivered` feature, and every feature that is not `Delivered`
@@ -350,6 +354,9 @@ them shall fail the check. A missing test for a feature that is not
   not `Delivered`, and the spec directory of only one of them,
   When the check runs,
   Then it checks that one feature, and it does not fail for the other.
+- Given a diff that changes only `LICENSE` and Markdown files,
+  When the check runs,
+  Then it treats the diff as having no implementation change.
 - Given a diff that changes only a PRD under `SDD/` and a feature that
   is `Draft`,
   When the check runs,
@@ -385,6 +392,9 @@ fail the check for that reason.
   When the check runs,
   Then it fails and names the file.
 - Given a feature PRD with no status file,
+  When the check runs,
+  Then it fails and names the feature.
+- Given a status file with no PRD,
   When the check runs,
   Then it fails and names the feature.
 - Given a PRD with `status: Done`,
@@ -536,7 +546,7 @@ exit non-zero.
 These scenarios cannot run before the owner completes the matching
 owner-only steps:
 
-- `REQ-HRN-001`, second scenario: needs the store accounts and
+- `REQ-HRN-001`, third scenario: needs the store accounts and
   credentials.
 - `REQ-HRN-013`, first and third scenarios: need GitHub Actions
   enabled.
@@ -572,8 +582,9 @@ them.
    apply the rule to administrators.
 4. Enable GitHub Actions for the repository.
 5. Hosting and deploy. Create the Cloudflare Pages project, point the
-   subdomain of `uyil.org` at it, connect this repository, and set it
-   to deploy `main`.
+   subdomain of `uyil.org` at it, connect this repository, set its
+   build command to the one in the repository, and set it to deploy
+   `main`.
 6. Google Play Console account. Create and hold it. Hold the Android
    signing credentials.
 7. Apple Developer Program account. Create and hold it. Hold the iOS
@@ -587,25 +598,25 @@ them.
 ## Decisions
 
 Recorded on 2026-11-29. They answer the open questions of the first
-draft. The owner's words are quoted in the status file, section
-Inputs. The numbers below are the question numbers of that draft.
-These are decisions, not approvals. The PRD is not approved.
+draft of this PRD. The owner's words are quoted in the status file,
+section Inputs. These are decisions, not approvals. The PRD is not
+approved.
 
-| Question | Decision |
+| Topic | Decision |
 | --- | --- |
-| 1. Stack | Flutter (Dart), one codebase for web, Android, and iOS. [tech stack](../../project/tech-stack.md) holds the pins and is still a proposal. |
-| 2. Language version | Moot. The TypeScript question no longer applies. |
-| 3. Host and domain | Cloudflare Pages, on a subdomain of `uyil.org`. The subdomain is not final. The proposal is `mrwhite.uyil.org`. |
-| 4. Coverage | 100% accepted. |
-| 5. Native end-to-end tests | Deferred until the UI is confirmed. |
-| 6. Native builds | Android and iOS binaries only on demand, when the owner wants to try the apps or release. CI runs analysis and tests on every pull request. |
-| 7. Determinism | Keep `REQ-HRN-014` strict. Relax it only if a tool forces it. It applies to the Flutter web build. |
-| 8. Constitution | Keep the three added principles, worded for Flutter and Dart. |
-| 9. Identifiers | Display name "Mr. White". Android application identifier and iOS bundle identifier are both `org.uyil.mrwhite`. Minimum versions are those Flutter 3.50.1 supports: Android API level 24, iOS 15, and for the web Chrome, Edge, and Firefox latest 2 versions and Safari 15.6 and newer. |
-| 10. Language | English only. |
-| 11. License | MIT. The `LICENSE` file is added in the pull request that carries this change. |
-| 12. Implementation file | Markdown files and `LICENSE` are excluded from the traceability check. |
-| 13. Spec directories | Loosened. A change includes only the spec directory of each feature it touches. |
+| Stack | Flutter (Dart), one codebase for web, Android, and iOS. [tech stack](../../project/tech-stack.md) holds the pins and is still a proposal. |
+| Language version | Moot. The earlier language-version question no longer applies. |
+| Host and domain | Cloudflare Pages, on a subdomain of `uyil.org`. The subdomain is not final. The proposal is `mrwhite.uyil.org`. |
+| Coverage | 100% accepted. |
+| Native end-to-end tests | Deferred until the UI is confirmed. |
+| Native builds | Android and iOS binaries only on demand, when the owner wants to try the apps or release. CI runs analysis and tests on every pull request. |
+| Determinism | Keep `REQ-HRN-014` strict. Relax it only if a tool forces it. It applies to the Flutter web build. |
+| Constitution | Keep the three added principles, worded for Flutter and Dart. |
+| Identifiers | Display name "Mr. White". Android application identifier and iOS bundle identifier are both `org.uyil.mrwhite`. Minimum versions are those the pinned Flutter version supports, as [tech stack](../../project/tech-stack.md) states them. |
+| Language | English only. |
+| License | MIT. The `LICENSE` file is added in the pull request that carries this change. |
+| Implementation file | Markdown files and `LICENSE` are excluded from the traceability check. |
+| Spec directories | Loosened. A change includes only the spec directory of each feature it touches. |
 
 ## Open questions
 
