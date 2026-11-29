@@ -101,6 +101,53 @@ REQ-HRN-016 (sentence order). The tech stack also dropped a
 lint-comment plugin for a no-inline-config setting. These were not
 re-reviewed.
 
+### 2026-11-29, review 4
+
+Scope: the PRD after the owner's decisions. The stack changed to
+Flutter and the Decisions section was added. Reviews 1 to 3 covered
+the earlier text. Blockers: 0. Should-fix: 4. Nit: 10.
+Verdict: `Changes needed`. Should-fix findings:
+
+- `traceability.md:4` named a Playwright tag the new stack does not
+  use.
+- `prd.md:538-540` The owner-dependent list pointed at the wrong
+  `REQ-HRN-001` scenario.
+- `prd.md:222-240` Coverage scenarios named branches, but the stack
+  enforces lines.
+- `prd.md:326-330` The first paragraph of `REQ-HRN-010` was not EARS.
+
+All fixed. `SDD/_shared/traceability.md` line 4 now reads "An
+end-to-end test carries `[REQ-...]` in its name."
+
+### 2026-11-29, review 5
+
+Blockers: 0. Should-fix: 4. Nit: 14. Verdict: `Changes needed`.
+Should-fix findings:
+
+- `prd.md:490-500` No requirement made the repository hold the host
+  build command.
+- `prd.md:523-529` `REQ-HRN-017` omitted the comment check and mixed
+  "type check" with "static analysis".
+- `prd.md:90-104` The display name and web page title had no scenario.
+- `prd.md:584-638` The PRD restated tool and host names.
+
+All fixed.
+
+### 2026-11-29, review 6
+
+Blockers: 0. Should-fix: 0. Nit: 9. Verdict: `Pass`.
+Nits left open for the Spec gate:
+
+- The hook's checks are not listed in `REQ-HRN-005`.
+- The scope of the comment ban by file type is not stated.
+- The merge base is undefined when `main` is absent locally.
+- The credentials each native target needs are not listed.
+- The host build command is not tied to the web build command.
+
+After review 6, the author reworded one sentence of `REQ-HRN-016`
+("shall document") and rewrapped three lines. These were not
+re-reviewed.
+
 ## Validation
 
 Each check is one of `local`, `CI`, `unavailable`, or `not applicable`.
