@@ -1,0 +1,111 @@
+---
+status: Ready
+---
+
+# Status
+
+File: `SDD/specs/001-harness-and-ci/status.md`.
+
+Feature: `001` Harness and CI.
+PRD: [prd](../../prd/001-harness-and-ci/prd.md).
+
+`status` values and transitions: [workflow](../../_shared/workflow.md).
+
+## Phase
+
+Current phase: `PRD` (reviewed, `Pass`, waiting for the owner's approval)
+
+## Inputs
+
+Owner decisions that are not gate approvals. Quotes only.
+
+| Date | Source | Owner's words |
+| --- | --- | --- |
+| 2026-11-28 | Bootstrap request | a pass-and-play party game (based on the party game Undercover) on ONE device passed around a table |
+| 2026-11-28 | Bootstrap request | shipped as a website, an Android app and an iOS app |
+| 2026-11-28 | Bootstrap request | Online multiplayer is out of scope. |
+
+## Approvals
+
+| Date | Gate | Owner's words |
+| --- | --- | --- |
+
+No approval is recorded.
+
+## Findings
+
+Each review ran in a fresh context (a subagent). The reviewer received
+file paths only, never the author's summary.
+Artifact: `SDD/prd/001-harness-and-ci/prd.md`.
+
+### 2026-11-28, review 1
+
+Blockers: 0. Should-fix: 15. Nit: 6. Verdict: `Changes needed`.
+Main Should-fix findings:
+
+- `prd.md:151,186,417` Tool names restated in the PRD.
+- `prd.md:183-194` REQ-HRN-007 and REQ-HRN-016 had a scenario with no
+  matching rule.
+- `prd.md:96-112` REQ-HRN-002 install check was undefined.
+- `prd.md:247-277` REQ-HRN-010 had no diff base and no definition of
+  an implementation file.
+- `prd.md:320-333` CI scope did not match the requirements it covers.
+
+All fixed in the PRD.
+
+### 2026-11-28, review 2
+
+Blockers: 0. Should-fix: 14. Nit: 8. Verdict: `Changes needed`.
+Main Should-fix findings:
+
+- `prd.md:82` The ID heading pattern did not match the real headings.
+- `prd.md:257-258` A sentence about retired IDs contradicted the
+  `Approved` scenario.
+- `prd.md:34-35` The local-run goal had no requirement.
+- `prd.md:435-441` The owner-dependent scenario list was incomplete.
+- `prd.md:310-337` REQ-HRN-011 had no rule for an invalid `status`
+  value.
+
+All fixed in the PRD. Added `REQ-HRN-017`. Added Validation rows.
+
+### 2026-11-28, review 3
+
+Blockers: 0. Should-fix: 0. Nit: 19. Verdict: `Pass`.
+Nits left open for the Spec or the tech stack gate:
+
+- Hook installation and `--no-verify` are not stated.
+- The scope of the type check and of `@param` and `@returns` is not
+  listed.
+- The credentials each native target needs are not listed.
+- The merge base is undefined when `main` is absent locally.
+- The mechanical definition of a deploy step and of an ignored failure
+  is left to the Spec.
+- `SDD/_shared/traceability.md` says the CI check is not built. The
+  Deliver gate of this feature updates it.
+
+After review 3, the author made two wording edits with no change in
+meaning: REQ-HRN-014 (claim reworded to match the check) and
+REQ-HRN-016 (sentence order). The tech stack also dropped the
+eslint-comments plugin for `noInlineConfig`. These were not
+re-reviewed.
+
+## Validation
+
+Each check is one of `local`, `CI`, `unavailable`, or `not applicable`.
+
+| Check | Record |
+| --- | --- |
+| PRD review, fresh context | `local` |
+| Relative link check of the Markdown files | `local` |
+| Lint | `not applicable` |
+| Type check | `not applicable` |
+| Unit tests | `not applicable` |
+| End-to-end tests | `not applicable` |
+| Traceability check | `unavailable` |
+| CI | `unavailable` |
+| `REQ-HRN-001` Android and iOS build scenario | `unavailable` |
+| `REQ-HRN-013` CI run scenarios | `unavailable` |
+| `REQ-HRN-015` production deploy scenario | `unavailable` |
+| `REQ-HRN-016` native build scenarios | `unavailable` |
+
+NEVER record a check as passed that did not run.
