@@ -503,10 +503,10 @@ build the web app.
 
 WHEN the owner runs the native build command for a target, the system
 shall produce a build of the shell app with the build commands in the
-tech stack. The repository README documents the command. For Android, the
-build is a package that installs on an Android device or emulator. For
-iOS, the build is one that installs on a registered iOS device or on
-the iOS simulator.
+tech stack. The repository README shall document the command. For
+Android, the build is a package that installs on an Android device or
+emulator. For iOS, the build is one that installs on a registered iOS
+device or on the iOS simulator.
 
 The system shall not hold a signing credential in CI and shall not
 run a native build in CI.
@@ -533,7 +533,8 @@ the credential.
 ### `REQ-HRN-017`. Local commands
 
 The system shall provide one command for each of lint, the static
-analysis, the format check, the comment check, the unit tests, the end-to-end tests, the
+analysis, the format check, the comment check, the unit tests, the
+end-to-end tests, the
 traceability check, docs generation, the web build, the install
 check, and the determinism check, and one command that runs all of
 them. The repository README shall document them.
@@ -645,7 +646,8 @@ the status file under Inputs.
    secret. Recommendation: option A.
 3. **Tooling runtime.** The commit hook and Markdown lint need a
    second runtime beside the app's, so the repository carries a pinned
-   tooling runtime for tooling only. The app does not use it. Recommendation: accept. The
+   tooling runtime for tooling only. The app does not use it.
+   Recommendation: accept. The
    alternative is no pre-commit hook and no Markdown lint, or a
    container for them.
 4. **Copyright holder.** The `LICENSE` file names `abindran`, the
