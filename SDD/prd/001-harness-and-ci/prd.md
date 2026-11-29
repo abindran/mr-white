@@ -52,21 +52,21 @@ This PRD does not restate them. Terms are in
 
 - `REQ-HRN-001` added. A shell app runs on web, Android, and iOS.
 - `REQ-HRN-002` added. Installs are deterministic and frozen.
-- `REQ-HRN-003` added. Strict type checking fails on any error.
-- `REQ-HRN-004` added. Lint and format fail on any warning and ban
-  comments except TSDoc on exports.
+- `REQ-HRN-003` added. Strict static analysis fails on any finding.
+- `REQ-HRN-004` added. Lint and format fail on any finding, and ban
+  comments except doc comments on public APIs.
 - `REQ-HRN-005` added. A pre-commit hook runs lint and format.
 - `REQ-HRN-006` added. Unit tests enforce the coverage threshold.
-- `REQ-HRN-007` added. Web end-to-end tests run against the export.
+- `REQ-HRN-007` added. Web end-to-end tests run against a web build.
 - `REQ-HRN-008` added. Traceability: every requirement has a test and
   every test has a requirement.
 - `REQ-HRN-009` added. Traceability: live source of requirement IDs.
 - `REQ-HRN-010` added. Traceability: which features a run checks.
 - `REQ-HRN-011` added. Traceability: required files and status
   agreement.
-- `REQ-HRN-012` added. API docs are generated from exports.
+- `REQ-HRN-012` added. API docs are generated from public APIs.
 - `REQ-HRN-013` added. CI runs every check on each pull request.
-- `REQ-HRN-014` added. The web export is byte-identical across builds.
+- `REQ-HRN-014` added. The web build is byte-identical across builds.
 - `REQ-HRN-015` added. `main` deploys to the web host after merge.
 - `REQ-HRN-016` added. Installable Android and iOS builds on demand.
 - `REQ-HRN-017` added. One documented local command per check, and
@@ -87,24 +87,32 @@ An ID that a PRD marks `removed` in Changes has no such heading.
 
 ### `REQ-HRN-001`. Shell app on three targets
 
-The system shall provide a shell app with one screen that shows a
-heading with the text "Mr. White" and no game content, built from one
-codebase for the web, Android, and iOS targets.
+The system shall provide a shell app with one screen that shows the
+text "Mr. White" as its title and no game content, built from one
+codebase for the web, Android, and iOS targets, with the display name
+"Mr. White".
+
+The Android application identifier and the iOS bundle identifier shall
+both be `org.uyil.mrwhite`. The minimum Android and iOS versions shall
+be the minimums named in the tech stack.
 
 - Given a clean checkout with dependencies installed,
-  When the web export runs,
-  Then a static site results, and opening it shows a heading with the
-  text "Mr. White".
+  When the web build runs,
+  Then opening the result shows the text "Mr. White" as the title.
+- Given the project's Android and iOS configuration files,
+  When the configuration test reads them,
+  Then both identifiers equal `org.uyil.mrwhite`, and the minimum
+  Android and iOS versions equal those in the tech stack.
 - Given the same checkout and the owner's credentials,
   When the Android build and the iOS build run
   ([`REQ-HRN-016`](#req-hrn-016-native-builds-on-demand)),
-  Then each build opens to the same heading.
+  Then each build opens to the same title.
 
 ### `REQ-HRN-002`. Deterministic installs
 
-The system shall pin the runtime, the package manager, and every
-direct dependency to the exact version in the tech stack, shall commit
-a lockfile that fixes every other dependency, and shall provide an
+The system shall pin the SDKs, the tooling runtime, and every direct
+dependency to the exact version in the tech stack, shall commit the
+lockfiles that fix every other dependency, and shall provide an
 install check.
 
 IF the lockfile and the manifest disagree, THEN the frozen install
@@ -113,8 +121,8 @@ shall fail.
 IF a manifest entry is not an exact version, THEN the install check
 shall fail and name the entry.
 
-IF the running runtime or package manager differs from its pin, THEN
-the install check shall fail and name it.
+IF a running SDK or tool differs from its pin, THEN the install check
+shall fail and name it.
 
 - Given a dependency range edited in the manifest and no lockfile
   update,
@@ -123,23 +131,30 @@ the install check shall fail and name it.
 - Given a manifest entry that uses `^` or `~`,
   When the install check runs,
   Then it exits non-zero and names the entry.
-- Given a runtime version that differs from the pin,
+- Given an SDK version that differs from its pin,
+  When the install check runs,
+  Then it exits non-zero and names the SDK.
+- Given a tooling runtime version that differs from its pin,
   When the install check runs,
   Then it exits non-zero and names the runtime.
-- Given a package manager version that differs from the pin,
-  When the install check runs,
-  Then it exits non-zero and names the package manager.
 
-### `REQ-HRN-003`. Strict type checking
+### `REQ-HRN-003`. Strict static analysis
 
-The system shall type-check the whole repository with the strict
+The system shall analyze the whole repository with the strict analyzer
 settings in the tech stack.
 
-IF the type check reports any error, THEN the check shall fail.
+IF the analyzer reports a finding of any severity, including an
+informational one, THEN the check shall fail.
 
 - Given a source file with a type error,
-  When the type check runs,
+  When the analysis runs,
   Then it exits non-zero and names the file.
+- Given a source file with an implicit downcast,
+  When the analysis runs,
+  Then it exits non-zero and names the file.
+- Given a source file with an informational finding only,
+  When the analysis runs,
+  Then it exits non-zero.
 
 ### `REQ-HRN-004`. Lint and format with zero warnings
 
@@ -147,27 +162,37 @@ The system shall lint the source, the tests, the scripts, and the
 Markdown with the linters in the tech stack, and shall check format
 with the formatter in the tech stack.
 
-IF any check reports a warning or an error, THEN the check shall
+IF any check reports a finding of any severity, THEN the check shall
 fail.
 
-IF a source file uses the `any` type, THEN lint shall fail.
+IF a source file uses the `dynamic` type, THEN lint shall fail.
 
-IF a source file holds a comment other than a TSDoc comment on an
-export, THEN lint shall fail.
+IF a source file holds a comment other than a doc comment on a public
+declaration, including a comment that silences a lint rule, THEN the
+comment check shall fail.
 
-IF an exported function or component lacks a TSDoc summary, `@param`,
-or `@returns`, THEN lint shall fail.
+IF a doc comment is on a declaration that is not public, THEN the
+comment check shall fail.
 
-- Given a source file with a warning-level lint finding,
+IF a public declaration lacks a doc comment with a summary line, THEN
+lint or the comment check shall fail.
+
+- Given a source file with a lint finding of the lowest severity,
   When lint runs,
   Then it exits non-zero.
-- Given a source file that uses `any`,
+- Given a source file that uses `dynamic`,
   When lint runs,
   Then it exits non-zero and names the line.
 - Given a source file with an inline comment,
-  When lint runs,
+  When the comment check runs,
   Then it exits non-zero and names the line.
-- Given an exported function with no TSDoc,
+- Given a source file with a comment that silences a lint rule,
+  When the comment check runs,
+  Then it exits non-zero and names the line.
+- Given a doc comment on a private function,
+  When the comment check runs,
+  Then it exits non-zero and names the line.
+- Given a public function with no doc comment,
   When lint runs,
   Then it exits non-zero and names the function.
 - Given a file that the formatter would change,
@@ -176,9 +201,9 @@ or `@returns`, THEN lint shall fail.
 - Given a Markdown file that breaks a Markdown lint rule,
   When lint runs,
   Then it exits non-zero and names the file.
-- Given an exported function with a complete TSDoc comment,
-  When lint runs,
-  Then it reports no comment finding.
+- Given a public function with a complete doc comment,
+  When the comment check runs,
+  Then it reports no finding.
 
 ### `REQ-HRN-005`. Pre-commit hook
 
@@ -196,9 +221,9 @@ IF either check fails, THEN the system shall reject the commit.
 
 ### `REQ-HRN-006`. Unit tests with enforced coverage
 
-The system shall run unit tests, component tests, and any property
-tests, and shall enforce the coverage threshold in the tech stack over
-each file under `src/`.
+The system shall run unit tests, widget tests, and any property tests,
+and shall enforce the coverage threshold in the tech stack over each
+file under `lib/`.
 
 IF coverage of a file is below the threshold, THEN the test run shall
 fail and name the file.
@@ -206,7 +231,8 @@ fail and name the file.
 - Given a source file with a branch no test reaches,
   When the unit tests run with coverage,
   Then the run exits non-zero and names the file.
-- Given a source file under `src/` that no test imports,
+- Given a source file under `lib/` that no test imports and that
+  has executable lines,
   When the unit tests run with coverage,
   Then the run exits non-zero and names the file.
 - Given tests that reach every line, branch, function, and statement,
@@ -215,18 +241,19 @@ fail and name the file.
 
 ### `REQ-HRN-007`. Web end-to-end tests
 
-The system shall run end-to-end tests in a browser against the static
-web export.
+The system shall run end-to-end tests in a browser against a release
+web build of the app, with the browser and driver versions in the tech
+stack.
 
-IF no web export exists, THEN the run shall fail and name the missing
-export.
+IF the browser or the driver differs from its pin, THEN the run shall
+fail and name it.
 
-- Given the web export is served,
+- Given the release web build is served,
   When the shell test opens the site,
-  Then it finds a heading with the text "Mr. White".
-- Given no web export exists,
+  Then it finds the text "Mr. White" as the title.
+- Given a browser version that differs from its pin,
   When the end-to-end run starts,
-  Then it exits non-zero and names the missing export.
+  Then it exits non-zero and names the browser.
 
 ### `REQ-HRN-008`. Traceability of tests
 
@@ -298,6 +325,10 @@ The diff of a run is the pull request head against its merge base with
 `main`. A changed file is an implementation file unless it is under
 `SDD/`, is a Markdown file, or is the `LICENSE` file.
 
+A change includes only the spec directory of each feature it touches.
+The check shall not require the spec directory of a feature that the
+change does not touch.
+
 IF the diff changes an implementation file, THEN the system shall check
 every `Delivered` feature, and every feature that is not `Delivered`
 whose `SDD/specs/<feature>/` directory is in the diff.
@@ -306,29 +337,27 @@ IF the diff changes an implementation file and exactly one feature is
 not `Delivered`, THEN the system shall check that feature even when
 its spec directory is not in the diff.
 
-IF the diff changes an implementation file, several features are not
-`Delivered`, and the spec directory of one of them is not in the
-diff, THEN the system shall fail the check and name every such
-feature.
-
 IF the diff changes no implementation file, THEN the system shall
 check only the `Delivered` features, and a missing test for one of
 them shall fail the check. A missing test for a feature that is not
 `Delivered` shall not fail that diff.
 
-- Given a diff that changes a file under `src/` and one feature that
+- Given a diff that changes a file under `lib/` and one feature that
   is `Approved`,
   When the check runs,
   Then it checks that feature.
+- Given a diff that changes a file under `lib/`, two features that are
+  not `Delivered`, and the spec directory of only one of them,
+  When the check runs,
+  Then it checks that one feature, and it does not fail for the other.
 - Given a diff that changes only a PRD under `SDD/` and a feature that
   is `Draft`,
   When the check runs,
   Then a missing test does not fail the run.
-- Given a diff that changes a file under `src/`, two features that are
-  not `Delivered`, and a spec directory that is not in the diff for
-  one of them,
+- Given a diff that changes only a PRD under `SDD/` and a `Delivered`
+  feature with a live requirement that has no test,
   When the check runs,
-  Then it fails and names that feature.
+  Then it fails and names the requirement.
 
 ### `REQ-HRN-011`. Required files and status agreement
 
@@ -372,18 +401,18 @@ fail the check for that reason.
   When the check runs,
   Then it does not fail for that reason.
 
-### `REQ-HRN-012`. API docs from exports
+### `REQ-HRN-012`. API docs from public APIs
 
-The system shall generate API documentation from the exported symbols
-under `src/` with the generator in the tech stack.
+The system shall generate API documentation from the public
+declarations under `lib/` with the generator in the tech stack.
 
 IF the generator reports a warning, THEN the generation shall fail.
 
-- Given an exported function with a TSDoc summary,
+- Given a public function with a doc comment summary,
   When docs generation runs,
   Then it passes and the function is in the output.
-- Given an exported function whose signature uses a type that is not
-  exported,
+- Given a public function whose doc comment links to a name that does
+  not exist,
   When docs generation runs and the generator warns,
   Then it exits non-zero.
 
@@ -409,28 +438,32 @@ IF any check fails, THEN the workflow shall fail.
 The merge block on a failed run is the owner-only branch protection
 step.
 
-### `REQ-HRN-014`. Deterministic web export
+### `REQ-HRN-014`. Deterministic web build
 
-The system shall produce a web export that does not change between
+The system shall produce a web build that does not change between
 builds of the same commit.
 
-IF two clean exports of the same commit, built in directories at
+IF two clean web builds of the same commit, built in directories at
 different paths on the same operating system with the same toolchain,
 differ in the set of files or in any byte, THEN the determinism check
 shall fail and name the differing files.
 
+A relaxation of this requirement needs an ADR that names the tool that
+forces it, and the owner's approval.
+
 - Given one commit,
-  When the export runs twice, once in each of two clean directories at
-  different paths,
+  When the web build runs twice, once in each of two clean directories
+  at different paths,
   Then the hashes of every output file match.
-- Given two exports that differ in one file, or in the set of files,
+- Given two web builds that differ in one file, or in the set of
+  files,
   When the determinism check compares them,
   Then it exits non-zero and names that file.
 
 ### `REQ-HRN-015`. Deploy `main` to the web host
 
 WHEN a pull request merges into `main`, the system shall deploy the
-web export of `main` to the host in the tech stack, through the
+web build of `main` to the host in the tech stack, through the
 owner's connection on that host.
 
 The system shall not deploy from CI and shall not hold a host secret
@@ -438,7 +471,7 @@ in CI.
 
 - Given a merge into `main`,
   When the host's build finishes,
-  Then the production website shows the shell heading.
+  Then the production website shows the shell title.
 - Given the workflow files in the repository,
   When the no-secret test scans them,
   Then none has a step that deploys, and none references a secret
@@ -447,38 +480,39 @@ in CI.
 ### `REQ-HRN-016`. Native builds on demand
 
 WHEN the owner runs the native build command for a target, the system
-shall produce a build of the shell app with the build tool in the tech
-stack. The repository README documents the command. For Android, the
+shall produce a build of the shell app with the build commands in the
+tech stack. The repository README documents the command. For Android, the
 build is a package that installs on an Android device or emulator. For
 iOS, the build is one that installs on a registered iOS device or on
 the iOS simulator.
 
-The system shall not hold a signing credential in CI.
+The system shall not hold a signing credential in CI and shall not
+run a native build in CI.
 
 The build command shall check the credentials first. IF a credential
 the build needs is missing, THEN the build command shall fail and name
 the credential.
 
 - Given the owner's store accounts and credentials (the Google Play,
-  Apple Developer, and build tool account steps below),
+  Apple Developer, and Mac steps below),
   When the owner runs the Android build command,
-  Then an Android package results and opens to the shell heading.
+  Then an Android package results and opens to the shell title.
 - Given the same,
   When the owner runs the iOS build command,
-  Then an iOS build results and opens to the shell heading.
+  Then an iOS build results and opens to the shell title.
 - Given no credentials,
   When a native build command runs,
   Then it exits non-zero and names the missing credential.
 - Given the workflow files in the repository,
   When the no-secret test scans them,
-  Then none runs the native build command and none references a secret
+  Then none runs a native build command and none references a secret
   other than the built-in GitHub token.
 
 ### `REQ-HRN-017`. Local commands
 
 The system shall provide one command for each of lint, the format
 check, the type check, the unit tests, the end-to-end tests, the
-traceability check, docs generation, the web export, the install
+traceability check, docs generation, the web build, the install
 check, and the determinism check, and one command that runs all of
 them. The repository README shall document them.
 
@@ -515,11 +549,11 @@ Every other scenario in this PRD has an automated test.
 
 ## Out of scope
 
-- Android and iOS end-to-end tests.
-- Native builds in CI on each pull request.
+- Android and iOS end-to-end tests. The owner defers them until the
+  UI is confirmed.
+- Native builds in CI.
 - Analytics, crash reporting, accounts, and online play.
-- Translations of the shell screen.
-- A license file.
+- Translations. The app is English only.
 
 ## Owner-only steps
 
@@ -537,70 +571,71 @@ them.
    the CI checks named in the plan to pass, block direct pushes, and
    apply the rule to administrators.
 4. Enable GitHub Actions for the repository.
-5. Hosting and deploy. Choose the web host and the domain. Create the
-   host project, connect this repository, and set it to deploy `main`.
-6. Google Play Console account. Create and hold it. Set the Android
-   application identifier. Hold the Android signing credentials.
-7. Apple Developer Program account. Create and hold it. Set the iOS
-   bundle identifier. Hold the iOS signing credentials.
-8. Build tool account. Create the account and project that the native
-   build tool in the tech stack needs, and log in on the machine that
-   runs a native build.
-9. Secrets. Create and store any secret the host or the native build
-   tool needs. CI holds none, and the agent never holds one.
-10. Choose the license.
-11. Review and merge every pull request.
+5. Hosting and deploy. Create the Cloudflare Pages project, point the
+   subdomain of `uyil.org` at it, connect this repository, and set it
+   to deploy `main`.
+6. Google Play Console account. Create and hold it. Hold the Android
+   signing credentials.
+7. Apple Developer Program account. Create and hold it. Hold the iOS
+   signing credentials.
+8. A Mac with Xcode for iOS builds, and the machine that runs Android
+   builds, set up as the tech stack says.
+9. Secrets. Create and store any secret the host needs. CI holds none,
+   and the agent never holds one.
+10. Review and merge every pull request.
+
+## Decisions
+
+Recorded on 2026-11-29. They answer the open questions of the first
+draft. The owner's words are quoted in the status file, section
+Inputs. The numbers below are the question numbers of that draft.
+These are decisions, not approvals. The PRD is not approved.
+
+| Question | Decision |
+| --- | --- |
+| 1. Stack | Flutter (Dart), one codebase for web, Android, and iOS. [tech stack](../../project/tech-stack.md) holds the pins and is still a proposal. |
+| 2. Language version | Moot. The TypeScript question no longer applies. |
+| 3. Host and domain | Cloudflare Pages, on a subdomain of `uyil.org`. The subdomain is not final. The proposal is `mrwhite.uyil.org`. |
+| 4. Coverage | 100% accepted. |
+| 5. Native end-to-end tests | Deferred until the UI is confirmed. |
+| 6. Native builds | Android and iOS binaries only on demand, when the owner wants to try the apps or release. CI runs analysis and tests on every pull request. |
+| 7. Determinism | Keep `REQ-HRN-014` strict. Relax it only if a tool forces it. It applies to the Flutter web build. |
+| 8. Constitution | Keep the three added principles, worded for Flutter and Dart. |
+| 9. Identifiers | Display name "Mr. White". Android application identifier and iOS bundle identifier are both `org.uyil.mrwhite`. Minimum versions are those Flutter 3.50.1 supports: Android API level 24, iOS 15, and for the web Chrome, Edge, and Firefox latest 2 versions and Safari 15.6 and newer. |
+| 10. Language | English only. |
+| 11. License | MIT. The `LICENSE` file is added in the pull request that carries this change. |
+| 12. Implementation file | Markdown files and `LICENSE` are excluded from the traceability check. |
+| 13. Spec directories | Loosened. A change includes only the spec directory of each feature it touches. |
 
 ## Open questions
 
 Each has a recommendation. The owner decides. Answers are logged in
 the status file under Inputs.
 
-1. **Stack.** Approve the proposed stack in
-   [tech stack](../../project/tech-stack.md), or name another that
-   serves all three targets from one codebase. Recommendation:
-   approve the proposal.
-2. **Language version.** The proposed stack records why it does not
-   take the newest TypeScript major version. Recommendation: accept
-   that choice.
-3. **Web host and domain.** The proposed stack names a host.
-   Recommendation: accept it. Any static host works. The domain is
-   yours to name.
-4. **Coverage threshold.** The proposed stack sets one. Recommendation:
-   accept it.
-5. **Native end-to-end tests.** None are proposed for this feature.
-   Recommendation: add a later feature for them once the game has
-   screens worth testing on a device.
-6. **Native builds in CI.** The proposed stack has the owner start
-   native builds on demand. Recommendation: on demand. Builds on each
-   pull request need macOS runners and signing credentials in CI.
-7. **Export determinism.** The web export may embed content that
-   changes between runs. Recommendation: the tests of `REQ-HRN-014`
-   prove it at the Implement and Tests gates. If the export cannot be
-   made byte-identical, an ADR records the cause and you decide
-   whether `REQ-HRN-014` is relaxed.
-8. **Constitution.** The agent added three principles to
-   [constitution](../../project/constitution.md): one codebase for all
-   targets, pure and seeded game rules, and secrets never shown to the
-   wrong player. Recommendation: keep them.
-9. **Identifiers.** The app display name, the Android application
-   identifier, the iOS bundle identifier, and the minimum OS versions
-   are not set. Recommendation: you give them before the plan. The
-   minimum versions follow the defaults of the framework version in
-   the tech stack.
-10. **Language.** The shell screen is English only. Recommendation:
-    English for now. Decide the game's languages in the first game
-    PRD.
-11. **License.** Recommendation: you choose before the first public
-    release. None is added until you do.
-12. **Implementation file.** `REQ-HRN-010` counts any changed file
-    outside `SDD/` as implementation, except Markdown files and
-    `LICENSE`. The owner's earlier project counted any file outside
-    `SDD/`. Recommendation: keep the exception, so a README edit does
-    not demand tests.
-13. **Strictness of `REQ-HRN-010`.** With several features that are
-    not `Delivered`, an implementation diff fails unless every one of
-    their spec directories is in the diff. The owner's earlier project
-    had this rule. It can block unrelated work while several features
-    are in flight. Recommendation: keep it, and relax it only if it
-    blocks work in practice.
+1. **Subdomain.** The owner left the exact name open and proposed
+   `mrwhite.uyil.org`. Recommendation: confirm that name.
+2. **Deploy path.** Cloudflare Pages does not include the Flutter SDK.
+   Option A: the Pages connection to this repository runs a build
+   command that installs the pinned Flutter SDK, so CI holds no host
+   secret. Option B: CI builds and uploads with an API token that you
+   store as a secret, which breaks the rule that CI holds no host
+   secret. Recommendation: option A.
+3. **Tooling runtime.** The linting hook and Markdown lint come from
+   npm packages, so the repository carries a Node.js version for
+   tooling only. The app does not use it. Recommendation: accept. The
+   alternative is no pre-commit hook and no Markdown lint, or a
+   container for them.
+4. **Copyright holder.** The `LICENSE` file names `abindran`, the
+   GitHub owner of the repository, as the holder for 2026.
+   Recommendation: give the name you want, and the agent will change
+   the file.
+5. **Spec directory rule.** `REQ-HRN-010` now checks a feature that is
+   not `Delivered` only when its spec directory is in the diff, or
+   when it is the only such feature. So an implementation change with
+   several features in flight and no spec directory checks none of
+   them. Recommendation: accept. The alternative is to fail such a
+   change.
+6. **Stack approval.** Approve the exact pins in
+   [tech stack](../../project/tech-stack.md), or ask for changes.
+   Recommendation: approve after the Plan gate re-checks the
+   versions.

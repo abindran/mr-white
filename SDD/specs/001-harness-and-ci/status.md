@@ -13,7 +13,7 @@ PRD: [prd](../../prd/001-harness-and-ci/prd.md).
 
 ## Phase
 
-Current phase: `PRD` (reviewed, `Pass`, waiting for the owner's approval)
+Current phase: `PRD` (waiting for the owner's approval)
 
 ## Inputs
 
@@ -24,6 +24,18 @@ Owner decisions that are not gate approvals. Quotes only.
 | 2026-11-28 | Bootstrap request | a pass-and-play party game (based on the party game Undercover) on ONE device passed around a table |
 | 2026-11-28 | Bootstrap request | shipped as a website, an Android app and an iOS app |
 | 2026-11-28 | Bootstrap request | Online multiplayer is out of scope. |
+| 2026-11-29 | Owner decisions on the open questions | replace the Expo/React Native/TypeScript stack with Flutter (Dart) for web, Android and iOS from one codebase |
+| 2026-11-29 | Owner decisions on the open questions | Cloudflare Pages on a subdomain of uyil.org (exact subdomain TBD, propose mrwhite.uyil.org) |
+| 2026-11-29 | Owner decisions on the open questions | 100% coverage threshold: accepted. |
+| 2026-11-29 | Owner decisions on the open questions | Native Android/iOS end-to-end tests deferred: testing proceeds once the UI is confirmed. |
+| 2026-11-29 | Owner decisions on the open questions | App builds (Android/iOS binaries) only on demand when the owner wants to try the apps or release; CI runs analysis and tests on every PR. |
+| 2026-11-29 | Owner decisions on the open questions | keep strict, relax only if a tool forces it |
+| 2026-11-29 | Owner decisions on the open questions | Keep the three added constitution principles (adjust wording for Flutter/Dart). |
+| 2026-11-29 | Owner decisions on the open questions | App display name 'Mr. White'; Android applicationId and iOS bundle ID both 'org.uyil.mrwhite'; minimum OS versions = Flutter's current supported minimums (verify and state them). |
+| 2026-11-29 | Owner decisions on the open questions | Languages: English only. |
+| 2026-11-29 | Owner decisions on the open questions | License: MIT (add LICENSE file). |
+| 2026-11-29 | Owner decisions on the open questions | Markdown files and LICENSE excluded from the traceability check: yes. |
+| 2026-11-29 | Owner decisions on the open questions | Loosen the multi-feature spec-folder rule: a change must include only the spec folder of the feature(s) it touches. |
 
 ## Approvals
 

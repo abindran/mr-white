@@ -11,7 +11,7 @@ NEVER create a branch or open a PR without the matching skill.
 NEVER open a PR without the PR template.
 NEVER merge when CI fails.
 ALWAYS squash-merge to one commit. NEVER merge-commit or rebase-merge.
-NEVER write inline or explanatory comments. MUST write TSDoc on exports only.
+NEVER write inline or explanatory comments. MUST write dartdoc on public APIs only.
 When code and a spec disagree, the code is current behavior.
 MUST stop and ask the owner which changes. NEVER silently follow either.
 
