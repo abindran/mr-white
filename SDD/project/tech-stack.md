@@ -186,7 +186,7 @@ section Open questions.
 - The proposed deploy path is the Cloudflare Pages build service,
   running a build command kept in the repository with the pinned
   Node.js and pnpm. CI does not deploy and holds no host secret. The
-  deploy path is an open owner decision.
+  owner chose this deploy path on 2026-12-03.
 
 ## License
 

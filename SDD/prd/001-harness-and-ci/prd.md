@@ -329,9 +329,10 @@ IF the diff changes an implementation file, THEN the system shall check
 every `Delivered` feature, and every feature that is not `Delivered`
 whose `SDD/specs/<feature>/` directory is in the diff.
 
-IF the diff changes an implementation file and exactly one feature is
-not `Delivered`, THEN the system shall check that feature even when
-its spec directory is not in the diff.
+IF the diff changes an implementation file, at least one feature is
+not `Delivered`, and the diff touches none of the features that are not
+`Delivered`, THEN the system shall fail the check and name the features
+that are not `Delivered`.
 
 IF the diff changes no implementation file, THEN the system shall
 check only the `Delivered` features, and a missing test for one of
@@ -339,9 +340,13 @@ them shall fail the check. A missing test for a feature that is not
 `Delivered` shall not fail that diff.
 
 - Given a diff that changes a file under `src/`, one feature that is
-  `Approved`, and no spec directory,
+  `Approved`, and its spec directory,
   When the check runs,
   Then it checks that feature.
+- Given a diff that changes a file under `src/`, one feature that is
+  `Approved`, and no spec directory,
+  When the check runs,
+  Then it fails and names that feature.
 - Given a diff that changes a file under `src/`, two features that are
   not `Delivered`, and the spec directory of only one of them,
   When the check runs,
@@ -663,31 +668,17 @@ stack decision of 2026-12-03 replaces the Flutter decision of
 | Language | English only. |
 | License | MIT. The `LICENSE` file is at the repository root. |
 | Implementation file | Markdown files and `LICENSE` are not implementation files for the traceability check. |
-| Spec directories | Loosened. A change includes only the spec directory of each feature it touches. |
+| Spec directories | Loosened. A change includes only the spec directory of each feature it touches. While a feature is not `Delivered`, a code change that includes no spec directory fails the check. The owner said "Nothing started yet", so the agent set the safer default. |
+| Deploy path | Option A. The Cloudflare Pages build service builds the site from the build command in the repository. CI holds no host secret. |
+| Copyright holder | `abindran`. |
 
 ## Open questions
 
 Each has a recommendation. The owner decides. Answers are logged in
 the status file under Inputs.
 
-1. **Deploy path.** Option A: the host's own build service runs the
-   build command in the repository with the pinned runtime and package
-   manager, so CI holds no host secret. Option B: CI exports the site
-   and uploads it with an API token that you store as a secret, so the
-   deployed bytes are the bytes CI tested, but CI then holds a host
-   secret. Recommendation: option A. `REQ-HRN-014` makes the host's
-   export byte-identical to the one CI checked, so option A keeps that
-   guarantee without a secret in CI.
-2. **Copyright holder.** The `LICENSE` file names `abindran`, the
-   GitHub owner of the repository, as the holder for 2026.
-   Recommendation: give the name you want, and the agent will change
-   the file.
-3. **Spec directory rule.** `REQ-HRN-010` checks a feature that is not
-   `Delivered` only when its spec directory is in the diff, or when it
-   is the only such feature. So an implementation change with several
-   features in flight and no spec directory checks none of them.
-   Recommendation: accept. The alternative is to fail such a change.
-4. **Stack approval.** Approve the exact pins in
+1. **Stack approval.** Approve the exact pins in
    [tech stack](../../project/tech-stack.md), or ask for changes.
-   Recommendation: approve after the Plan gate re-checks the
-   versions.
+   The owner said the stack is fine for now. That is not an
+   approval. Recommendation: approve with `Approved tech stack` after
+   the Plan gate re-checks the versions.
