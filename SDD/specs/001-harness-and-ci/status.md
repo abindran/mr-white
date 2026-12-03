@@ -40,6 +40,10 @@ Owner decisions that are not gate approvals. Quotes only.
 | 2026-12-03 | Stack decision | Let's go with react native for android, ios and website |
 | 2026-12-03 | Owner decisions relayed with the stack decision | Website SEO is a requirement (performance less so) |
 | 2026-12-03 | Owner decisions relayed with the stack decision | subdomain mrwhite.uyil.org (confirmed), TypeScript 6 fine |
+| 2026-12-03 | Deploy path | 1. Yes cloudfare for website |
+| 2026-12-03 | Copyright holder | 2. Abindran is fine |
+| 2026-12-03 | Spec directory rule | Nothing started yet |
+| 2026-12-03 | Tech stack, not an approval | Tech stack is fine for now |
 
 ## Approvals
 
@@ -168,6 +172,12 @@ Nits left open for the Spec gate:
 
 After review 7, the author added one sentence to `REQ-HRN-018` ("The
 system shall provide an SEO check"). It was not re-reviewed.
+
+### 2026-12-03, review 8
+
+Scope: the changed `REQ-HRN-010` (code change with no spec directory
+fails), the Decisions table, and the closed open questions. Verdict
+below.
 
 ## Validation
 
