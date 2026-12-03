@@ -621,9 +621,9 @@ The agent MUST list these in the Summary section of each pull request
 of this feature and NEVER work around them. The agent cannot perform
 them.
 
-1. Approve the PRD, the spec, and the plan. Approve the tech stack in
-   [tech stack](../../project/tech-stack.md). Each approval is the
-   owner's exact words, logged in the status file.
+1. Approve the PRD, the spec, and the plan. Each approval is the
+   owner's exact words, logged in the status file. The owner approved
+   [tech stack](../../project/tech-stack.md) on 2026-12-03.
 2. Squash-only merge. Set the repository to allow squash merge only,
    with the pull request title as the squash commit message. Disable
    merge commits and rebase merges.
@@ -655,7 +655,8 @@ stack decision of 2026-12-03 replaces the Flutter decision of
 
 | Topic | Decision |
 | --- | --- |
-| Stack | React Native with Expo, Expo Router, and react-native-web, in strict TypeScript, one codebase for Android, iOS, and the website (2026-12-03). [tech stack](../../project/tech-stack.md) holds the pins and is still a proposal. |
+| Stack | React Native with Expo, Expo Router, and react-native-web, in strict TypeScript, one codebase for Android, iOS, and the website (2026-12-03). [tech stack](../../project/tech-stack.md) holds the pins and was approved by the owner on 2026-12-03. |
+| Tech stack approval | Approved on 2026-12-03, with the owner's confirmation. Logged in the status file, Approvals. The PRD is not approved. |
 | Language version | TypeScript 6 is accepted. |
 | Website SEO | A requirement. Website performance matters less. See `REQ-HRN-018`. |
 | Host and domain | The host named in the tech stack, at `mrwhite.uyil.org` (confirmed). |
@@ -677,8 +678,4 @@ stack decision of 2026-12-03 replaces the Flutter decision of
 Each has a recommendation. The owner decides. Answers are logged in
 the status file under Inputs.
 
-1. **Stack approval.** Approve the exact pins in
-   [tech stack](../../project/tech-stack.md), or ask for changes.
-   The owner said the stack is fine for now. That is not an
-   approval. Recommendation: approve with `Approved tech stack` after
-   the Plan gate re-checks the versions.
+None. The tech stack question is closed.

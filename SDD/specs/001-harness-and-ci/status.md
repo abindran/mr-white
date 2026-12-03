@@ -13,7 +13,7 @@ PRD: [prd](../../prd/001-harness-and-ci/prd.md).
 
 ## Phase
 
-Current phase: `PRD` (waiting for the owner's approval)
+Current phase: `PRD` (waiting for the owner's approval of the PRD; tech stack approved)
 
 ## Inputs
 
@@ -43,14 +43,19 @@ Owner decisions that are not gate approvals. Quotes only.
 | 2026-12-03 | Deploy path | 1. Yes cloudfare for website |
 | 2026-12-03 | Copyright holder | 2. Abindran is fine |
 | 2026-12-03 | Spec directory rule | Nothing started yet |
-| 2026-12-03 | Tech stack, not an approval | Tech stack is fine for now |
+| 2026-12-03 | Tech stack, logged as approval in the next section | Tech stack is fine for now |
+| 2026-12-03 | Tech stack, owner's confirmation | Yes, log "Tech stack is fine for now" as my tech stack approval |
 
 ## Approvals
 
 | Date | Gate | Owner's words |
 | --- | --- | --- |
+| 2026-12-03 | Tech stack | Tech stack is fine for now |
 
-No approval is recorded.
+Confirmation of the same date: "Yes, log "Tech stack is fine for now"
+as my tech stack approval".
+
+No other approval is recorded. The PRD is not approved.
 
 ## Findings
 
