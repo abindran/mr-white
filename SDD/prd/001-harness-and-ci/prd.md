@@ -669,8 +669,8 @@ stack decision of 2026-12-03 replaces the Flutter decision of
 | Language | English only. |
 | License | MIT. The `LICENSE` file is at the repository root. |
 | Implementation file | Markdown files and `LICENSE` are not implementation files for the traceability check. |
-| Spec directories | Loosened. A change includes only the spec directory of each feature it touches. While a feature is not `Delivered`, a code change that includes no spec directory fails the check. The owner said "Nothing started yet", so the agent set the safer default. |
-| Deploy path | Option A. The Cloudflare Pages build service builds the site from the build command in the repository. CI holds no host secret. |
+| Spec directories | Loosened. A change includes only the spec directory of each feature it touches. While a feature is not `Delivered`, a code change that includes no spec directory fails the check. The owner said "Nothing started yet", so the agent set the safer default. Work on a single feature also needs that feature's spec directory in the diff. |
+| Deploy path | The Cloudflare Pages build service builds the site from the build command in the repository. CI holds no host secret. |
 | Copyright holder | `abindran`. |
 
 ## Open questions
