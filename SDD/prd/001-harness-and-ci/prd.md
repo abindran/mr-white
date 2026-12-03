@@ -557,6 +557,8 @@ The system shall export a `sitemap.xml` that lists the canonical URL of
 every route and nothing else, and a `robots.txt` that allows crawling
 and names the sitemap.
 
+The system shall provide an SEO check that runs the SEO tests below.
+
 IF a route lacks any of these tags, or the sitemap and the routes
 disagree, THEN the SEO check shall fail and name the route.
 
