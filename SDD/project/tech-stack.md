@@ -1,16 +1,12 @@
 # Tech stack
 
-> **PROPOSAL. NOT APPROVED.** The owner chose React Native with Expo
-> on 2026-12-03 and has not yet approved the exact pins below. Nothing
-> here binds until the owner approves this file in writing and the
-> approval is logged in the feature `001` status file. Versions were
-> read from the npm registry, the Node.js release index, the Expo
-> documentation, and GitHub releases on 2026-12-03. They MUST be
-> re-checked, with their peer ranges, at the Plan gate of feature
-> `001`. A change after approval needs the owner's approval.
-
-Decisions that still need the owner are in the feature `001` PRD,
-section Open questions.
+> **APPROVED by the owner on 2026-12-03.** The approval is logged,
+> with the owner's exact words, in the Approvals table of the feature
+> `001` status file. Versions were read from the npm registry, the
+> Node.js release index, the Expo documentation, and GitHub releases
+> on 2026-12-03. They MUST be re-checked, with their peer ranges, at
+> the Plan gate of feature `001`. A change to this file needs the
+> owner's approval.
 
 ## Runtime
 
@@ -178,12 +174,12 @@ section Open questions.
   SEO checks), the traceability check, TypeDoc, the web export, and
   the determinism check of the web export.
 - CI MUST NOT build Android or iOS binaries.
-- Each action MUST be pinned by full commit SHA. The proposed actions
+- Each action MUST be pinned by full commit SHA. The actions
   are `actions/checkout` v7.0.1, `actions/setup-node` v7.2.0, and
   `pnpm/action-setup` v6.1.1.
 - Host for the website: Cloudflare Pages at `mrwhite.uyil.org`. The
   owner's connection on that host MUST deploy `main` after merge.
-- The proposed deploy path is the Cloudflare Pages build service,
+- The deploy path is the Cloudflare Pages build service,
   running a build command kept in the repository with the pinned
   Node.js and pnpm. CI does not deploy and holds no host secret. The
   owner chose this deploy path on 2026-12-03.
