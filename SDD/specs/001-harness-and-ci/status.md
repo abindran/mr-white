@@ -152,6 +152,23 @@ After review 6, the author reworded one sentence of `REQ-HRN-016`
 ("shall document") and rewrapped three lines. These were not
 re-reviewed.
 
+### 2026-12-03, review 7
+
+Scope: the PRD after the owner chose React Native with Expo. The
+Flutter wording was replaced, `REQ-HRN-018` (indexable website) was
+added, and the Decisions and Open questions sections were rewritten.
+Reviews 4 to 6 covered the Flutter text. Blockers: 0. Should-fix: 0.
+Nit: 6. Verdict: `Pass`.
+Nits left open for the Spec gate:
+
+- The source of the route list in `REQ-HRN-018` is not defined.
+- If the owner picks deploy option B, `REQ-HRN-015` must change,
+  because it forbids a host secret in CI.
+- "GitHub token" and "GitHub Actions" stay as platform terms.
+
+After review 7, the author added one sentence to `REQ-HRN-018` ("The
+system shall provide an SEO check"). It was not re-reviewed.
+
 ## Validation
 
 Each check is one of `local`, `CI`, `unavailable`, or `not applicable`.
