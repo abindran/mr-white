@@ -36,6 +36,10 @@ Owner decisions that are not gate approvals. Quotes only.
 | 2026-11-29 | Owner decisions on the open questions | License: MIT (add LICENSE file). |
 | 2026-11-29 | Owner decisions on the open questions | Markdown files and LICENSE excluded from the traceability check: yes. |
 | 2026-11-29 | Owner decisions on the open questions | Loosen the multi-feature spec-folder rule: a change must include only the spec folder of the feature(s) it touches. |
+| 2026-11-30 to 2026-12-03 | Stack decision, superseded by the next row | We can use kmp |
+| 2026-12-03 | Stack decision | Let's go with react native for android, ios and website |
+| 2026-12-03 | Owner decisions relayed with the stack decision | Website SEO is a requirement (performance less so) |
+| 2026-12-03 | Owner decisions relayed with the stack decision | subdomain mrwhite.uyil.org (confirmed), TypeScript 6 fine |
 
 ## Approvals
 

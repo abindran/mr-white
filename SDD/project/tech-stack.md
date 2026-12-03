@@ -1,170 +1,192 @@
 # Tech stack
 
-> **PROPOSAL. NOT APPROVED.** The owner chose Flutter on 2026-11-29
-> and has not yet approved the exact pins below. Nothing here binds
-> until the owner approves this file in writing and the approval is
-> logged in the feature `001` status file. Versions were read from
-> `releases_linux.json` of the Flutter release site, from pub.dev,
-> from the Chrome for Testing feed, and from the npm registry on
-> 2026-11-29. They MUST be re-checked, with their constraints, at the
-> Plan gate of feature `001`. A change after approval needs the
-> owner's approval.
+> **PROPOSAL. NOT APPROVED.** The owner chose React Native with Expo
+> on 2026-12-03 and has not yet approved the exact pins below. Nothing
+> here binds until the owner approves this file in writing and the
+> approval is logged in the feature `001` status file. Versions were
+> read from the npm registry, the Node.js release index, the Expo
+> documentation, and GitHub releases on 2026-12-03. They MUST be
+> re-checked, with their peer ranges, at the Plan gate of feature
+> `001`. A change after approval needs the owner's approval.
 
 Decisions that still need the owner are in the feature `001` PRD,
 section Open questions.
 
+## Runtime
+
+- MUST use Node.js 22.23.5 and pnpm 12.26.0.
+- MUST pin pnpm in `packageManager` and Node.js in `engines` and in
+  `.node-version`.
+- MUST use exact versions. NEVER use `^` or `~`. Expo's `~` ranges are
+  replaced by the exact versions below.
+- MUST commit the lockfile.
+- CI MUST install with `--frozen-lockfile`.
+
 ## Targets
 
-- One Flutter codebase MUST produce the website, the Android app, and
-  the iOS app.
+- One codebase MUST produce the website, the Android app, and the iOS
+  app.
 - NEVER keep a second codebase for a target.
 - The app display name MUST be "Mr. White".
 - The Android application identifier and the iOS bundle identifier
   MUST both be `org.uyil.mrwhite`.
-- The minimum supported versions are the minimums that Flutter 3.50.1
-  supports:
-  - Android: API level 24 (Android 7.0).
-  - iOS: 15.
-  - Web: Chrome and Edge, latest 2 versions; Firefox, latest 2
-    versions; Safari 15.6 and newer.
+- The minimum versions are the minimums that Expo SDK 58 supports:
+  Android 7 (API level 24) and iOS 16.4. Expo SDK 58 compiles against
+  Android API level 37, targets API level 36, and needs Xcode 26.4 or
+  newer.
 - NEVER set a minimum below those. Raise a minimum only with the
   owner's approval.
 
-## SDK and dependencies
+## App
 
-- MUST use Flutter 3.50.1 (stable, released 2026-11-20) with Dart
-  3.14.0, which ships with it.
-- MUST pin both in `pubspec.yaml` `environment`.
-- MUST use exact versions for every package. NEVER use `^`, a range,
-  `any`, or a path or git dependency.
-- MUST commit `pubspec.lock`.
-- CI MUST install with `flutter pub get --enforce-lockfile`.
-- MUST use only these packages, and only where a requirement needs
-  them: `flutter_test` and `integration_test` (both from the Flutter
-  SDK), kiri_check 1.4.0, very_good_analysis 11.0.0, analyzer 14.7.0,
-  yaml 3.1.4, path 1.9.1, args 2.7.0, and crypto 3.0.8.
-- MUST NOT add a state-management package, a router package, or a
-  mocking package. Game state is plain Flutter state and pure
-  functions. Navigation is the Flutter Navigator.
-- MUST build the web app so it requests nothing at run time from a
-  host other than its own. The exact build flags are chosen at the
-  Plan gate.
+- MUST use Expo 58.1.1, React Native 0.88.1, React 19.3.0, and
+  React DOM 19.3.0. React 19.3.0 is the version Expo 58.1.1 bundles.
+- MUST use react-native-web 0.21.4 for the website.
+- MUST use Expo Router 58.0.34 for navigation and for the website's
+  routes.
+- MUST use expo-constants 58.0.16, expo-linking 58.0.17,
+  expo-status-bar 58.0.5, react-native-screens 4.30.1,
+  react-native-safe-area-context 5.11.1, and `@expo/metro-runtime`
+  58.0.18.
+- MUST NOT install an optional peer of Expo Router.
+- MUST NOT add a state library. Game state is React state and pure
+  reducers.
+- NEVER use `any`.
+
+## Website and SEO
+
+- The website MUST be built with Expo Router static rendering
+  (`web.output` set to `"static"`), so every route is a real HTML file
+  that holds its content before any script runs.
+- Each route MUST set its title, meta description, canonical URL, and
+  Open Graph tags with the `Head` component of Expo Router 58.0.34.
+- Each route MUST carry one JSON-LD block of schema.org structured
+  data.
+- The canonical origin is `https://mrwhite.uyil.org`.
+- A repository script MUST write `sitemap.xml` from the route list
+  after the export. The sitemap MUST NOT carry `lastmod` or any other
+  build-time value.
+- `robots.txt` MUST be a static file in `public/` that allows crawling
+  and names the sitemap.
+- NEVER add an SEO package. The checks above are Playwright tests with
+  JavaScript turned off, so they see only the exported HTML.
 
 ## Language
 
-- Dart 3.14.0 with sound null safety.
-- MUST set the analyzer language options `strict-casts`,
-  `strict-inference`, and `strict-raw-types` to true.
-- NEVER use the `dynamic` type.
-- Repository scripts MUST be Dart, live under `tool/`, and run with
-  `dart run`. NEVER add a script runner.
+- MUST use TypeScript 6.0.3 and `@types/react` 19.3.3.
+- MUST set `strict`, `noUncheckedIndexedAccess`, and
+  `exactOptionalPropertyTypes`.
+- MUST set `noUnusedLocals`, `noUnusedParameters`,
+  `noImplicitReturns`, `noFallthroughCasesInSwitch`,
+  `noImplicitOverride`, `noPropertyAccessFromIndexSignature`,
+  `useUnknownInCatchVariables`, `verbatimModuleSyntax`,
+  `isolatedModules`, `erasableSyntaxOnly`,
+  `noUncheckedSideEffectImports`, and
+  `forceConsistentCasingInFileNames`.
+- MUST set `allowUnreachableCode` and `allowUnusedLabels` to false.
+- Repository scripts MUST be TypeScript and MUST run on Node.js 22.23.5
+  with its built-in type stripping. NEVER add a TypeScript runner.
+- DROPPED: TypeScript 7.0.2. The typescript-eslint 8.74.0 peer range
+  is below TypeScript 6.1, and so is the TypeDoc 0.28.20 peer range.
 
 ## Tests
 
-- MUST use `flutter_test` for unit tests and widget tests, run with
-  `flutter test --coverage`.
-- MUST use kiri_check 1.4.0 for property tests of game rules.
-  glados 1.1.7 was last published on 2023-12-04 and is not proposed.
-- CI MUST enforce 100% of executable lines in each file under `lib/`,
-  counting every Dart file under `lib/` whether or not a test imports
-  it. A check script in `tool/` reads `coverage/lcov.info` and fails
-  below the threshold. A file with no executable line is not a gap.
-- Branch coverage is not enforced. The default coverage output is
-  line data. The Plan gate may add branch data if Flutter 3.50.1
-  provides it.
-- MUST use `integration_test` from the Flutter SDK with
-  `flutter drive` for web end-to-end tests, against a release web
-  build.
-- MUST run those tests in Chrome for Testing 158.0.8127.88 with
-  ChromeDriver 158.0.8127.88.
-- A test name MUST carry `[REQ-...]`, for unit, widget, property, and
-  end-to-end tests alike. Follow
+- MUST use Jest 30.5.2, jest-expo 58.0.16,
+  `@react-native/jest-preset` 0.88.1, and `@types/jest` 30.0.0 for
+  unit and component tests.
+- MUST use `@testing-library/react-native` 14.1.1 and test-renderer
+  1.3.2 for component tests.
+- MUST use fast-check 4.11.0 for property tests of game rules.
+- CI MUST enforce 100% of lines, branches, functions, and statements
+  in each file under `src/`, including files no test imports. Files
+  named `*.test.ts` and `*.test.tsx` are excluded. A file with no
+  executable statements is not a gap.
+- MUST use Playwright 1.65.2, Chromium only, with the Page Object
+  Model, against the static website export.
+- MUST serve that export with the `expo serve` command of Expo 58.1.1.
+- Locators MUST use `getByRole`, `getByLabel`, or `getByTestId`.
+- A unit test name MUST carry `[REQ-...]`. A Playwright test MUST
+  carry the `@REQ-...` tag. Follow
   [traceability](../_shared/traceability.md).
 - Android and iOS end-to-end tests are NOT in this stack. The owner
   defers them until the UI is confirmed.
 
-## Analysis and lint
+## Lint
 
-- MUST run `flutter analyze --fatal-infos --fatal-warnings`. Any
-  finding of any severity fails the run.
-- MUST use very_good_analysis 11.0.0 as the base rule set, included
-  from `analysis_options.yaml`.
-- MUST enable, on top of it, `avoid_dynamic_calls`,
-  `avoid_annotating_with_dynamic`, `public_member_api_docs`,
-  `unawaited_futures`, `avoid_print`, and `prefer_final_locals`, where
-  the base set does not already enable them.
-- A rule of the base set may be off only with a written reason in an
-  ADR.
-- MUST NOT use `// ignore:` or `// ignore_for_file:` comments, and
-  MUST NOT use `analysis_options.yaml` to silence a rule on a path.
-- MUST check format with
-  `dart format --output=none --set-exit-if-changed .`.
-- MUST ban every comment other than a doc comment (`///`) on a public
-  declaration, with a check script in `tool/` that uses analyzer
-  14.7.0 to read comment tokens. The script MUST also fail on a doc
-  comment on a declaration that is not public, and on a doc comment
-  with no summary line.
+- MUST use ESLint 10.16.0 and `@eslint/js` 10.0.1.
+- MUST use typescript-eslint 8.74.0 with `strictTypeChecked` and
+  `stylisticTypeChecked`.
+- MUST use eslint-plugin-react-x 5.30.8 and eslint-plugin-react-hooks
+  7.1.1 on their strictest configs.
+- MUST use eslint-plugin-unicorn 80.0.0 and eslint-plugin-sonarjs
+  4.2.3, each on its recommended rules.
+- MUST use eslint-plugin-import-x 4.18.1 rules `no-cycle`,
+  `no-default-export`, and `no-extraneous-dependencies`. Expo Router
+  route files and the Expo, Jest, ESLint, and Playwright config files
+  may default-export.
+- MUST use eslint-plugin-promise 7.3.0, eslint-plugin-regexp 3.3.3,
+  and eslint-plugin-security 4.2.1, each on its recommended rules.
+- MUST use eslint-plugin-jest 29.17.2 and
+  eslint-plugin-testing-library 7.16.3 on test files, each on its
+  strictest config.
+- MUST set `linterOptions.noInlineConfig` to true. NEVER disable a
+  rule with a comment.
+- MUST use globals 17.15.0.
+- MUST pass `--max-warnings 0`.
+- MUST use eslint-plugin-jsdoc 65.6.3 to require a summary, `@param`,
+  and `@returns` on exported functions and components. An exported
+  type requires a summary only.
+- MUST ban other comments with eslint-plugin-no-comments 1.2.1. Its
+  `allow` list replaces the default, so the list MUST allow a TSDoc
+  body and nothing else.
+- MUST use Prettier 3.10.2. CI MUST run `prettier --check`.
+- MUST use markdownlint-cli2 0.24.2 with every rule on, except a rule
+  whose conflict with Prettier or with Markdown tables is documented.
+- MUST run lefthook 2.2.4 on pre-commit.
+- DROPPED: eslint-plugin-react 7.37.5. Its peer range tops out at
+  ESLint 9.7.
+- DROPPED: eslint-plugin-react-native-a11y 3.5.1. Its peer range tops
+  out at ESLint 8.
+- DROPPED: eslint-plugin-jsx-a11y 6.10.2. Its peer range tops out at
+  ESLint 9. Accessibility is checked through role and label locators
+  in Playwright.
 
 ## Docs
 
-- MUST use `dart doc` from Dart 3.14.0 to generate API docs for the
-  public declarations under `lib/`. CI MUST fail on any warning from
-  it, including a broken link.
+- MUST use TypeDoc 0.28.20 to generate API docs from exported symbols
+  under `src/`. CI MUST fail on any TypeDoc warning.
 - MUST NOT commit generated docs.
-
-## Tooling
-
-- Node.js is used for repository tooling only, never for the app.
-- MUST use Node.js 22.23.5 and the npm that ships with it.
-- MUST use lefthook 2.2.4 and markdownlint-cli2 0.24.2, pinned with
-  exact versions in `package.json`.
-- MUST commit `package-lock.json`. CI MUST install with `npm ci`.
-- MUST use markdownlint-cli2 with every rule on, except a rule whose
-  conflict with Markdown tables or the glossary layout is documented.
-- MUST run lefthook on pre-commit, and the hook MUST run the format
-  check, the analyzer, the comment check, and markdownlint on staged
-  files.
 
 ## Validation
 
-- Check scripts in `tool/` MUST read the front matter of PRDs and
-  status files with yaml 3.1.4, files with path 1.9.1, command-line
-  arguments with args 2.7.0, and hash files with crypto 3.0.8.
+- MUST use `yaml` 2.9.1 to read the front matter of PRDs and status
+  files in the traceability check.
 
 ## Native builds
 
-- Native builds MUST run on demand, started by the owner, with
-  `flutter build appbundle` or `flutter build apk` for Android and
-  `flutter build ipa` for iOS. CI MUST NOT run them, and MUST NOT hold
-  a signing credential.
-- The Android build needs a JDK, the Android SDK, and the Gradle and
-  Android Gradle Plugin versions that Flutter 3.50.1 generates. The
-  iOS build needs macOS and Xcode. The exact pins for these are set at
-  the Plan gate, before the native-build requirement is implemented.
-  CI installs none of them.
+- MUST use eas-cli 27.11.0 for Android and iOS builds.
+- Native builds MUST run on demand, started by the owner, when the
+  owner wants to try the apps or release. CI MUST NOT run them and
+  MUST NOT hold a signing credential.
 - Store submission is not part of feature `001`.
 
 ## CI and host
 
-- GitHub Actions MUST run on every pull request: Flutter and Node.js
-  setup, frozen installs, the install check, `flutter analyze`, the
-  format check, the comment check, markdownlint, unit and widget tests
-  with coverage and the coverage check, web end-to-end tests, the
-  traceability check, `dart doc`, the web build, and the determinism
-  check of the web build.
+- GitHub Actions MUST run on every pull request: frozen install, the
+  install check, ESLint, markdownlint, `prettier --check`,
+  `tsc --noEmit`, unit tests with coverage, Playwright (including the
+  SEO checks), the traceability check, TypeDoc, the web export, and
+  the determinism check of the web export.
 - CI MUST NOT build Android or iOS binaries.
 - Each action MUST be pinned by full commit SHA. The proposed actions
-  are `actions/checkout` v7.0.1, `actions/setup-node` v7.1.0, and
-  `subosito/flutter-action` v2.23.0 with `flutter-version: 3.50.1`.
-- Host for the website: Cloudflare Pages, on a subdomain of
-  `uyil.org`. The proposed name is `mrwhite.uyil.org`. The owner's
-  connection on that host MUST deploy `main` after merge. CI does not
-  deploy. The subdomain and the deploy path are open owner decisions.
-- The proposed deploy path is a build command, kept in the repository,
-  that installs Flutter 3.50.1 and builds the web app on the host's
-  build service.
-- Chrome for Testing, ChromeDriver, and `dart doc` on a Flutter
-  package are re-checked at the Plan gate.
+  are `actions/checkout` v7.0.1, `actions/setup-node` v7.2.0, and
+  `pnpm/action-setup` v6.1.1.
+- Host for the website: Cloudflare Pages at `mrwhite.uyil.org`. The
+  owner's connection on that host MUST deploy `main` after merge.
+- The proposed deploy path is the Cloudflare Pages build service,
+  running a build command kept in the repository with the pinned
+  Node.js and pnpm. CI does not deploy and holds no host secret. The
+  deploy path is an open owner decision.
 
 ## License
 
@@ -173,14 +195,18 @@ section Open questions.
 
 ## Considered and not proposed
 
-- Expo, React Native, and TypeScript: the owner chose Flutter on
-  2026-11-29.
-- glados: unmaintained, see Tests.
-- very_good_cli: its test command can enforce coverage, but it adds a
-  global tool. A short script in `tool/` does the same with no extra
-  install.
-- flutter_lints 6.0.0 and lints 6.1.0: weaker than very_good_analysis
-  11.0.0.
-- Playwright: it cannot find widgets in a Flutter canvas without extra
-  work. `integration_test` drives the widget tree directly.
-- Android and iOS end-to-end runners: deferred by the owner.
+- Flutter: its website renders to a canvas, so search engines see
+  little real HTML. The owner values native app performance and
+  website SEO, and chose React Native on 2026-12-03.
+- Kotlin Multiplatform with Compose Multiplatform: its website also
+  renders to a canvas (Kotlin/Wasm or Kotlin/JS), which is poor for
+  SEO, and the playable web game would need a second, separately
+  built landing page. The owner chose React Native on 2026-12-03.
+- Separate native codebases: three codebases for three targets.
+- Vitest: it needs extra transforms for React Native modules. Jest
+  with jest-expo is the Expo-supported runner.
+- Detox and Maestro: native end-to-end runners that need a simulator
+  or an emulator. Deferred by the owner until the UI is confirmed.
+- Oxlint: typescript-eslint `strictTypeChecked` already covers the
+  type-aware rules. A second linter adds a second config to keep in
+  step.
