@@ -181,8 +181,17 @@ system shall provide an SEO check"). It was not re-reviewed.
 ### 2026-12-03, review 8
 
 Scope: the changed `REQ-HRN-010` (code change with no spec directory
-fails), the Decisions table, and the closed open questions. Verdict
-below.
+fails), the Decisions table, and the closed open questions.
+Blockers: 0. Should-fix: 0. Nit: 4. Verdict: `Pass`.
+Nits left open for the Spec gate:
+
+- The scenario with two features that are not `Delivered` does not
+  restate that every `Delivered` feature is still checked.
+- The spelling of the license holder differs between the owner's quote
+  and the `LICENSE` file. The file keeps `abindran`.
+
+After review 8, the author reworded two Decisions rows. These were not
+re-reviewed.
 
 ## Validation
 
