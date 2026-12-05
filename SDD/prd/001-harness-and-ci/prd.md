@@ -244,8 +244,8 @@ fail and name the file.
 
 ### `REQ-HRN-007`. Web end-to-end tests
 
-The system shall run end-to-end tests in a browser against the static
-web export. All end-to-end automation shall live in the top-level
+The system shall run end-to-end tests in Chromium only, against the
+static web export. All end-to-end automation shall live in the top-level
 `automation/` folder, and the system shall run one test for each case
 in `automation/cases/`.
 
@@ -623,8 +623,9 @@ method through an explicit registry with no reflection.
 IF a case has an unknown key, an unknown step name, or an unknown
 check name, THEN the system shall fail and name the case and the name.
 
-IF a case holds a selector or code, THEN the system shall fail and
-name the case.
+IF a case holds a selector or code, or a case, the runner, or the
+registry names a custom-code hook, THEN the system shall fail and name
+the case.
 
 IF `extends` forms a cycle or names a missing case, THEN the system
 shall fail and name the case.
@@ -644,6 +645,9 @@ shall live in `tests/`.
 - Given a case with an unknown key,
   When the schema validates it,
   Then it fails and names the case and the key.
+- Given a case with a `code` key or a custom-code hook,
+  When the schema validates it,
+  Then it fails and names the case.
 - Given a case with a `selector` key,
   When the schema validates it,
   Then it fails and names the case.
@@ -695,9 +699,8 @@ them.
 1. Approve the PRD, the spec, and the plan. Each approval is the
    owner's exact words, logged in the status file. The owner approved
    [tech stack](../../project/tech-stack.md) on 2026-12-03.
-2. Squash-only merge. Set the repository to allow squash merge only,
-   with the pull request title as the squash commit message. Disable
-   merge commits and rebase merges.
+2. Squash-only merge. Set the repository merge settings as the
+   [git skill](../../_shared/skills/git/SKILL.md) requires.
 3. Branch protection. Protect `main`: require a pull request, require
    the CI checks named in the plan to pass, block direct pushes, and
    apply the rule to administrators.
