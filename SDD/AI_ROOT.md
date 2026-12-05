@@ -22,7 +22,6 @@ Gates live only in [workflow](_shared/workflow.md).
 | Replying at the end of an SDD step | [response-format](_shared/response-format.md) |
 | Writing a requirement | [format](_shared/requirements-format.md) |
 | Adding tests | [traceability](_shared/traceability.md) |
-| Branch, commit, rebase, or PR work | [git](_shared/skills/git/SKILL.md) |
 | Reviewing a PRD, spec, plan or code | [review](_shared/skills/review/SKILL.md) |
 | Writing a PRD | `prd/NNN-feature/` + [template](_shared/templates/prd.md) |
 | Writing a spec | [spec template](_shared/templates/spec.md) |
