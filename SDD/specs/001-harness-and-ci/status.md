@@ -45,6 +45,9 @@ Owner decisions that are not gate approvals. Quotes only.
 | 2026-12-03 | Spec directory rule | Nothing started yet |
 | 2026-12-03 | Tech stack, logged as approval in the next section | Tech stack is fine for now |
 | 2026-12-03 | Tech stack, owner's confirmation | Yes, log "Tech stack is fine for now" as my tech stack approval |
+| 2026-12-05 | SDD update | Apply Tommy's ssd first and go through the files after |
+| 2026-12-05 | Strictness | Everything needs to be strict |
+| 2026-12-05 | Unit test runner | Keep what's best for react native |
 
 ## Approvals
 
@@ -192,6 +195,10 @@ Nits left open for the Spec gate:
 
 After review 8, the author reworded two Decisions rows. These were not
 re-reviewed.
+
+### 2026-12-05, SDD update review
+
+Filled in below after the review rounds.
 
 ## Validation
 

@@ -25,3 +25,10 @@ Then give a verdict: Pass or Changes needed.
 Record the findings in the feature status file. Follow
 [status](../../templates/status.md).
 A Blocker MUST be fixed before the owner gate or the pull request.
+
+A change has at most two review rounds. After round one, the author
+fixes the findings. Round two is the last. After round two, the author
+lists every leftover Should-fix and Nit in the feature status file and
+in the pull request Summary, and does not start a third round. An open
+Blocker after round two stops the change. Ask the owner. Follow
+[git](../git/SKILL.md).
