@@ -57,8 +57,8 @@ This PRD does not restate them. Terms are in
   comments except TSDoc on exports.
 - `REQ-HRN-005` added. A pre-commit hook runs lint and format.
 - `REQ-HRN-006` added. Unit tests enforce the coverage threshold.
-- `REQ-HRN-007` added. Web end-to-end tests run from YAML cases
-  against the export.
+- `REQ-HRN-007` added. Web end-to-end tests run from the cases in
+  `automation/cases/` against the export.
 - `REQ-HRN-008` added. Traceability: every requirement has a test and
   every test has a requirement.
 - `REQ-HRN-009` added. Traceability: live source of requirement IDs.
@@ -551,7 +551,8 @@ the credential.
 ### `REQ-HRN-017`. Local commands
 
 The system shall provide one command for each of lint, the format
-check, the type check, the unit tests, the end-to-end tests, the SEO
+check, the type check, the unit, component, and property tests, the
+end-to-end tests, the SEO
 check, the traceability check, docs generation, the web export, the
 install check, and the determinism check, and one command that runs
 all of them. The repository README shall document them.

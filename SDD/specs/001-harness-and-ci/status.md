@@ -196,9 +196,34 @@ Nits left open for the Spec gate:
 After review 8, the author reworded two Decisions rows. These were not
 re-reviewed.
 
-### 2026-12-05, SDD update review
+### 2026-12-05, SDD update, review round 1
 
-Filled in below after the review rounds.
+Scope: the SDD update (git skill, test folder split, YAML automation
+cases, review cap) and the PRD changes that follow from it.
+Blockers: 0. Should-fix: 3. Nit: 5. Verdict: `Changes needed`.
+Should-fix findings, all fixed:
+
+- `prd.md:698` The Owner-only steps restated git settings.
+- `prd.md:247` `REQ-HRN-007` did not say Chromium only.
+- `prd.md:619` `REQ-HRN-019` had no rule against a custom-code hook.
+
+### 2026-12-05, SDD update, review round 2 (last round)
+
+Blockers: 0. Should-fix: 3. Nit: 5. Verdict: `Changes needed`.
+Should-fix findings, fixed after the round and not re-reviewed, because
+a change has at most two rounds:
+
+- `bootstrap-harness/SKILL.md:25` named integration tests.
+- Both PR templates lacked a Summary line for the owner-only steps.
+
+Leftover Nits for the Spec gate:
+
+- The review 4 note above still describes the earlier traceability
+  wording. It is a history record and stays as written.
+- The `REQ-HRN-007` and `REQ-HRN-019` text does not name every
+  `automation/` subfolder. The tech stack Repository layout does.
+
+There is no open Blocker.
 
 ## Validation
 

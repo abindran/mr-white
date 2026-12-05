@@ -22,7 +22,8 @@ NEVER name a tool or version that the stack file does not list.
 4. MUST add the stack's pre-commit hook, and it MUST run lint and
    format.
 5. MUST add unit tests with the stack's enforced coverage threshold.
-6. MUST add integration tests as the stack's rules require.
+6. MUST add the stack's end-to-end automation as the stack's rules
+   require.
 7. MUST add a traceability check that fails on an untested requirement
    ID or an orphan test. Follow [traceability](../../traceability.md).
    Do not restate it.

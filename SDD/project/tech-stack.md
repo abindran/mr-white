@@ -98,7 +98,8 @@
   in each file under `src/`, including files no test imports. The
   `tests/` and `automation/` folders are not coverage targets. A file
   with no executable statements is not a gap.
-- Unit, property, and golden tests MUST live in `tests/`. The owner
+- Unit, property, and golden tests MUST live in `tests/`. A golden test
+  compares an output with a committed reference file. The owner
   decided on 2026-12-05 to keep Jest, with React Native Testing
   Library and fast-check, for `tests/`.
 - MUST use Playwright 1.65.2, Chromium only, with the Page Object
