@@ -1,8 +1,9 @@
 # Tech stack
 
-> **APPROVED by the owner on 2026-12-03.** The approval is logged,
-> with the owner's exact words, in the Approvals table of the feature
-> `001` status file. Versions were read from the npm registry, the
+> **APPROVED by the owner on 2026-12-03,** except the item marked
+> PENDING OWNER APPROVAL. The approval is logged, with the owner's
+> exact words, in the Approvals table of the feature `001` status
+> file. Versions were read from the npm registry, the
 > Node.js release index, the Expo documentation, and GitHub releases
 > on 2026-12-03. They MUST be re-checked, with their peer ranges, at
 > the Plan gate of feature `001`. A change to this file needs the
@@ -94,18 +95,61 @@
   1.3.2 for component tests.
 - MUST use fast-check 4.11.0 for property tests of game rules.
 - CI MUST enforce 100% of lines, branches, functions, and statements
-  in each file under `src/`, including files no test imports. Files
-  named `*.test.ts` and `*.test.tsx` are excluded. A file with no
-  executable statements is not a gap.
+  in each file under `src/`, including files no test imports. The
+  `tests/` and `automation/` folders are not coverage targets. A file
+  with no executable statements is not a gap.
+- Unit, property, and golden tests MUST live in `tests/`. The owner
+  decided on 2026-12-05 to keep Jest, with React Native Testing
+  Library and fast-check, for `tests/`.
 - MUST use Playwright 1.65.2, Chromium only, with the Page Object
-  Model, against the static website export.
+  Model and YAML cases, against the static website export. See
+  Automation.
 - MUST serve that export with the `expo serve` command of Expo 58.1.1.
-- Locators MUST use `getByRole`, `getByLabel`, or `getByTestId`.
 - A unit test name MUST carry `[REQ-...]`. A Playwright test MUST
   carry the `@REQ-...` tag. Follow
   [traceability](../_shared/traceability.md).
+- Every lint, type, format, and documentation check MUST run at its
+  strictest setting, and a warning MUST be an error.
 - Android and iOS end-to-end tests are NOT in this stack. The owner
   defers them until the UI is confirmed.
+
+## Repository layout
+
+- `src/`: the app.
+- `tests/`: unit, property, and golden tests, including the unit tests
+  for the automation schema, the registry, and the unknown-name
+  failures.
+- `automation/`: all Playwright automation, with these folders and
+  file:
+  - `cases/`: YAML cases.
+  - `pages/`: page objects.
+  - `components/`: component objects shared by pages.
+  - `schema/`: the strict Zod schema of a case.
+  - `registry/`: explicit maps from step names and check names to
+    page-object methods. NEVER use reflection or dynamic lookup.
+  - `runner/`: reads the cases and registers one Playwright test for
+    each case.
+  - `fixtures/`: Playwright fixtures.
+  - `playwright.config.ts`: the Playwright config.
+
+## Automation
+
+- A case has `id` (a REQ ID), `name`, `page`, optional `extends`,
+  `steps`, `checks`, and optional `tags`.
+- `extends` MUST be acyclic and MUST resolve deterministically.
+- A step or a check is a name, with optional data and expected values.
+- NEVER put a selector or code in YAML. NEVER add a custom-code escape
+  hatch. An unknown step name, check name, or key MUST fail.
+- Locators MUST use accessible roles and names first. `getByTestId`
+  is the fallback only.
+- MUST register one Playwright test for each case.
+- MUST use the HTML reporter only. MUST keep screenshots and traces on
+  failure.
+- MUST use `yaml` 2.9.1 to read cases, as in Validation.
+- PENDING OWNER APPROVAL: Zod 4.6.7 for the case schema, with every
+  object schema strict. Zod is a new dependency. It is not approved
+  and MUST NOT be installed until the owner approves it. Version read
+  from the npm registry on 2026-12-05.
 
 ## Lint
 
@@ -129,6 +173,8 @@
   rule with a comment.
 - MUST use globals 17.15.0.
 - MUST pass `--max-warnings 0`.
+- MUST lint `src/`, `tests/`, `automation/`, and the repository
+  scripts, all at the same strictness.
 - MUST use eslint-plugin-jsdoc 65.6.3 to require a summary, `@param`,
   and `@returns` on exported functions and components. An exported
   type requires a summary only.

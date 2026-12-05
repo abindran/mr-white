@@ -57,7 +57,8 @@ This PRD does not restate them. Terms are in
   comments except TSDoc on exports.
 - `REQ-HRN-005` added. A pre-commit hook runs lint and format.
 - `REQ-HRN-006` added. Unit tests enforce the coverage threshold.
-- `REQ-HRN-007` added. Web end-to-end tests run against the export.
+- `REQ-HRN-007` added. Web end-to-end tests run from YAML cases
+  against the export.
 - `REQ-HRN-008` added. Traceability: every requirement has a test and
   every test has a requirement.
 - `REQ-HRN-009` added. Traceability: live source of requirement IDs.
@@ -74,6 +75,8 @@ This PRD does not restate them. Terms are in
 - `REQ-HRN-018` added. Every website route is indexable static HTML
   with meta tags, Open Graph tags, and structured data, listed in a
   sitemap and allowed by `robots.txt`.
+- `REQ-HRN-019` added. YAML automation cases are strict, resolved
+  deterministically, and map only to named steps and checks.
 
 Status, shipped specs, and append-only PRDs:
 [workflow](../../_shared/workflow.md).
@@ -160,9 +163,9 @@ IF the type check reports any error, THEN the check shall fail.
 
 ### `REQ-HRN-004`. Lint and format with zero warnings
 
-The system shall lint the source, the tests, the scripts, and the
-Markdown with the linters in the tech stack, and shall check format
-with the formatter in the tech stack.
+The system shall lint the source, the tests, the automation, the
+scripts, and the Markdown with the linters in the tech stack, and
+shall check format with the formatter in the tech stack.
 
 IF any check reports a warning or an error, THEN the check shall
 fail.
@@ -219,7 +222,8 @@ IF either check fails, THEN the system shall reject the commit.
 
 The system shall run unit tests, component tests, and any property
 tests, and shall enforce the coverage threshold in the tech stack over
-each file under `src/`.
+each file under `src/`. The `tests/` and `automation/` folders are not
+coverage targets. Unit, property, and golden tests live in `tests/`.
 
 IF coverage of a file is below the threshold, THEN the test run shall
 fail and name the file.
@@ -234,21 +238,39 @@ fail and name the file.
 - Given tests that reach every line, branch, function, and statement,
   When the unit tests run with coverage,
   Then the run passes.
+- Given a file under `tests/` or `automation/` that no test reaches,
+  When the unit tests run with coverage,
+  Then the coverage check does not count it.
 
 ### `REQ-HRN-007`. Web end-to-end tests
 
 The system shall run end-to-end tests in a browser against the static
-web export.
+web export. All end-to-end automation shall live in the top-level
+`automation/` folder, and the system shall run one test for each case
+in `automation/cases/`.
+
+The system shall keep the screenshot and the trace of a failed test,
+and shall write an HTML report and no other report.
+
+Locators shall use accessible roles and names first, and a test ID only
+when no role and name fits.
 
 IF no web export exists, THEN the run shall fail and name the missing
 export.
 
 - Given the web export is served,
-  When the shell test opens the site,
+  When the shell case runs,
   Then it finds the text "Mr. White" as the on-screen title.
 - Given no web export exists,
   When the end-to-end run starts,
   Then it exits non-zero and names the missing export.
+- Given three case files,
+  When the end-to-end run lists its tests,
+  Then it lists three tests, one for each case.
+- Given a failing case,
+  When the run ends,
+  Then the report folder holds an HTML report, a screenshot, and a
+  trace for that case, and holds no other report format.
 
 ### `REQ-HRN-008`. Traceability of tests
 
@@ -256,10 +278,11 @@ The system shall provide a traceability check that implements the
 rules in [traceability](../../_shared/traceability.md).
 
 A test is a test case in any file that a test runner in the tech stack
-loads. A test references a requirement ID when its name carries
-`[REQ-...]` or it carries the tag `@REQ-...`. An ID is checked against
-the live sources of every feature, whether or not that feature is
-checked in the run.
+loads, and a case in `automation/cases/` counts as a test. A test
+references a requirement ID when its name carries `[REQ-...]` or it
+carries the tag `@REQ-...`. The `id` of a case is its requirement ID.
+An ID is checked against the live sources of every feature, whether or
+not that feature is checked in the run.
 
 IF a live requirement of a checked feature has no test tagged with its
 ID, THEN the system shall fail the check and name the ID.
@@ -427,8 +450,8 @@ IF the generator reports a warning, THEN the generation shall fail.
 
 WHEN a pull request is opened or updated, the system shall run a CI
 workflow that runs every check required by `REQ-HRN-002` through
-`REQ-HRN-004`, `REQ-HRN-006` through `REQ-HRN-012`, `REQ-HRN-014`, and
-`REQ-HRN-018`,
+`REQ-HRN-004`, `REQ-HRN-006` through `REQ-HRN-012`, `REQ-HRN-014`,
+`REQ-HRN-018`, and `REQ-HRN-019`,
 and the steps the CI section of the tech stack names.
 
 IF any check fails, THEN the workflow shall fail.
@@ -530,8 +553,8 @@ the credential.
 The system shall provide one command for each of lint, the format
 check, the type check, the unit tests, the end-to-end tests, the SEO
 check, the traceability check, docs generation, the web export, the
-install check, and the determinism check, and one command that runs all of
-them. The repository README shall document them.
+install check, and the determinism check, and one command that runs
+all of them. The repository README shall document them.
 
 The CI workflow shall run the same commands.
 
@@ -586,6 +609,54 @@ disagree, THEN the SEO check shall fail and name the route.
 - Given a route with no meta description,
   When the SEO check runs,
   Then it exits non-zero and names the route.
+
+### `REQ-HRN-019`. YAML automation cases
+
+The system shall describe each end-to-end case as one YAML file in
+`automation/cases/`. A case has an `id` that is a requirement ID, a
+`name`, a `page`, optional `extends`, `steps`, `checks`, and optional
+`tags`. A step or a check is a name, with optional data and expected
+values. The system shall validate every case against a strict schema,
+and shall map each step name and each check name to a page-object
+method through an explicit registry with no reflection.
+
+IF a case has an unknown key, an unknown step name, or an unknown
+check name, THEN the system shall fail and name the case and the name.
+
+IF a case holds a selector or code, THEN the system shall fail and
+name the case.
+
+IF `extends` forms a cycle or names a missing case, THEN the system
+shall fail and name the case.
+
+The system shall resolve `extends` in the same order every time, so
+that the same cases produce the same resolved case.
+
+Unit tests for the schema, the registry, and the unknown-name failures
+shall live in `tests/`.
+
+- Given a case with an unknown step name,
+  When the case is loaded,
+  Then it fails and names the case and the step.
+- Given a case with an unknown check name,
+  When the case is loaded,
+  Then it fails and names the case and the check.
+- Given a case with an unknown key,
+  When the schema validates it,
+  Then it fails and names the case and the key.
+- Given a case with a `selector` key,
+  When the schema validates it,
+  Then it fails and names the case.
+- Given two cases that extend each other,
+  When the cases are resolved,
+  Then it fails and names a case in the cycle.
+- Given a case that extends a case that does not exist,
+  When the cases are resolved,
+  Then it fails and names the case.
+- Given the same cases resolved twice,
+  When the results are compared,
+  Then they are identical.
+
 
 ### Owner-dependent scenarios
 
@@ -658,6 +729,12 @@ stack decision of 2026-12-03 replaces the Flutter decision of
 | Stack | React Native with Expo, Expo Router, and react-native-web, in strict TypeScript, one codebase for Android, iOS, and the website (2026-12-03). [tech stack](../../project/tech-stack.md) holds the pins and was approved by the owner on 2026-12-03. |
 | Tech stack approval | Approved on 2026-12-03, with the owner's confirmation. Logged in the status file, Approvals. The PRD is not approved. |
 | Language version | TypeScript 6 is accepted. |
+| Unit test runner | Jest, with React Native Testing Library and fast-check, in `tests/`. The owner's words: "Keep what's best for react native". |
+| Strictness | Every lint, type, format, and documentation check runs at its strictest setting, and a warning is an error. |
+| Test folders | Unit, property, and golden tests live in `tests/`. All Playwright automation lives in `automation/`. Neither is a coverage target. |
+| Automation cases | YAML cases with a page object model, strict schema, no selectors in YAML, explicit registry, one Playwright test per case, Chromium only, HTML report only, screenshots and traces kept on failure. |
+| Review rounds | At most two fresh-context review rounds per change. Leftover findings are listed in the pull request. |
+| Git rules | One git skill holds every git rule. `docs` is a change type. |
 | Website SEO | A requirement. Website performance matters less. See `REQ-HRN-018`. |
 | Host and domain | The host named in the tech stack, at `mrwhite.uyil.org` (confirmed). |
 | Coverage | The proposed threshold in the tech stack is accepted. |
@@ -678,4 +755,8 @@ stack decision of 2026-12-03 replaces the Flutter decision of
 Each has a recommendation. The owner decides. Answers are logged in
 the status file under Inputs.
 
-None. The tech stack question is closed.
+1. **Zod.** The strict case schema needs Zod 4.6.7, a new dependency
+   that the tech stack marks as pending owner approval. Recommendation:
+   approve it with `Approved Zod 4.6.7`, because the schema is the way
+   to reject unknown keys and selectors strictly. The alternative is a
+   hand-written validator, which is more code to cover with tests.

@@ -2,6 +2,8 @@
 
 - Output is deterministic. The same inputs produce the same bytes.
 - Lint is strict. Zero warnings.
+- Every lint, type, format, and documentation check runs at its
+  strictest setting. A warning is an error.
 - One React Native codebase serves the website, the Android app, and
   the iOS app. A behavior MUST NOT exist on one target only unless its
   PRD says so.

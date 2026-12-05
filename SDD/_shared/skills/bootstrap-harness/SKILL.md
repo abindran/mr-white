@@ -32,4 +32,5 @@ NEVER name a tool or version that the stack file does not list.
 10. MUST deploy `main` to the host named in the stack.
 11. MUST list owner-only steps in the pull request, and NEVER work
     around them: repository merge settings (squash only, title as the
-    message), connecting the host, and secrets.
+    message; follow [git](../git/SKILL.md)), connecting the host, and
+    secrets.
