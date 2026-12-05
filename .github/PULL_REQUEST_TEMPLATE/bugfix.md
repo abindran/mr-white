@@ -9,6 +9,8 @@
 
 Why this fix is needed, and what changed.
 
+Leftover review findings, or None.
+
 ## Current behavior
 
 What happens now.
