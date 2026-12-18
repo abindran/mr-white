@@ -13,7 +13,7 @@ PRD: [prd](../../prd/001-harness-and-ci/prd.md).
 
 ## Phase
 
-Current phase: `Deliver`
+Current phase: `Delivered`
 
 ## Inputs
 
