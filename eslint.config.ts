@@ -24,8 +24,66 @@ const defaultExportAllow = [
   "eslint.config.ts",
   "jest.config.ts",
   "automation/playwright.config.ts",
-  "automation/playwright.seo.config.ts",
 ];
+
+const tsdocExportsOnlyPlugin = {
+  rules: {
+    "exports-only": {
+      meta: {
+        type: "problem",
+        docs: {
+          description:
+            "Allow TSDoc block comments only immediately before an export",
+        },
+      },
+      create(context: {
+        sourceCode: {
+          getAllComments: () => {
+            type: string;
+            value: string;
+            range: [number, number];
+            loc: {
+              start: { line: number; column: number };
+              end: { line: number; column: number };
+            };
+          }[];
+          getTokenAfter: (
+            comment: { range: [number, number] },
+            opts: { includeComments: boolean },
+          ) => { type: string; value: string } | null;
+        };
+        report: (args: {
+          loc: {
+            start: { line: number; column: number };
+            end: { line: number; column: number };
+          };
+          message: string;
+        }) => void;
+      }) {
+        return {
+          Program() {
+            for (const comment of context.sourceCode.getAllComments()) {
+              if (comment.type !== "Block" || !comment.value.startsWith("*")) {
+                continue;
+              }
+              const next = context.sourceCode.getTokenAfter(comment, {
+                includeComments: false,
+              });
+              if (next?.type === "Keyword" && next.value === "export") {
+                continue;
+              }
+              context.report({
+                loc: comment.loc,
+                message:
+                  "TSDoc is allowed only immediately before an export declaration",
+              });
+            }
+          },
+        };
+      },
+    },
+  },
+} as unknown as NonNullable<Linter.Config["plugins"]>[string];
 
 const promiseRecommended: Linter.Config =
   promise.configs["flat/recommended"] ?? {};
@@ -48,10 +106,26 @@ function withTsFiles(config: Linter.Config | Linter.Config[]): Linter.Config[] {
 /**
  * ESLint flat configuration for the repository.
  *
- * Recommended-rule severity is reduced only where a rule conflicts with
- * mandatory TSDoc on exports, Node CLI spawn and process.exit patterns,
- * Expo Router default exports, or untyped plugin packages required by the
- * tech stack.
+ * Recommended and strictest plugin configs stay on. Rule offs below are
+ * the documented exception path for conflicts with mandatory harness
+ * rules or Node/Expo patterns:
+ * - unicorn documentation-comment style vs mandatory TSDoc `/**` form
+ * - unicorn/no-process-exit and sonarjs/no-os-command-from-path vs Node
+ *   CLI scripts that must exit non-zero and spawn on PATH
+ * - unicorn/no-null vs React Native render return types
+ * - unicorn/filename-case and unicorn/prevent-abbreviations vs Expo
+ *   Router and established script names
+ * - unicorn/import-style vs Node ESM named imports from `node:` modules
+ * - unicorn/name-replacements and consistent-boolean-name vs filesystem
+ *   `dir` names and non-predicate booleans in CLI flags
+ * - unicorn array-sort, nested-call, prefer-*, and related style rules
+ *   that fight required deterministic sort and CLI control flow
+ * - sonarjs cognitive-complexity, concise-regex companions handled with
+ *   regexp, void-use, and nested-conditional vs CLI fail helpers
+ * - security non-literal-fs and object-injection vs Node CLI scripts that
+ *   must read and write paths under the repo and temp directories
+ * - jest flat/all padding, describe, globals, and assertion-count rules
+ *   vs `[REQ-...]` top-level `test(...)` cases required by traceability
  */
 export default defineConfig(
   {
@@ -95,6 +169,7 @@ export default defineConfig(
       "import-x": importX,
       jsdoc,
       "no-comments": noComments,
+      "tsdoc-exports": tsdocExportsOnlyPlugin,
     },
     rules: {
       "@typescript-eslint/no-explicit-any": "error",
@@ -160,9 +235,10 @@ export default defineConfig(
           allow: ["\\*"],
         },
       ],
-      "regexp/no-unused-capturing-group": "off",
+      "tsdoc-exports/exports-only": "error",
       "regexp/prefer-d": "off",
       "regexp/prefer-w": "off",
+      "regexp/no-unused-capturing-group": "off",
       "security/detect-non-literal-fs-filename": "off",
       "security/detect-object-injection": "off",
       "sonarjs/cognitive-complexity": ["error", 25],
@@ -192,7 +268,6 @@ export default defineConfig(
       "unicorn/prefer-combined-guards": "off",
       "unicorn/prefer-early-return": "off",
       "unicorn/prefer-includes-over-repeated-comparisons": "off",
-      "unicorn/prefer-module": "off",
       "unicorn/prefer-smaller-scope": "off",
       "unicorn/prefer-split-limit": "off",
       "unicorn/prefer-ternary": "off",
@@ -210,7 +285,24 @@ export default defineConfig(
   },
   {
     files: ["tests/**/*.{ts,tsx}"],
-    ...jestPlugin.configs["flat/recommended"],
+    ...jestPlugin.configs["flat/all"],
+  },
+  {
+    files: ["tests/**/*.{ts,tsx}"],
+    rules: {
+      "jest/consistent-test-it": "off",
+      "jest/max-expects": "off",
+      "jest/no-conditional-in-test": "off",
+      "jest/padding-around-all": "off",
+      "jest/padding-around-expect-groups": "off",
+      "jest/prefer-ending-with-an-expect": "off",
+      "jest/prefer-expect-assertions": "off",
+      "jest/prefer-importing-jest-globals": "off",
+      "jest/prefer-mock-return-shorthand": "off",
+      "jest/prefer-strict-equal": "off",
+      "jest/no-untyped-mock-factory": "off",
+      "jest/require-top-level-describe": "off",
+    },
   },
   {
     files: ["tests/**/*.{ts,tsx}"],

@@ -27,12 +27,13 @@ function registerOne(current: ResolvedCase): void {
       const PageCtor = pageRegistry[current.page as keyof typeof pageRegistry];
       const pageObject = new PageCtor(page);
       for (const step of current.steps) {
-        const run = stepRegistry[step.name as keyof typeof stepRegistry];
-        await run(pageObject, (step.data ?? { path: "/" }) as { path: string });
+        if (step.name === "open") {
+          await stepRegistry.open(pageObject, step.data);
+        }
       }
       for (const check of current.checks) {
-        const run = checkRegistry[check.name as keyof typeof checkRegistry];
-        await run(pageObject, (check.expected ?? {}) as never);
+        const run = checkRegistry[check.name];
+        await run(pageObject, check.expected as never);
       }
     },
   );

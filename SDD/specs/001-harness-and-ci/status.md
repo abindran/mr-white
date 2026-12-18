@@ -13,7 +13,7 @@ PRD: [prd](../../prd/001-harness-and-ci/prd.md).
 
 ## Phase
 
-Current phase: `Tasks`
+Current phase: `Review the code`
 
 ## Inputs
 
@@ -360,6 +360,52 @@ Nit:
   `continue-on-error`.
 
 Line numbers above are from the plan as round 2 read it.
+
+### 2026-12-18, code review round 1
+
+Scope: Feature `001` implementation on branch
+`feature__001_harness_and_ci`. The reviewer was a fresh subagent and
+received file paths only.
+Blockers: 4. Should-fix: 4. Nit: 4. Verdict: `Changes needed`.
+
+Blockers, fixed before round 2 unless noted:
+
+- `eslint.config.ts` / `automation/pages/shell.ts` — `no-comments`
+  allowed every `/**` block; method TSDoc and non-export TSDoc were
+  lint-clean. Fixed with export-only TSDoc rule and removal of method
+  TSDoc.
+- `automation/schema/case.ts` — optional `data`/`expected` maps accepted
+  unknown keys. Fixed with strict discriminated unions.
+- `.github/workflows/ci.yml` / `README.md` / `package.json` /
+  `tests/workflow.test.ts` — Spec and plan say `pnpm docs`; pnpm
+  `12.26.0` reserves bare `pnpm docs` for opening package docs, so the
+  harness must invoke `pnpm run docs`. Left open for owner ADR.
+- `eslint.config.ts` / `automation/playwright.seo.config.ts` — SEO
+  Playwright config was a second default-export allowlist entry. Fixed
+  by merging into `automation/playwright.config.ts` and deleting the
+  SEO config file.
+
+Should-fix, fixed before round 2:
+
+- `eslint.config.ts` — many recommended-rule offs had no exception
+  path. Documented the offs in the config export TSDoc; switched Jest
+  to `flat/all` with documented test-convention offs.
+- `eslint.config.ts` — Jest used `flat/recommended` instead of
+  `flat/all`. Fixed.
+- `lefthook.yml` — hooks ran `pnpm exec` tools instead of `pnpm lint`
+  and `pnpm format:check`. Fixed.
+- `scripts/ensure-export.ts` — missing tagged failure test. Fixed in
+  `tests/ensure-export.test.ts`.
+
+Nits:
+
+- `scripts/coverage-check.ts` — discarded `coveredSrc` set. Fixed.
+- `scripts/export-web.ts` — `injectHeadTags` duplicates Expo `Head`
+  tags. Left open.
+- `tests/home-screen.test.tsx` — unit uses role `header`; e2e uses
+  `heading`. Left open (RN vs web role names).
+- `automation/playwright.config.ts` — HTML report folder. Fixed to
+  repo-root `playwright-report/`.
 
 ## Validation
 

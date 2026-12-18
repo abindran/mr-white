@@ -1,71 +1,121 @@
 import { z } from "zod";
 
-const stringMap = z.record(z.string(), z.string());
-
-const stepSchema = z
+const openStepSchema = z
   .object({
-    name: z.string().min(1),
-    data: stringMap.optional(),
-    expected: stringMap.optional(),
+    name: z.literal("open"),
+    data: z
+      .object({
+        path: z.string(),
+      })
+      .strict(),
   })
   .strict();
 
-const checkExpected = z.union([
-  stringMap,
-  z
-    .object({
-      urls: z.array(z.string()),
-    })
-    .strict(),
-  z
-    .object({
-      name: z.string(),
-      content: z.string(),
-    })
-    .strict(),
-  z
-    .object({
-      title: z.string(),
-      description: z.string(),
-      type: z.string(),
-      url: z.string(),
-    })
-    .strict(),
-  z
-    .object({
-      context: z.string(),
-      type: z.string(),
-    })
-    .strict(),
-  z
-    .object({
-      href: z.string(),
-    })
-    .strict(),
-  z
-    .object({
-      text: z.string(),
-    })
-    .strict(),
-  z
-    .object({
-      name: z.string(),
-    })
-    .strict(),
-  z
-    .object({
-      sitemap: z.string(),
-    })
-    .strict(),
+const headingCheckSchema = z
+  .object({
+    name: z.literal("heading"),
+    expected: z
+      .object({
+        name: z.string(),
+      })
+      .strict(),
+  })
+  .strict();
+
+const titleCheckSchema = z
+  .object({
+    name: z.literal("title"),
+    expected: z
+      .object({
+        text: z.string(),
+      })
+      .strict(),
+  })
+  .strict();
+
+const metaCheckSchema = z
+  .object({
+    name: z.literal("meta"),
+    expected: z
+      .object({
+        name: z.string(),
+        content: z.string(),
+      })
+      .strict(),
+  })
+  .strict();
+
+const canonicalCheckSchema = z
+  .object({
+    name: z.literal("canonical"),
+    expected: z
+      .object({
+        href: z.string(),
+      })
+      .strict(),
+  })
+  .strict();
+
+const openGraphCheckSchema = z
+  .object({
+    name: z.literal("openGraph"),
+    expected: z
+      .object({
+        title: z.string(),
+        description: z.string(),
+        type: z.string(),
+        url: z.string(),
+      })
+      .strict(),
+  })
+  .strict();
+
+const jsonLdCheckSchema = z
+  .object({
+    name: z.literal("jsonLd"),
+    expected: z
+      .object({
+        context: z.string(),
+        type: z.string(),
+      })
+      .strict(),
+  })
+  .strict();
+
+const sitemapCheckSchema = z
+  .object({
+    name: z.literal("sitemap"),
+    expected: z
+      .object({
+        urls: z.array(z.string()),
+      })
+      .strict(),
+  })
+  .strict();
+
+const robotsCheckSchema = z
+  .object({
+    name: z.literal("robots"),
+    expected: z
+      .object({
+        sitemap: z.string(),
+      })
+      .strict(),
+  })
+  .strict();
+
+const stepSchema = z.discriminatedUnion("name", [openStepSchema]);
+
+const checkSchema = z.discriminatedUnion("name", [
+  headingCheckSchema,
+  titleCheckSchema,
+  metaCheckSchema,
+  canonicalCheckSchema,
+  openGraphCheckSchema,
+  jsonLdCheckSchema,
+  sitemapCheckSchema,
+  robotsCheckSchema,
 ]);
-
-const checkSchema = z
-  .object({
-    name: z.string().min(1),
-    data: stringMap.optional(),
-    expected: checkExpected.optional(),
-  })
-  .strict();
 
 /** Zod schema for a YAML automation case. */
 export const caseSchema = z

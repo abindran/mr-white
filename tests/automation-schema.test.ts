@@ -29,6 +29,30 @@ test("[REQ-HRN-019] schema fails an unknown top-level key", () => {
   expect(result.success).toBe(false);
 });
 
+test("[REQ-HRN-019] schema fails unknown keys inside open data", () => {
+  const result = caseSchema.safeParse({
+    ...validCase(),
+    steps: [{ name: "open", data: { path: "/", extra: "nope" } }],
+  });
+  expect(result.success).toBe(false);
+});
+
+test("[REQ-HRN-019] schema fails open step without data", () => {
+  const result = caseSchema.safeParse({
+    ...validCase(),
+    steps: [{ name: "open" }],
+  });
+  expect(result.success).toBe(false);
+});
+
+test("[REQ-HRN-019] schema fails heading check without expected", () => {
+  const result = caseSchema.safeParse({
+    ...validCase(),
+    checks: [{ name: "heading" }],
+  });
+  expect(result.success).toBe(false);
+});
+
 test("[REQ-HRN-019] findForbiddenKey names selector code hook script and eval", () => {
   expect(findForbiddenKey({ code: "1" })).toBe("code");
   expect(findForbiddenKey({ nested: { selector: "a" } })).toBe("selector");

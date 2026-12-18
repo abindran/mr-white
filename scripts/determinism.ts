@@ -65,11 +65,6 @@ function copyProject(target: string): void {
   }
 }
 
-/**
- * Builds one clean export in a temporary directory.
- * @param label - Label used in the temp directory name.
- * @returns Absolute path to the export `dist` directory.
- */
 function buildExport(label: string): string {
   const dir = mkdtempSync(join(tmpdir(), `mr-white-${label}-`));
   copyProject(dir);

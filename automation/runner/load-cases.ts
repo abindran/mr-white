@@ -25,6 +25,40 @@ function fail(message: string): never {
   throw new Error(message);
 }
 
+function isRecord(value: unknown): value is Record<string, unknown> {
+  return value !== null && typeof value === "object" && !Array.isArray(value);
+}
+
+function assertKnownStepNames(rel: string, steps: unknown): void {
+  if (!Array.isArray(steps)) {
+    return;
+  }
+  for (const step of steps) {
+    if (!isRecord(step) || typeof step["name"] !== "string") {
+      continue;
+    }
+    const stepName = step["name"];
+    if (!(stepName in stepRegistry)) {
+      fail(`case ${rel} has unknown step ${stepName}`);
+    }
+  }
+}
+
+function assertKnownCheckNames(rel: string, checks: unknown): void {
+  if (!Array.isArray(checks)) {
+    return;
+  }
+  for (const check of checks) {
+    if (!isRecord(check) || typeof check["name"] !== "string") {
+      continue;
+    }
+    const checkName = check["name"];
+    if (!(checkName in checkRegistry)) {
+      fail(`case ${rel} has unknown check ${checkName}`);
+    }
+  }
+}
+
 /**
  * Scans a directory tree for custom-code hook strings.
  * @param dir - Directory to scan recursively.
@@ -136,6 +170,14 @@ export function loadCasesFromDirectory(
     if (forbidden !== null) {
       fail(`case ${rel} has forbidden key ${forbidden}`);
     }
+    if (isRecord(parsed)) {
+      assertKnownStepNames(rel, parsed["steps"]);
+      assertKnownCheckNames(rel, parsed["checks"]);
+      const page = parsed["page"];
+      if (typeof page === "string" && !(page in pageRegistry)) {
+        fail(`case ${rel} has unknown page ${page}`);
+      }
+    }
     const result = caseSchema.safeParse(parsed);
     if (!result.success) {
       const issue = result.error.issues[0];
@@ -143,19 +185,6 @@ export function loadCasesFromDirectory(
       fail(`case ${rel} has unknown key ${key}`);
     }
     const value = result.data;
-    if (!(value.page in pageRegistry)) {
-      fail(`case ${rel} has unknown page ${value.page}`);
-    }
-    for (const step of value.steps) {
-      if (!(step.name in stepRegistry)) {
-        fail(`case ${rel} has unknown step ${step.name}`);
-      }
-    }
-    for (const check of value.checks) {
-      if (!(check.name in checkRegistry)) {
-        fail(`case ${rel} has unknown check ${check.name}`);
-      }
-    }
     const existing = byName.get(value.name);
     if (existing !== undefined) {
       fail(`duplicate case name ${value.name}: ${existing} and ${rel}`);

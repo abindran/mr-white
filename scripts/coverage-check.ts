@@ -91,12 +91,6 @@ function main(): void {
       failures.push(rel);
     }
   }
-  const coveredSrc = new Set(
-    Object.values(data)
-      .map((file) => toRepoPath(file.path))
-      .filter((rel) => rel.startsWith("src/")),
-  );
-  void coveredSrc;
   if (failures.length > 0) {
     for (const file of failures) {
       process.stderr.write(`coverage check failed: ${file}\n`);

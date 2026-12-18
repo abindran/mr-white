@@ -1,4 +1,7 @@
 import { defineConfig, devices } from "@playwright/test";
+import { join } from "node:path";
+
+const reportDir = join(import.meta.dirname, "..", "playwright-report");
 
 /**
  * Playwright configuration for Mr. White web automation.
@@ -10,7 +13,7 @@ export default defineConfig({
   forbidOnly: true,
   retries: 0,
   workers: 1,
-  reporter: [["html", { open: "never", outputFolder: "playwright-report" }]],
+  reporter: [["html", { open: "never", outputFolder: reportDir }]],
   use: {
     baseURL: "http://127.0.0.1:8081",
     screenshot: "only-on-failure",
@@ -22,6 +25,14 @@ export default defineConfig({
       use: {
         ...devices["Desktop Chrome"],
         javaScriptEnabled: true,
+      },
+    },
+    {
+      name: "chromium-seo",
+      grep: /@seo\b/u,
+      use: {
+        ...devices["Desktop Chrome"],
+        javaScriptEnabled: false,
       },
     },
   ],
