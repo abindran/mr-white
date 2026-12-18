@@ -13,7 +13,7 @@ PRD: [prd](../../prd/001-harness-and-ci/prd.md).
 
 ## Phase
 
-Current phase: `Review the code`
+Current phase: `Verify`
 
 ## Inputs
 
@@ -51,14 +51,15 @@ Owner decisions that are not gate approvals. Quotes only.
 
 ## Approvals
 
-| Date       | Gate                                       | Owner's words              |
-| ---------- | ------------------------------------------ | -------------------------- |
-| 2026-12-03 | Tech stack                                 | Tech stack is fine for now |
-| 2026-12-18 | PRD                                        | Proceed . Approved 001 PRD |
-| 2026-12-18 | Spec                                       | Approved                   |
-| 2026-12-18 | Dependency (Zod 4.6.7)                     | Approved                   |
-| 2026-12-18 | Plan                                       | approved 001               |
-| 2026-12-18 | Dependency (expo-build-properties 58.0.12) | approved 001               |
+| Date       | Gate                                       | Owner's words                                                                         |
+| ---------- | ------------------------------------------ | ------------------------------------------------------------------------------------- |
+| 2026-12-03 | Tech stack                                 | Tech stack is fine for now                                                            |
+| 2026-12-18 | PRD                                        | Proceed . Approved 001 PRD                                                            |
+| 2026-12-18 | Spec                                       | Approved                                                                              |
+| 2026-12-18 | Dependency (Zod 4.6.7)                     | Approved                                                                              |
+| 2026-12-18 | Plan                                       | approved 001                                                                          |
+| 2026-12-18 | Dependency (expo-build-properties 58.0.12) | approved 001                                                                          |
+| 2026-12-18 | ADR-0001 (`pnpm run docs`)                 | Approved: accept pnpm run docs (record ADR, amend spec/plan wording, and open the PR) |
 
 Confirmation of the tech stack approval, same date: "Yes, log "Tech
 stack is fine for now" as my tech stack approval".
@@ -70,6 +71,10 @@ PR #2.
 The Plan row and the Dependency (expo-build-properties 58.0.12) row
 were both recorded from the owner's reply `approved 001` on
 2026-12-18.
+
+The ADR-0001 row was recorded from the owner's reply
+`Approved: accept pnpm run docs (record ADR, amend spec/plan wording, and open the PR)`
+on 2026-12-18.
 
 ## Findings
 
@@ -377,9 +382,10 @@ Blockers, fixed before round 2 unless noted:
 - `automation/schema/case.ts` — optional `data`/`expected` maps accepted
   unknown keys. Fixed with strict discriminated unions.
 - `.github/workflows/ci.yml` / `README.md` / `package.json` /
-  `tests/workflow.test.ts` — Spec and plan say `pnpm docs`; pnpm
+  `tests/workflow.test.ts` — Spec and plan said `pnpm docs`; pnpm
   `12.26.0` reserves bare `pnpm docs` for opening package docs, so the
-  harness must invoke `pnpm run docs`. Left open for owner ADR.
+  harness invokes `pnpm run docs`. Closed by ADR-0001 and owner
+  approval on 2026-12-18.
 - `eslint.config.ts` / `automation/playwright.seo.config.ts` — SEO
   Playwright config was a second default-export allowlist entry. Fixed
   by merging into `automation/playwright.config.ts` and deleting the
@@ -420,10 +426,10 @@ Blockers:
 
 - `.github/workflows/ci.yml:63` (also `README.md:24`,
   `package.json:25`, workflow/package-script tests) — Spec and plan
-  require `pnpm docs`; pnpm `12.26.0` reserves bare `pnpm docs` for
+  required `pnpm docs`; pnpm `12.26.0` reserves bare `pnpm docs` for
   opening package documentation, so the harness invokes
-  `pnpm run docs`. **Open. Needs owner ADR** (accept `pnpm run docs`,
-  or change the pinned package manager).
+  `pnpm run docs`. **Closed** by ADR-0001 and the owner's
+  2026-12-18 approval of Option 1.
 - `eslint.config.ts:146` — react-x used `recommended-typescript`
   instead of strictest `strict-typescript`. Fixed after round 2.
 
@@ -444,7 +450,7 @@ Nit leftovers:
 - `scripts/export-web.ts:30` — `injectHeadTags` is a second SEO path
   beside Expo Router `Head`.
 
-Open Blocker leftover for the owner: `pnpm docs` vs `pnpm run docs`.
+There is no open Blocker.
 
 ## Validation
 

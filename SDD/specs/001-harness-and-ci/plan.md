@@ -195,7 +195,7 @@ Every step has a non-empty `name`. The step `run` values are only:
 - `pnpm test:e2e`
 - `pnpm test:seo`
 - `pnpm traceability`
-- `pnpm docs`
+- `pnpm run docs`
 
 No step and no job sets `continue-on-error`. No `run` ignores a
 failure or matches the deploy pattern in `REQ-HRN-013`. The file
@@ -356,9 +356,11 @@ is not built stays until the Deliver gate, which updates it.
 
 ### `REQ-HRN-012`. API docs
 
-`pnpm docs` runs TypeDoc on the exports under `src/` and writes
+`pnpm run docs` runs TypeDoc on the exports under `src/` and writes
 `docs/api/`. Any warning or non-zero exit fails the command.
-`docs/api/` is gitignored. Generated docs are not committed.
+`docs/api/` is gitignored. Generated docs are not committed. Bare
+`pnpm docs` is reserved by pnpm `12.26.0`; see
+[ADR-0001](../../decisions/ADR-0001-pnpm-run-docs.md).
 
 ### `REQ-HRN-013`. CI
 
@@ -425,7 +427,7 @@ command with `missing credential: iOS provisioning profile`.
 `&&`, in this order: `pnpm install:check`, `pnpm lint`,
 `pnpm format:check`, `pnpm typecheck`, `pnpm test`,
 `pnpm export:web`, `pnpm determinism`, `pnpm test:e2e`,
-`pnpm test:seo`, `pnpm traceability`, and `pnpm docs`. Export runs
+`pnpm test:seo`, `pnpm traceability`, and `pnpm run docs`. Export runs
 before the browser commands, so a clean checkout can exit zero. It
 does not run the frozen install, the native builds, or the host
 script. The first failure stops the chain. The README documents
