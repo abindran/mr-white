@@ -1,5 +1,5 @@
 ---
-status: Ready
+status: Approved
 supersedes:
   - SDD/prd/001-harness-and-ci/prd.md
 ---
@@ -370,8 +370,8 @@ from the session seed and the round number.
 
 WHEN a player is selected for elimination, the system shall mark that
 player eliminated and shall reveal that player's role to the table.
-That public role reveal is the constitution carve-out named in Open
-questions and requires the owner's approval before implementation.
+That public role reveal is permitted by the constitution carve-out
+approved on 2026-12-18 and logged in the status file.
 
 IF the eliminated player is not Mr. White, THEN the system shall run
 the win check with no guess stage.
@@ -510,8 +510,8 @@ role to anyone but that player, except:
   [`REQ-UI-007`](#req-ui-007-win-and-session-summary-screen), which
   may list every player's role and both words of the word pair.
 
-Those exceptions are the constitution carve-out named in Open
-questions and require the owner's approval before implementation.
+Those exceptions are permitted by the constitution carve-out approved
+on 2026-12-18 and logged in the status file.
 
 - Given the next player is Ada,
   When the Hand-off screen is shown,
@@ -767,14 +767,13 @@ of this feature and NEVER work around them. The agent cannot perform
 them.
 
 1. Approve the PRD, the spec, and the plan. Each approval is the
-   owner's exact words, logged in the status file.
-2. Approve the constitution carve-out for the public elimination role
-   reveal and the end-of-session summary of roles and words, or reject
-   it and name the replacement rule.
-3. Approve any new direct dependency named at Plan time before it is
+   owner's exact words, logged in the status file. The owner approved
+   this PRD on 2026-12-18. The owner approved the constitution
+   carve-out on 2026-12-18.
+2. Approve any new direct dependency named at Plan time before it is
    installed, including on-device persistence if a package is required.
-4. Squash-only merge of each pull request of this feature.
-5. Review and merge every pull request.
+3. Squash-only merge of each pull request of this feature.
+4. Review and merge every pull request.
 
 ## Decisions
 
@@ -782,24 +781,25 @@ These are proposed defaults for Full v1. The PRD approval accepts or
 replaces them. Answers to open questions are logged in the status file
 under Inputs.
 
-| Topic               | Decision                                                                                                                                          |
-| ------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Supersedes          | This PRD supersedes `SDD/prd/001-harness-and-ci/prd.md`. Kept `REQ-HRN-002`–`017` and `REQ-HRN-019` are re-listed in the Spec at Deliver.         |
-| Player count        | 3 through 10 inclusive.                                                                                                                           |
-| Name rules          | Trimmed, non-empty, max 20 characters, unique case-insensitively.                                                                                 |
-| Role distribution   | Sum equals player count; Civilians >= 1; Mr. White in {0,1}; Undercovers >= 0; Undercovers + Mr. White >= 1; Civilians > Undercovers + Mr. White. |
-| Speaking order      | Each clue round reshuffles alive players from seed and round number.                                                                              |
-| Clues               | Spoken at the table. No typed clue requirement in v1.                                                                                             |
-| Voting              | Private per player through hand-off. No self-votes on vote or revote. One revote on ties, then seeded deterministic tie-break.                    |
-| Undercover reveal   | Show the undercover word only; do not label the role "Undercover". Mr. White is told they have no word.                                           |
-| Mr. White guess     | One trimmed case-insensitive attempt at the civilian word when Mr. White is eliminated.                                                           |
-| Win priority        | Correct guess, then Mr. White two-alive win, then Undercovers, then Civilians.                                                                    |
-| Scoring             | +1 to each player on the winning team, keyed by trimmed name, local to the device.                                                                |
-| Scoreboard          | In-app screen on all targets; not a separate SEO marketing route in v1.                                                                           |
-| Word list           | Bundled, curated, English, at least 40 pairs, offline.                                                                                            |
-| SEO routes          | `/` play entry, `/rules` how to play.                                                                                                             |
-| Targets             | One codebase; same session rules on web, Android, and iOS.                                                                                        |
-| Persistence package | Named at Plan time; not installed in this docs gate.                                                                                              |
+| Topic               | Decision                                                                                                                                                                                                              |
+| ------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Supersedes          | This PRD supersedes `SDD/prd/001-harness-and-ci/prd.md`. Kept `REQ-HRN-002`–`017` and `REQ-HRN-019` are re-listed in the Spec at Deliver.                                                                             |
+| Player count        | 3 through 10 inclusive.                                                                                                                                                                                               |
+| Name rules          | Trimmed, non-empty, max 20 characters, unique case-insensitively.                                                                                                                                                     |
+| Role distribution   | Sum equals player count; Civilians >= 1; Mr. White in {0,1}; Undercovers >= 0; Undercovers + Mr. White >= 1; Civilians > Undercovers + Mr. White.                                                                     |
+| Speaking order      | Each clue round reshuffles alive players from seed and round number.                                                                                                                                                  |
+| Clues               | Spoken at the table. No typed clue requirement in v1.                                                                                                                                                                 |
+| Voting              | Private per player through hand-off. No self-votes on vote or revote. One revote on ties, then seeded deterministic tie-break.                                                                                        |
+| Undercover reveal   | Show the undercover word only; do not label the role "Undercover". Mr. White is told they have no word.                                                                                                               |
+| Mr. White guess     | One trimmed case-insensitive attempt at the civilian word when Mr. White is eliminated.                                                                                                                               |
+| Win priority        | Correct guess, then Mr. White two-alive win, then Undercovers, then Civilians.                                                                                                                                        |
+| Scoring             | +1 to each player on the winning team, keyed by trimmed name, local to the device.                                                                                                                                    |
+| Scoreboard          | In-app screen on all targets; not a separate SEO marketing route in v1.                                                                                                                                               |
+| Word list           | Bundled, curated, English, at least 40 pairs, offline.                                                                                                                                                                |
+| SEO routes          | `/` play entry, `/rules` how to play.                                                                                                                                                                                 |
+| Targets             | One codebase; same session rules on web, Android, and iOS.                                                                                                                                                            |
+| Persistence package | Named at Plan time; not installed in this docs gate.                                                                                                                                                                  |
+| Constitution        | Carve-out approved on 2026-12-18: public role on vote-out; all roles and both words on the end-of-session summary. Secrets stay hidden on hand-off, private reveal (except the holder's own), clue, and vote screens. |
 
 ## Open questions
 
@@ -807,19 +807,12 @@ Each has a recommendation. The owner decides. Answers are logged in
 the status file under Inputs.
 
 1. **Constitution carve-out for public role and end-of-session
-   summary.** The constitution says the UI must not show a player's
-   word or role to anyone but that player. Full v1 needs a public role
-   reveal at elimination, and a session summary that lists every
-   player's role and both words after the session ends.
-   Recommendation: amend the constitution to allow (a) revealing the
-   eliminated player's role to the table at elimination, and (b)
-   showing every player's role and both words on the session summary
-   after the session ends, while keeping words and roles hidden on
-   hand-off, reveal (except the holder's own secret), clue, and vote
-   screens.
+   summary.** Closed on 2026-12-18. The owner approved the carve-out;
+   the exact words are logged in the status file under Inputs. The
+   constitution was amended to match.
 2. **On-device persistence package.** Full v1 needs durable scores on
-   web, Android, and iOS. Recommendation: at Plan time, propose the
-   exact Expo-supported package and version (likely
-   `@react-native-async-storage/async-storage` at the version Expo 58
-   pins), and do not install it until the owner approves that pin in
-   the tech stack.
+   web, Android, and iOS. Deferred to Gate 5 Plan. Recommendation: at
+   Plan time, propose the exact Expo-supported package and version
+   (likely `@react-native-async-storage/async-storage` at the version
+   Expo 58 pins), and do not install it until the owner approves that
+   pin in the tech stack.

@@ -1,5 +1,5 @@
 ---
-status: Ready
+status: Approved
 ---
 
 # Status
@@ -13,8 +13,8 @@ PRD: [prd](../../prd/002-mr-white-game/prd.md).
 
 ## Phase
 
-Current phase: `Review the PRD` (complete; waiting for the owner's
-approval of the PRD)
+Current phase: `Spec` (PRD approved; waiting for Gate 3 Spec after
+PR #6 is squash-merged into `main`)
 
 ## Inputs
 
@@ -24,12 +24,15 @@ Owner decisions that are not gate approvals. Quotes only.
 | ---------- | ------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
 | 2026-12-18 | Feature scope for Feature `002` | Full v1: pure deterministic TypeScript game engine; bundled curated word list; full pass-and-play UI; persistent on-device scoreboard; rules / how-to-play SEO web pages |
 | 2026-12-18 | Feature scope for Feature `002` | Explicit non-goals: Online/network multiplayer, user accounts/auth, backend servers, paid features/ads, or unapproved third-party packages                               |
+| 2026-12-18 | PRD approval                    | Approved 002 PRD                                                                                                                                                         |
+| 2026-12-18 | Constitution carve-out approval | Approved constitution carve-out: allow revealing the eliminated player's role on vote-out and showing all roles and both words on the end-of-session summary.            |
 
 ## Approvals
 
-| Date | Gate | Owner's words |
-| ---- | ---- | ------------- |
-|      |      |               |
+| Date       | Gate                   | Owner's words                                                                                                                                                 |
+| ---------- | ---------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 2026-12-18 | PRD                    | Approved 002 PRD                                                                                                                                              |
+| 2026-12-18 | Constitution carve-out | Approved constitution carve-out: allow revealing the eliminated player's role on vote-out and showing all roles and both words on the end-of-session summary. |
 
 ## Findings
 
@@ -108,17 +111,17 @@ were confirmed resolved by the round-2 reviewer.
 
 Each check is one of `local`, `CI`, `unavailable`, or `not applicable`.
 
-| Check                             | Record  |
-| --------------------------------- | ------- |
-| PRD review round 1, fresh context | `local` |
-| PRD review round 2, fresh context | `local` |
-| `pnpm install --frozen-lockfile`  | `local` |
-| `pnpm check`                      | `local` |
-| Lint (markdownlint, prettier)     | `local` |
-| Traceability check                | `local` |
-| Type check                        | `local` |
-| Unit tests                        | `local` |
-| End-to-end tests                  | `local` |
-| CI                                | `CI`    |
+| Check                             | Record        |
+| --------------------------------- | ------------- |
+| PRD review round 1, fresh context | `local`       |
+| PRD review round 2, fresh context | `local`       |
+| `pnpm install --frozen-lockfile`  | `local`       |
+| `pnpm check`                      | `local`       |
+| Lint (markdownlint, prettier)     | `local`       |
+| Traceability check                | `local`       |
+| Type check                        | `local`       |
+| Unit tests                        | `local`       |
+| End-to-end tests                  | `local`       |
+| CI                                | `unavailable` |
 
 NEVER record a check as passed that did not run.
