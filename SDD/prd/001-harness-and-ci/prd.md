@@ -1,5 +1,5 @@
 ---
-status: Ready
+status: Approved
 supersedes: []
 ---
 
@@ -699,7 +699,9 @@ them.
 
 1. Approve the PRD, the spec, and the plan. Each approval is the
    owner's exact words, logged in the status file. The owner approved
-   [tech stack](../../project/tech-stack.md) on 2026-12-03.
+   [tech stack](../../project/tech-stack.md) on 2026-12-03. The owner
+   approved this PRD on 2026-12-18. The spec and the plan are not
+   approved.
 2. Squash-only merge. Set the repository merge settings as the
    [git skill](../../_shared/skills/git/SKILL.md) requires.
 3. Branch protection. Protect `main`: require a pull request, require
@@ -723,15 +725,16 @@ them.
 
 ## Decisions
 
-These are decisions, not approvals. The PRD is not approved. The
-owner's words are quoted in the status file, section Inputs. The
-stack decision of 2026-12-03 replaces the Flutter decision of
-2026-11-29. Every other decision of 2026-11-29 stands.
+These are decisions. The PRD approval is logged in the status file,
+section Approvals. The owner's words for these decisions are quoted
+in the status file, section Inputs. The stack decision of 2026-12-03
+replaces the Flutter decision of 2026-11-29. Every other decision of
+2026-11-29 stands.
 
 | Topic | Decision |
 | --- | --- |
 | Stack | React Native with Expo, Expo Router, and react-native-web, in strict TypeScript, one codebase for Android, iOS, and the website (2026-12-03). [tech stack](../../project/tech-stack.md) holds the pins and was approved by the owner on 2026-12-03. |
-| Tech stack approval | Approved on 2026-12-03, with the owner's confirmation. Logged in the status file, Approvals. The PRD is not approved. |
+| Tech stack approval | Approved on 2026-12-03, with the owner's confirmation. Logged in the status file, Approvals. |
 | Language version | TypeScript 6 is accepted. |
 | Unit test runner | Jest, with React Native Testing Library and fast-check, in `tests/`. The owner's words: "Keep what's best for react native". |
 | Strictness | Every lint, type, format, and documentation check runs at its strictest setting, and a warning is an error. |

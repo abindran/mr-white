@@ -1,5 +1,5 @@
 ---
-status: Ready
+status: Approved
 ---
 
 # Status
@@ -13,7 +13,7 @@ PRD: [prd](../../prd/001-harness-and-ci/prd.md).
 
 ## Phase
 
-Current phase: `PRD` (waiting for the owner's approval of the PRD; tech stack approved)
+Current phase: `Spec` (PRD approved on 2026-12-18; writing the spec)
 
 ## Inputs
 
@@ -54,11 +54,12 @@ Owner decisions that are not gate approvals. Quotes only.
 | Date | Gate | Owner's words |
 | --- | --- | --- |
 | 2026-12-03 | Tech stack | Tech stack is fine for now |
+| 2026-12-18 | PRD | Proceed . Approved 001 PRD |
 
-Confirmation of the same date: "Yes, log "Tech stack is fine for now"
-as my tech stack approval".
+Confirmation of the tech stack approval, same date: "Yes, log "Tech
+stack is fine for now" as my tech stack approval".
 
-No other approval is recorded. The PRD is not approved.
+The spec is not approved. Zod 4.6.7 is not approved.
 
 ## Findings
 
