@@ -1,13 +1,14 @@
 # Tech stack
 
-> **APPROVED by the owner on 2026-12-03,** except the item marked
-> PENDING OWNER APPROVAL. The approval is logged, with the owner's
-> exact words, in the Approvals table of the feature `001` status
-> file. Versions were read from the npm registry, the
-> Node.js release index, the Expo documentation, and GitHub releases
-> on 2026-12-03. They MUST be re-checked, with their peer ranges, at
-> the Plan gate of feature `001`. A change to this file needs the
-> owner's approval.
+> **APPROVED by the owner,** except the item marked PENDING OWNER
+> APPROVAL below. The tech stack approval of 2026-12-03 and the Zod
+> 4.6.7 approval of 2026-12-18 are logged, with the owner's exact
+> words, in the Approvals table of the feature `001` status file.
+> Versions were read from the npm registry, the Node.js release
+> index, the Expo documentation, and GitHub releases on 2026-12-03,
+> and re-checked with their peer ranges on 2026-12-18 at the Plan
+> gate of feature `001`. A change to this file needs the owner's
+> approval.
 
 ## Runtime
 
@@ -45,6 +46,15 @@
   expo-status-bar 58.0.5, react-native-screens 4.30.1,
   react-native-safe-area-context 5.11.1, and `@expo/metro-runtime`
   58.0.18.
+- PENDING OWNER APPROVAL: expo-build-properties 58.0.12. The Plan
+  gate re-check on 2026-12-18 found that the Expo Android config has
+  no min-SDK field. `android.minSdkVersion` in this package is how
+  `app.config.ts` sets API level 24. The iOS minimum stays the
+  built-in `ios.deploymentTarget` 16.4. This package MUST NOT be
+  installed until the owner approves it. The words to log are
+  `Approved expo-build-properties 58.0.12`. Its peer range is
+  `expo: *`, which accepts Expo 58.1.1. Expo 58.1.1 bundles it as
+  `~58.0.12`, and 58.0.12 is the newest version in that range.
 - MUST NOT install an optional peer of Expo Router.
 - MUST NOT add a state library. Game state is React state and pure
   reducers.
@@ -147,10 +157,10 @@
 - MUST use the HTML reporter only. MUST keep screenshots and traces on
   failure.
 - MUST use `yaml` 2.9.1 to read cases, as in Validation.
-- PENDING OWNER APPROVAL: Zod 4.6.7 for the case schema, with every
-  object schema strict. Zod is a new dependency. It is not approved
-  and MUST NOT be installed until the owner approves it. Version read
-  from the npm registry on 2026-12-05.
+- MUST use Zod 4.6.7 for the case schema, with every object schema
+  strict. The owner approved this dependency on 2026-12-18. The
+  approval is the Dependency (Zod 4.6.7) row in the Approvals table
+  of the feature `001` status file.
 
 ## Lint
 

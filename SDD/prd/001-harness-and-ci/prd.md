@@ -700,8 +700,8 @@ them.
 1. Approve the PRD, the spec, and the plan. Each approval is the
    owner's exact words, logged in the status file. The owner approved
    [tech stack](../../project/tech-stack.md) on 2026-12-03. The owner
-   approved this PRD on 2026-12-18. The spec and the plan are not
-   approved.
+   approved this PRD on 2026-12-18. The owner approved the spec on
+   2026-12-18. The plan is not approved.
 2. Squash-only merge. Set the repository merge settings as the
    [git skill](../../_shared/skills/git/SKILL.md) requires.
 3. Branch protection. Protect `main`: require a pull request, require
@@ -762,8 +762,6 @@ replaces the Flutter decision of 2026-11-29. Every other decision of
 Each has a recommendation. The owner decides. Answers are logged in
 the status file under Inputs.
 
-1. **Zod.** The strict case schema needs Zod 4.6.7, a new dependency
-   that the tech stack marks as pending owner approval. Recommendation:
-   approve it with `Approved Zod 4.6.7`, because the schema is the way
-   to reject unknown keys and selectors strictly. The alternative is a
-   hand-written validator, which is more code to cover with tests.
+1. **Zod.** Closed on 2026-12-18. The owner replied `Approved`, logged
+   in the status file as the Dependency (Zod 4.6.7) approval. The plan
+   installs Zod 4.6.7.

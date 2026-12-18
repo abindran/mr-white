@@ -1,5 +1,5 @@
 ---
-status: Ready
+status: Approved
 ---
 
 # Spec: Harness and CI
@@ -1120,8 +1120,9 @@ sequence of strings. An unknown key inside `data` or `expected` shall
 fail and name the case and the key.
 
 The strict schema is the one the tech stack Automation section
-describes. Zod 4.6.7 is pending owner approval. This requirement does
-not approve it. See
+describes. The owner approved Zod 4.6.7 on 2026-12-18. That approval
+is the Dependency (Zod 4.6.7) row in the Approvals table of
+[status](status.md). See
 [Open questions](#open-questions). The failures below are required
 whether the schema library is that dependency or a hand-written
 validator.
@@ -1257,14 +1258,11 @@ Every other scenario in this spec has an automated test.
 
 ## Open questions
 
-1. **Zod 4.6.7.** The tech stack marks Zod 4.6.7 as
-   `PENDING OWNER APPROVAL`. This spec does not approve it, and it
-   does not change that mark. The plan shall not install Zod until the
-   owner approves it. The strict-schema failures in
-   [`REQ-HRN-019`](#req-hrn-019-yaml-automation-cases) stay either way.
-   Recommendation: approve it with the exact words
-   `Approved Zod 4.6.7`, because a strict object schema is how unknown
-   keys and selectors are rejected. The alternative is a hand-written
-   validator, which is more code to cover with tests.
+1. **Zod 4.6.7.** Closed on 2026-12-18. The owner replied `Approved`,
+   and the status file logs that reply as the Dependency (Zod 4.6.7)
+   approval. [tech stack](../../project/tech-stack.md) no longer marks
+   Zod pending. The plan installs Zod 4.6.7. The strict-schema
+   failures in
+   [`REQ-HRN-019`](#req-hrn-019-yaml-automation-cases) stay as written.
 
 `status` values and transitions: [workflow](../../_shared/workflow.md).

@@ -13,7 +13,7 @@ PRD: [prd](../../prd/001-harness-and-ci/prd.md).
 
 ## Phase
 
-Current phase: `Spec` (reviewed; waiting for the owner's approval of the spec)
+Current phase: `Plan` (reviewed; waiting for the owner's approval of the plan)
 
 ## Inputs
 
@@ -55,11 +55,15 @@ Owner decisions that are not gate approvals. Quotes only.
 | --- | --- | --- |
 | 2026-12-03 | Tech stack | Tech stack is fine for now |
 | 2026-12-18 | PRD | Proceed . Approved 001 PRD |
+| 2026-12-18 | Spec | Approved |
+| 2026-12-18 | Dependency (Zod 4.6.7) | Approved |
 
 Confirmation of the tech stack approval, same date: "Yes, log "Tech
 stack is fine for now" as my tech stack approval".
 
-The spec is not approved. Zod 4.6.7 is not approved.
+The Spec row and the Dependency (Zod 4.6.7) row were both recorded
+from the owner's reply `Approved` on 2026-12-18, right after merging
+PR #2.
 
 ## Findings
 
@@ -300,6 +304,57 @@ Nit leftovers:
 
 There is no open Blocker.
 
+### 2026-12-18, plan review round 1
+
+Scope: `SDD/specs/001-harness-and-ci/plan.md`. The reviewer was a
+fresh subagent and received file paths only.
+Blockers: 1. Should-fix: 1. Nit: 0. Verdict: `Changes needed`.
+
+Blocker, fixed before round 2:
+
+- `plan.md:224` expo-build-properties 58.0.12 was a direct dependency
+  the plan left out of the tech stack. `REQ-HRN-002` requires every
+  direct dependency to be the exact version in the tech stack.
+
+Should-fix, fixed before round 2:
+
+- `plan.md:125` The install-check compare did not fail when
+  `.node-version` and `engines.node` differ.
+
+Line numbers above are from the plan as round 1 read it.
+
+### 2026-12-18, plan review round 2 (last round)
+
+The reviewer was a new fresh subagent and received file paths only.
+Blockers: 1. Should-fix: 6. Nit: 1. Verdict: `Changes needed`.
+No third round. The findings below were fixed after this round and
+were not re-reviewed. There is no open Blocker. There is no leftover
+Should-fix or Nit.
+
+Blocker:
+
+- `plan.md:406` `pnpm check` followed the table row order, so the
+  browser commands ran before `pnpm export:web`.
+
+Should-fix:
+
+- `plan.md:181` setup-node did not select the pinned Node.js version.
+- `plan.md:312` The traceability check counted every file under
+  `tests/`, not only files the unit runner loads.
+- `plan.md:393` The native commands did not name the APK, the
+  simulator build, and the device build.
+- `plan.md:401` The credential tests stubbed only the account query.
+- `plan.md:457` The `REQ-HRN-007` case had no `open` step.
+- `plan.md:459` The `REQ-HRN-018` case had no `open` step and no
+  heading check.
+
+Nit:
+
+- `plan.md:197` The workflow test did not cover a job
+  `continue-on-error`.
+
+Line numbers above are from the plan as round 2 read it.
+
 ## Validation
 
 Each check is one of `local`, `CI`, `unavailable`, or `not applicable`.
@@ -309,6 +364,8 @@ Each check is one of `local`, `CI`, `unavailable`, or `not applicable`.
 | PRD review, fresh context | `local` |
 | Spec review round 1, fresh context | `local` |
 | Spec review round 2, fresh context | `local` |
+| Plan review round 1, fresh context | `local` |
+| Plan review round 2, fresh context | `local` |
 | Relative link check of the Markdown files | `local` |
 | Lint | `not applicable` |
 | Type check | `not applicable` |
