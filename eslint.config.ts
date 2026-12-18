@@ -143,7 +143,7 @@ export default defineConfig(
   js.configs.recommended,
   ...tseslint.configs.strictTypeChecked,
   ...tseslint.configs.stylisticTypeChecked,
-  ...withTsFiles(reactX.configs["recommended-typescript"]),
+  ...withTsFiles(reactX.configs["strict-typescript"]),
   ...withTsFiles(reactHooks.configs.flat["recommended-latest"] ?? {}),
   ...withTsFiles(unicorn.configs.recommended),
   ...withTsFiles(sonarRecommended),

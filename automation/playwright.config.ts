@@ -2,6 +2,7 @@ import { defineConfig, devices } from "@playwright/test";
 import { join } from "node:path";
 
 const reportDir = join(import.meta.dirname, "..", "playwright-report");
+const seoNoJs = process.env["SEO_NO_JS"] === "1";
 
 /**
  * Playwright configuration for Mr. White web automation.
@@ -13,26 +14,19 @@ export default defineConfig({
   forbidOnly: true,
   retries: 0,
   workers: 1,
+  ...(seoNoJs ? { grep: /@seo\b/u } : {}),
   reporter: [["html", { open: "never", outputFolder: reportDir }]],
   use: {
     baseURL: "http://127.0.0.1:8081",
     screenshot: "only-on-failure",
     trace: "retain-on-failure",
+    javaScriptEnabled: !seoNoJs,
   },
   projects: [
     {
       name: "chromium",
       use: {
         ...devices["Desktop Chrome"],
-        javaScriptEnabled: true,
-      },
-    },
-    {
-      name: "chromium-seo",
-      grep: /@seo\b/u,
-      use: {
-        ...devices["Desktop Chrome"],
-        javaScriptEnabled: false,
       },
     },
   ],

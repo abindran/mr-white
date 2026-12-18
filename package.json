@@ -17,7 +17,7 @@
     "typecheck": "tsc --noEmit && node scripts/typecheck-coverage.ts",
     "test": "jest --coverage --coverageReporters=json --coverageReporters=text && node scripts/coverage-check.ts",
     "test:e2e": "node scripts/ensure-export.ts && playwright test --config=automation/playwright.config.ts --project=chromium",
-    "test:seo": "node scripts/ensure-export.ts && playwright test --config=automation/playwright.config.ts --project=chromium-seo",
+    "test:seo": "node scripts/ensure-export.ts && SEO_NO_JS=1 playwright test --config=automation/playwright.config.ts --project=chromium",
     "traceability": "node scripts/traceability.ts",
     "docs": "typedoc --options typedoc.json",
     "export:web": "node scripts/export-web.ts",

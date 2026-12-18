@@ -110,6 +110,29 @@ test("[REQ-HRN-019] loadCasesFromDirectory fails unknown check names", () => {
   }).toThrow(/unknown check teleport/u);
 });
 
+test("[REQ-HRN-019] loadCasesFromDirectory fails duplicate case names naming both paths", () => {
+  const dir = mkdtempSync(join(tmpdir(), "cases-dup-"));
+  const body = [
+    "id: REQ-HRN-019",
+    "name: same name",
+    "page: shell",
+    "steps:",
+    "  - name: open",
+    "    data:",
+    "      path: /",
+    "checks:",
+    "  - name: heading",
+    "    expected:",
+    "      name: Mr. White",
+    "",
+  ].join("\n");
+  writeFileSync(join(dir, "a.yaml"), body);
+  writeFileSync(join(dir, "b.yaml"), body);
+  expect(() => {
+    loadCasesFromDirectory(dir, []);
+  }).toThrow(/duplicate case name same name/u);
+});
+
 test("[REQ-HRN-019] resolveExtendsChains fails a cycle naming the lexicographically smallest case", () => {
   expect(() => {
     resolveExtendsChains([

@@ -407,27 +407,77 @@ Nits:
 - `automation/playwright.config.ts` — HTML report folder. Fixed to
   repo-root `playwright-report/`.
 
+### 2026-12-18, code review round 2 (last round)
+
+Scope: Feature `001` implementation on branch
+`feature__001_harness_and_ci`. The reviewer was a new fresh subagent
+and received file paths only.
+Blockers: 2. Should-fix: 3. Nit: 2. Verdict: `Changes needed`.
+No third round. Findings below were fixed after this round where
+possible, and were not re-reviewed.
+
+Blockers:
+
+- `.github/workflows/ci.yml:63` (also `README.md:24`,
+  `package.json:25`, workflow/package-script tests) — Spec and plan
+  require `pnpm docs`; pnpm `12.26.0` reserves bare `pnpm docs` for
+  opening package documentation, so the harness invokes
+  `pnpm run docs`. **Open. Needs owner ADR** (accept `pnpm run docs`,
+  or change the pinned package manager).
+- `eslint.config.ts:146` — react-x used `recommended-typescript`
+  instead of strictest `strict-typescript`. Fixed after round 2.
+
+Should-fix, fixed after round 2:
+
+- `lefthook.yml:4` — hook must limit lint/format to staged files.
+  Restored staged-file globs and `{staged_files}` args.
+- `automation/playwright.config.ts:30` — second `chromium-seo`
+  project violated one-project `chromium` rule. Replaced with
+  `SEO_NO_JS=1` on the single `chromium` project for `pnpm test:seo`.
+- `automation/runner/load-cases.ts:188` — missing tagged unit test for
+  duplicate case names. Added in `tests/automation-schema.test.ts`.
+
+Nit leftovers:
+
+- `src/app/index.tsx:31` / `tests/home-screen.test.tsx:31` — RN unit
+  role `header` vs web e2e role `heading`.
+- `scripts/export-web.ts:30` — `injectHeadTags` is a second SEO path
+  beside Expo Router `Head`.
+
+Open Blocker leftover for the owner: `pnpm docs` vs `pnpm run docs`.
+
 ## Validation
 
 Each check is one of `local`, `CI`, `unavailable`, or `not applicable`.
 
-| Check                                        | Record           |
-| -------------------------------------------- | ---------------- |
-| PRD review, fresh context                    | `local`          |
-| Spec review round 1, fresh context           | `local`          |
-| Spec review round 2, fresh context           | `local`          |
-| Plan review round 1, fresh context           | `local`          |
-| Plan review round 2, fresh context           | `local`          |
-| Relative link check of the Markdown files    | `local`          |
-| Lint                                         | `not applicable` |
-| Type check                                   | `not applicable` |
-| Unit tests                                   | `not applicable` |
-| End-to-end tests                             | `not applicable` |
-| Traceability check                           | `unavailable`    |
-| CI                                           | `unavailable`    |
-| `REQ-HRN-001` Android and iOS build scenario | `unavailable`    |
-| `REQ-HRN-013` CI run scenarios               | `unavailable`    |
-| `REQ-HRN-015` production deploy scenario     | `unavailable`    |
-| `REQ-HRN-016` native build scenarios         | `unavailable`    |
+| Check                                             | Record        |
+| ------------------------------------------------- | ------------- |
+| PRD review, fresh context                         | `local`       |
+| Spec review round 1, fresh context                | `local`       |
+| Spec review round 2, fresh context                | `local`       |
+| Plan review round 1, fresh context                | `local`       |
+| Plan review round 2, fresh context                | `local`       |
+| Code review round 1, fresh context                | `local`       |
+| Code review round 2, fresh context                | `local`       |
+| Relative link check of the Markdown files         | `local`       |
+| Frozen install (`pnpm install --frozen-lockfile`) | `local`       |
+| Install check (`pnpm install:check`)              | `local`       |
+| Lint (`pnpm lint`)                                | `local`       |
+| Format check (`pnpm format:check`)                | `local`       |
+| Type check (`pnpm typecheck`)                     | `local`       |
+| Unit tests (`pnpm test`)                          | `local`       |
+| Web export (`pnpm export:web`)                    | `local`       |
+| Determinism (`pnpm determinism`)                  | `local`       |
+| End-to-end tests (`pnpm test:e2e`)                | `local`       |
+| SEO tests (`pnpm test:seo`)                       | `local`       |
+| Traceability check (`pnpm traceability`)          | `local`       |
+| Docs (`pnpm run docs`)                            | `local`       |
+| All checks (`pnpm check`)                         | `local`       |
+| CI                                                | `unavailable` |
+| `REQ-HRN-001` Android and iOS build scenario      | `unavailable` |
+| `REQ-HRN-013` CI run scenarios                    | `unavailable` |
+| `REQ-HRN-015` production deploy scenario          | `unavailable` |
+| `REQ-HRN-016` native launch scenario              | `unavailable` |
+| `REQ-HRN-016` native build scenarios              | `unavailable` |
 
 NEVER record a check as passed that did not run.
