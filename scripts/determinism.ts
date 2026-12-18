@@ -8,7 +8,6 @@ import {
   readdirSync,
   rmSync,
   statSync,
-  symlinkSync,
   writeFileSync,
 } from "node:fs";
 import { tmpdir } from "node:os";
@@ -59,20 +58,43 @@ function copyProject(target: string): void {
     }
     cpSync(join(ROOT, entry), join(target, entry), { recursive: true });
   }
-  const modules = join(ROOT, "node_modules");
-  if (existsSync(modules)) {
-    symlinkSync(modules, join(target, "node_modules"), "dir");
-  }
 }
 
 function buildExport(label: string): string {
   const dir = mkdtempSync(join(tmpdir(), `mr-white-${label}-`));
   copyProject(dir);
+  const privateTmp = join(dir, ".tmp");
+  mkdirSync(privateTmp, { recursive: true });
+  const install = spawnSync(
+    "pnpm",
+    ["install", "--frozen-lockfile", "--ignore-scripts"],
+    {
+      cwd: dir,
+      encoding: "utf8",
+      shell: false,
+      env: {
+        ...process.env,
+        TMPDIR: privateTmp,
+        TEMP: privateTmp,
+        TMP: privateTmp,
+      },
+    },
+  );
+  if (install.status !== 0) {
+    process.stderr.write(install.stdout ?? "");
+    process.stderr.write(install.stderr ?? "");
+    fail(`determinism failed: install in ${dir}`);
+  }
   const result = spawnSync("pnpm", ["export:web"], {
     cwd: dir,
     encoding: "utf8",
     shell: false,
-    env: { ...process.env },
+    env: {
+      ...process.env,
+      TMPDIR: privateTmp,
+      TEMP: privateTmp,
+      TMP: privateTmp,
+    },
   });
   if (result.status !== 0) {
     process.stderr.write(result.stdout ?? "");

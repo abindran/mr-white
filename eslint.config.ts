@@ -137,6 +137,7 @@ export default defineConfig(
       "**/playwright-report/**",
       "**/test-results/**",
       "**/*.d.ts",
+      "**/*.cjs",
       "pnpm-lock.yaml",
     ],
   },
