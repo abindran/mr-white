@@ -1,5 +1,5 @@
 ---
-status: Approved
+status: Delivered
 ---
 
 # Plan: Harness and CI
@@ -351,8 +351,8 @@ the feature status. The allowed values are `Draft`, `Ready`,
 a missing ADR does not fail the check. A `Delivered` feature with no
 spec fails. A feature that is not `Delivered` may lack a spec.
 
-The sentence in `SDD/_shared/traceability.md` that says the CI check
-is not built stays until the Deliver gate, which updates it.
+`SDD/_shared/traceability.md` names `pnpm traceability` as the CI
+check for these rules.
 
 ### `REQ-HRN-012`. API docs
 
@@ -490,11 +490,10 @@ Feature `001` ships these cases, and no others:
 
 ### Deliver
 
-At Deliver, set the feature `status` to `Delivered` and move the live
-ID source to the spec, as the workflow requires. Update the one
-sentence in `SDD/_shared/traceability.md` that says the CI check is
-not built, so it names `pnpm traceability`. Do that in the Deliver
-change, not in this plan change.
+Set the feature `status` to `Delivered` (PRD and
+`SDD/specs/001-harness-and-ci/status.md`) so live IDs come from the
+spec. Update `SDD/_shared/traceability.md` so it names
+`pnpm traceability` as the CI check.
 
 ## Risks
 

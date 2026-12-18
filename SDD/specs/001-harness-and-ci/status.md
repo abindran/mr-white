@@ -1,5 +1,5 @@
 ---
-status: Approved
+status: Delivered
 ---
 
 # Status
@@ -13,7 +13,7 @@ PRD: [prd](../../prd/001-harness-and-ci/prd.md).
 
 ## Phase
 
-Current phase: `Verify`
+Current phase: `Deliver`
 
 ## Inputs
 

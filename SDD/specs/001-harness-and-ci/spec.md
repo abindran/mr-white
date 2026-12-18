@@ -1,5 +1,5 @@
 ---
-status: Approved
+status: Delivered
 ---
 
 # Spec: Harness and CI
@@ -480,10 +480,8 @@ check and name the test.
 IF a test references an ID that no live source lists, THEN the system
 shall fail the check and name the test and the ID.
 
-At the Deliver gate of this feature, the sentence in
-[traceability](../../_shared/traceability.md) that says the CI check
-is not built shall be updated so it names this check. Until that gate,
-that sentence stays.
+[traceability](../../_shared/traceability.md) names `pnpm traceability`
+as the CI check for these rules.
 
 - Given a live requirement with no tagged test,
   When the check runs on a diff that changes an implementation file
