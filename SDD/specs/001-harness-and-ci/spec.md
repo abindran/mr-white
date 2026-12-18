@@ -1,5 +1,5 @@
 ---
-status: Approved
+status: Delivered
 ---
 
 # Spec: Harness and CI
@@ -19,8 +19,8 @@ Tools and versions live only in [tech stack](../../project/tech-stack.md).
 This spec names a command, a path, or a setting when a test has to
 read it. It does not copy the version pins.
 
-This spec is the Gate 3 contract for feature `001`. It becomes the
-shipped behavior at the Deliver gate.
+This spec is the shipped behavior for feature `001`. API docs run as
+`pnpm run docs` per [ADR-0001](../../decisions/ADR-0001-pnpm-run-docs.md).
 
 The front matter `status` of this file is the spec document state.
 It is not the feature `status`. Feature `status` lives in the PRD and
@@ -480,10 +480,8 @@ check and name the test.
 IF a test references an ID that no live source lists, THEN the system
 shall fail the check and name the test and the ID.
 
-At the Deliver gate of this feature, the sentence in
-[traceability](../../_shared/traceability.md) that says the CI check
-is not built shall be updated so it names this check. Until that gate,
-that sentence stays.
+[traceability](../../_shared/traceability.md) names `pnpm traceability`
+as the CI check for these rules.
 
 - Given a live requirement with no tagged test,
   When the check runs on a diff that changes an implementation file
@@ -733,11 +731,16 @@ other check commands:
 - `pnpm traceability`
 - `pnpm run docs`
 
+Before `pnpm test:e2e`, the workflow shall run
+`pnpm exec playwright install --with-deps chromium` so Chromium is
+present on the runner. That step is not a check command.
+
 `pnpm test` shall include the unit tests of
 [`REQ-HRN-019`](#req-hrn-019-yaml-automation-cases). `pnpm test:e2e`
-and `pnpm test:seo` shall exercise that requirement's cases. The
-workflow shall not run the pre-commit hook, the host build script, or
-a native build.
+and `pnpm test:seo` shall exercise that requirement's cases.
+`pnpm test:seo` sets `SEO_NO_JS=1` so the one `chromium` project runs
+with JavaScript disabled and only `@seo` cases. The workflow shall not
+run the pre-commit hook, the host build script, or a native build.
 
 A step ignores a failure when the step or its job sets
 `continue-on-error` to `true`, or when the step `run` string matches
@@ -795,7 +798,11 @@ The export command is `pnpm export:web`. The determinism command is
 `dist/index.html`, `dist/sitemap.xml`, and `dist/robots.txt`. IF any
 of those files is missing when the command finishes, THEN it shall
 fail and name the missing path. The export shall not embed an absolute
-path, a timestamp, or a random build id.
+path, a timestamp, or a random build id. Metro module ids shall be
+stable across absolute project paths
+(`scripts/stable-module-id.cjs` via `metro.config.cjs`). After the
+static export, `scripts/normalize-export.ts` shall rewrite asset paths
+that embed absolute filesystem prefixes so the bytes stay path-stable.
 
 `pnpm determinism` shall build two clean exports of the same commit, in
 two directories at different absolute paths, on the same operating

@@ -12,4 +12,4 @@
 - Every test references a requirement.
 - A pull request MUST NOT be opened until those tests pass.
 
-A CI check for this is planned. It is not built yet.
+CI runs `pnpm traceability` on every pull request.
