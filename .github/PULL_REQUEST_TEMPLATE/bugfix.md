@@ -9,6 +9,10 @@
 
 Why this fix is needed, and what changed.
 
+Owner-only steps of the feature, or None.
+
+Leftover review findings, or None.
+
 ## Current behavior
 
 What happens now.

@@ -9,6 +9,10 @@
 
 Why this change is needed, and what changed.
 
+Owner-only steps of the feature, or None.
+
+Leftover review findings, or None.
+
 ## QA
 
 Use cases to test. Point at the Given/When/Then scenarios in the spec.

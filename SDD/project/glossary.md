@@ -60,3 +60,5 @@ not here.
 | Target | One of the three platforms the app ships on: web, Android, iOS. |
 | Harness | Feature `001`: the toolchain, lint, tests, traceability check, CI, and deploy hook named in [tech stack](tech-stack.md). |
 | Shell app | A minimal app with no game content, built by the harness to prove all three targets build and run. |
+| Route | One URL path of the website, such as `/`. Each route is exported as its own HTML file. |
+| SEO | Search engine optimization: the HTML, tags, sitemap, and structured data that let search engines index the website. |

@@ -22,7 +22,8 @@ NEVER name a tool or version that the stack file does not list.
 4. MUST add the stack's pre-commit hook, and it MUST run lint and
    format.
 5. MUST add unit tests with the stack's enforced coverage threshold.
-6. MUST add integration tests as the stack's rules require.
+6. MUST add the stack's end-to-end automation as the stack's rules
+   require.
 7. MUST add a traceability check that fails on an untested requirement
    ID or an orphan test. Follow [traceability](../../traceability.md).
    Do not restate it.
@@ -31,5 +32,5 @@ NEVER name a tool or version that the stack file does not list.
    That workflow MUST pass before merge.
 10. MUST deploy `main` to the host named in the stack.
 11. MUST list owner-only steps in the pull request, and NEVER work
-    around them: repository merge settings (squash only, title as the
-    message), connecting the host, and secrets.
+    around them: repository merge settings (follow
+    [git](../git/SKILL.md)), connecting the host, and secrets.

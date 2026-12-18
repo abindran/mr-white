@@ -1,20 +1,21 @@
 # Tech stack
 
-> **PROPOSAL. NOT APPROVED.** The owner has not approved this file.
-> Nothing here binds until the owner approves it in writing and the
-> approval is logged in the feature `001` status file. Versions were
-> read from the public npm registry on 2026-11-28. They MUST be
-> re-checked, with their peer ranges, at the Plan gate of feature
-> `001`. A change after approval needs the owner's approval.
-
-Decisions that still need the owner are in the feature `001` PRD,
-section Open questions.
+> **APPROVED by the owner on 2026-12-03,** except the item marked
+> PENDING OWNER APPROVAL. The approval is logged, with the owner's
+> exact words, in the Approvals table of the feature `001` status
+> file. Versions were read from the npm registry, the
+> Node.js release index, the Expo documentation, and GitHub releases
+> on 2026-12-03. They MUST be re-checked, with their peer ranges, at
+> the Plan gate of feature `001`. A change to this file needs the
+> owner's approval.
 
 ## Runtime
 
-- MUST use Node.js 22.23.5 and pnpm 12.23.0.
-- MUST pin pnpm in `packageManager` and Node.js in `engines`.
-- MUST use exact versions. NEVER use `^` or `~`.
+- MUST use Node.js 22.23.5 and pnpm 12.26.0.
+- MUST pin pnpm in `packageManager` and Node.js in `engines` and in
+  `.node-version`.
+- MUST use exact versions. NEVER use `^` or `~`. Expo's `~` ranges are
+  replaced by the exact versions below.
 - MUST commit the lockfile.
 - CI MUST install with `--frozen-lockfile`.
 
@@ -22,23 +23,50 @@ section Open questions.
 
 - One codebase MUST produce the website, the Android app, and the iOS
   app.
-- The website MUST be a static export.
 - NEVER keep a second codebase for a target.
+- The app display name MUST be "Mr. White".
+- The Android application identifier and the iOS bundle identifier
+  MUST both be `org.uyil.mrwhite`.
+- The minimum versions are the minimums that Expo SDK 58 supports:
+  Android 7 (API level 24) and iOS 16.4. Expo SDK 58 compiles against
+  Android API level 37, targets API level 36, and needs Xcode 26.4 or
+  newer.
+- NEVER set a minimum below those. Raise a minimum only with the
+  owner's approval.
 
 ## App
 
-- MUST use Expo 58.1.0, React Native 0.88.1, React 19.3.0, and
-  React DOM 19.3.0.
+- MUST use Expo 58.1.1, React Native 0.88.1, React 19.3.0, and
+  React DOM 19.3.0. React 19.3.0 is the version Expo 58.1.1 bundles.
 - MUST use react-native-web 0.21.4 for the website.
-- MUST use Expo Router 58.0.33 for navigation.
+- MUST use Expo Router 58.0.34 for navigation and for the website's
+  routes.
 - MUST use expo-constants 58.0.16, expo-linking 58.0.17,
   expo-status-bar 58.0.5, react-native-screens 4.30.1,
   react-native-safe-area-context 5.11.1, and `@expo/metro-runtime`
-  58.0.17.
+  58.0.18.
 - MUST NOT install an optional peer of Expo Router.
 - MUST NOT add a state library. Game state is React state and pure
   reducers.
 - NEVER use `any`.
+
+## Website and SEO
+
+- The website MUST be built with Expo Router static rendering
+  (`web.output` set to `"static"`), so every route is a real HTML file
+  that holds its content before any script runs.
+- Each route MUST set its title, meta description, canonical URL, and
+  Open Graph tags with the `Head` component of Expo Router 58.0.34.
+- Each route MUST carry one JSON-LD block of schema.org structured
+  data.
+- The canonical origin is `https://mrwhite.uyil.org`.
+- A repository script MUST write `sitemap.xml` from the route list
+  after the export. The sitemap MUST NOT carry `lastmod` or any other
+  build-time value.
+- `robots.txt` MUST be a static file in `public/` that allows crawling
+  and names the sitemap.
+- NEVER add an SEO package. The checks above are Playwright tests with
+  JavaScript turned off, so they see only the exported HTML.
 
 ## Language
 
@@ -55,34 +83,81 @@ section Open questions.
 - MUST set `allowUnreachableCode` and `allowUnusedLabels` to false.
 - Repository scripts MUST be TypeScript and MUST run on Node.js 22.23.5
   with its built-in type stripping. NEVER add a TypeScript runner.
+- DROPPED: TypeScript 7.0.2. The typescript-eslint 8.74.0 peer range
+  is below TypeScript 6.1, and so is the TypeDoc 0.28.20 peer range.
 
 ## Tests
 
 - MUST use Jest 30.5.2, jest-expo 58.0.16,
   `@react-native/jest-preset` 0.88.1, and `@types/jest` 30.0.0 for
   unit and component tests.
-- MUST use `@testing-library/react-native` 14.1.0 and test-renderer
-  1.3.1 for component tests.
+- MUST use `@testing-library/react-native` 14.1.1 and test-renderer
+  1.3.2 for component tests.
 - MUST use fast-check 4.11.0 for property tests of game rules.
 - CI MUST enforce 100% of lines, branches, functions, and statements
-  under `src/`. Files named `*.test.ts` and `*.test.tsx` are
-  excluded. A file with no executable statements is not a gap.
-- MUST use Playwright 1.65.1, Chromium only, with the Page Object
-  Model, against the static website export.
-- MUST serve that export with the `expo serve` command of Expo 58.1.0.
-- Locators MUST use `getByRole`, `getByLabel`, or `getByTestId`.
+  in each file under `src/`, including files no test imports. The
+  `tests/` and `automation/` folders are not coverage targets. A file
+  with no executable statements is not a gap.
+- Unit, property, and golden tests MUST live in `tests/`. A golden test
+  compares an output with a committed reference file. The owner
+  decided on 2026-12-05 to keep Jest, with React Native Testing
+  Library and fast-check, for `tests/`.
+- MUST use Playwright 1.65.2, Chromium only, with the Page Object
+  Model and YAML cases, against the static website export. See
+  Automation.
+- MUST serve that export with the `expo serve` command of Expo 58.1.1.
 - A unit test name MUST carry `[REQ-...]`. A Playwright test MUST
   carry the `@REQ-...` tag. Follow
   [traceability](../_shared/traceability.md).
-- Android and iOS end-to-end tests are NOT in this stack. See the
-  feature `001` PRD, section Open questions.
+- Every lint, type, format, and documentation check MUST run at its
+  strictest setting, and a warning MUST be an error.
+- Android and iOS end-to-end tests are NOT in this stack. The owner
+  defers them until the UI is confirmed.
+
+## Repository layout
+
+- `src/`: the app.
+- `tests/`: unit, property, and golden tests, including the unit tests
+  for the automation schema, the registry, and the unknown-name
+  failures.
+- `automation/`: all Playwright automation, with these folders and
+  file:
+  - `cases/`: YAML cases.
+  - `pages/`: page objects.
+  - `components/`: component objects shared by pages.
+  - `schema/`: the strict Zod schema of a case.
+  - `registry/`: explicit maps from step names and check names to
+    page-object methods. NEVER use reflection or dynamic lookup.
+  - `runner/`: reads the cases and registers one Playwright test for
+    each case.
+  - `fixtures/`: Playwright fixtures.
+  - `playwright.config.ts`: the Playwright config.
+
+## Automation
+
+- A case has `id` (a REQ ID), `name`, `page`, optional `extends`,
+  `steps`, `checks`, and optional `tags`.
+- `extends` MUST be acyclic and MUST resolve deterministically.
+- A step or a check is a name, with optional data and expected values.
+- NEVER put a selector or code in YAML. NEVER add a custom-code escape
+  hatch. An unknown step name, check name, or key MUST fail.
+- Locators MUST use accessible roles and names first. `getByTestId`
+  is the fallback only.
+- MUST register one Playwright test for each case.
+- MUST use the HTML reporter only. MUST keep screenshots and traces on
+  failure.
+- MUST use `yaml` 2.9.1 to read cases, as in Validation.
+- PENDING OWNER APPROVAL: Zod 4.6.7 for the case schema, with every
+  object schema strict. Zod is a new dependency. It is not approved
+  and MUST NOT be installed until the owner approves it. Version read
+  from the npm registry on 2026-12-05.
 
 ## Lint
 
 - MUST use ESLint 10.16.0 and `@eslint/js` 10.0.1.
 - MUST use typescript-eslint 8.74.0 with `strictTypeChecked` and
   `stylisticTypeChecked`.
-- MUST use eslint-plugin-react-x 5.30.7 and eslint-plugin-react-hooks
+- MUST use eslint-plugin-react-x 5.30.8 and eslint-plugin-react-hooks
   7.1.1 on their strictest configs.
 - MUST use eslint-plugin-unicorn 80.0.0 and eslint-plugin-sonarjs
   4.2.3, each on its recommended rules.
@@ -97,17 +172,19 @@ section Open questions.
   strictest config.
 - MUST set `linterOptions.noInlineConfig` to true. NEVER disable a
   rule with a comment.
-- MUST use globals 17.14.0.
+- MUST use globals 17.15.0.
 - MUST pass `--max-warnings 0`.
-- MUST use eslint-plugin-jsdoc 65.6.0 to require a summary, `@param`,
+- MUST lint `src/`, `tests/`, `automation/`, and the repository
+  scripts, all at the same strictness.
+- MUST use eslint-plugin-jsdoc 65.6.3 to require a summary, `@param`,
   and `@returns` on exported functions and components. An exported
   type requires a summary only.
 - MUST ban other comments with eslint-plugin-no-comments 1.2.1. Its
   `allow` list replaces the default, so the list MUST allow a TSDoc
   body and nothing else.
-- MUST use Prettier 3.10.1. CI MUST run `prettier --check`.
+- MUST use Prettier 3.10.2. CI MUST run `prettier --check`.
 - MUST use markdownlint-cli2 0.24.2 with every rule on, except a rule
-  whose conflict with Prettier is documented.
+  whose conflict with Prettier or with Markdown tables is documented.
 - MUST run lefthook 2.2.4 on pre-commit.
 - DROPPED: eslint-plugin-react 7.37.5. Its peer range tops out at
   ESLint 9.7.
@@ -116,8 +193,6 @@ section Open questions.
 - DROPPED: eslint-plugin-jsx-a11y 6.10.2. Its peer range tops out at
   ESLint 9. Accessibility is checked through role and label locators
   in Playwright.
-- DROPPED: TypeScript 7.0.2. The typescript-eslint 8.74.0 peer range
-  is below TypeScript 6.1, and so is the TypeDoc 0.28.20 peer range.
 
 ## Docs
 
@@ -132,39 +207,49 @@ section Open questions.
 
 ## Native builds
 
-- MUST use eas-cli 27.11.0 for installable Android and iOS builds.
-- Native builds MUST run on demand, started by the owner. CI MUST NOT
-  hold a signing credential.
+- MUST use eas-cli 27.11.0 for Android and iOS builds.
+- Native builds MUST run on demand, started by the owner, when the
+  owner wants to try the apps or release. CI MUST NOT run them and
+  MUST NOT hold a signing credential.
 - Store submission is not part of feature `001`.
 
 ## CI and host
 
 - GitHub Actions MUST run on every pull request: frozen install, the
   install check, ESLint, markdownlint, `prettier --check`,
-  `tsc --noEmit`, unit tests with coverage, Playwright, the
-  traceability check, TypeDoc, the web export, and the determinism
-  check of the web export.
-- Each action MUST be pinned by full commit SHA. The proposed actions
-  are `actions/checkout` v7.0.1, `actions/setup-node` v7.1.0,
-  `pnpm/action-setup` v6.1.1, and `actions/upload-artifact` v7.0.2.
-- CI typecheck MUST run `tsc --noEmit`.
-- Host for the website: Cloudflare Pages. The owner's connection on
-  that host MUST deploy `main` after merge. CI does not deploy. The
-  host and the domain are an open owner decision.
+  `tsc --noEmit`, unit tests with coverage, Playwright (including the
+  SEO checks), the traceability check, TypeDoc, the web export, and
+  the determinism check of the web export.
+- CI MUST NOT build Android or iOS binaries.
+- Each action MUST be pinned by full commit SHA. The actions
+  are `actions/checkout` v7.0.1, `actions/setup-node` v7.2.0, and
+  `pnpm/action-setup` v6.1.1.
+- Host for the website: Cloudflare Pages at `mrwhite.uyil.org`. The
+  owner's connection on that host MUST deploy `main` after merge.
+- The deploy path is the Cloudflare Pages build service,
+  running a build command kept in the repository with the pinned
+  Node.js and pnpm. CI does not deploy and holds no host secret. The
+  owner chose this deploy path on 2026-12-03.
 
 ## License
 
-- No license is chosen. The owner decides. NEVER add a `LICENSE` file
-  before the owner chooses.
+- MUST use the MIT license. The `LICENSE` file is at the repository
+  root.
 
 ## Considered and not proposed
 
-- Flutter and separate native codebases: they need Dart, or three
-  codebases. This stack keeps one TypeScript codebase.
+- Flutter: its website renders to a canvas, so search engines see
+  little real HTML. The owner values native app performance and
+  website SEO, and chose React Native on 2026-12-03.
+- Kotlin Multiplatform with Compose Multiplatform: its website also
+  renders to a canvas (Kotlin/Wasm or Kotlin/JS), which is poor for
+  SEO, and the playable web game would need a second, separately
+  built landing page. The owner chose React Native on 2026-12-03.
+- Separate native codebases: three codebases for three targets.
 - Vitest: it needs extra transforms for React Native modules. Jest
   with jest-expo is the Expo-supported runner.
 - Detox and Maestro: native end-to-end runners that need a simulator
-  or an emulator. Not in feature `001`.
+  or an emulator. Deferred by the owner until the UI is confirmed.
 - Oxlint: typescript-eslint `strictTypeChecked` already covers the
   type-aware rules. A second linter adds a second config to keep in
   step.
