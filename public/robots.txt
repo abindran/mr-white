@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://mrwhite.uyil.org/sitemap.xml

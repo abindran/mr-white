@@ -1,0 +1,40 @@
+id: REQ-HRN-018
+name: seo home route
+page: shell
+tags:
+  - seo
+steps:
+  - name: open
+    data:
+      path: /
+checks:
+  - name: heading
+    expected:
+      name: Mr. White
+  - name: title
+    expected:
+      text: Mr. White
+  - name: meta
+    expected:
+      name: description
+      content: A pass-and-play party game.
+  - name: canonical
+    expected:
+      href: https://mrwhite.uyil.org/
+  - name: openGraph
+    expected:
+      title: Mr. White
+      description: A pass-and-play party game.
+      type: website
+      url: https://mrwhite.uyil.org/
+  - name: jsonLd
+    expected:
+      context: https://schema.org
+      type: WebSite
+  - name: sitemap
+    expected:
+      urls:
+        - https://mrwhite.uyil.org/
+  - name: robots
+    expected:
+      sitemap: https://mrwhite.uyil.org/sitemap.xml

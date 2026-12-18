@@ -1,0 +1,11 @@
+id: REQ-HRN-007
+name: e2e shell heading
+page: shell
+steps:
+  - name: open
+    data:
+      path: /
+checks:
+  - name: heading
+    expected:
+      name: Mr. White
