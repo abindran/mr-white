@@ -13,50 +13,52 @@ PRD: [prd](../../prd/001-harness-and-ci/prd.md).
 
 ## Phase
 
-Current phase: `Plan` (reviewed; waiting for the owner's approval of the plan)
+Current phase: `Tasks`
 
 ## Inputs
 
 Owner decisions that are not gate approvals. Quotes only.
 
-| Date | Source | Owner's words |
-| --- | --- | --- |
-| 2026-11-28 | Bootstrap request | a pass-and-play party game (based on the party game Undercover) on ONE device passed around a table |
-| 2026-11-28 | Bootstrap request | shipped as a website, an Android app and an iOS app |
-| 2026-11-28 | Bootstrap request | Online multiplayer is out of scope. |
-| 2026-11-29 | Owner decisions on the open questions | replace the Expo/React Native/TypeScript stack with Flutter (Dart) for web, Android and iOS from one codebase |
-| 2026-11-29 | Owner decisions on the open questions | Cloudflare Pages on a subdomain of uyil.org (exact subdomain TBD, propose mrwhite.uyil.org) |
-| 2026-11-29 | Owner decisions on the open questions | 100% coverage threshold: accepted. |
-| 2026-11-29 | Owner decisions on the open questions | Native Android/iOS end-to-end tests deferred: testing proceeds once the UI is confirmed. |
-| 2026-11-29 | Owner decisions on the open questions | App builds (Android/iOS binaries) only on demand when the owner wants to try the apps or release; CI runs analysis and tests on every PR. |
-| 2026-11-29 | Owner decisions on the open questions | keep strict, relax only if a tool forces it |
-| 2026-11-29 | Owner decisions on the open questions | Keep the three added constitution principles (adjust wording for Flutter/Dart). |
-| 2026-11-29 | Owner decisions on the open questions | App display name 'Mr. White'; Android applicationId and iOS bundle ID both 'org.uyil.mrwhite'; minimum OS versions = Flutter's current supported minimums (verify and state them). |
-| 2026-11-29 | Owner decisions on the open questions | Languages: English only. |
-| 2026-11-29 | Owner decisions on the open questions | License: MIT (add LICENSE file). |
-| 2026-11-29 | Owner decisions on the open questions | Markdown files and LICENSE excluded from the traceability check: yes. |
-| 2026-11-29 | Owner decisions on the open questions | Loosen the multi-feature spec-folder rule: a change must include only the spec folder of the feature(s) it touches. |
-| 2026-11-30 to 2026-12-03 | Stack decision, superseded by the next row | We can use kmp |
-| 2026-12-03 | Stack decision | Let's go with react native for android, ios and website |
-| 2026-12-03 | Owner decisions relayed with the stack decision | Website SEO is a requirement (performance less so) |
-| 2026-12-03 | Owner decisions relayed with the stack decision | subdomain mrwhite.uyil.org (confirmed), TypeScript 6 fine |
-| 2026-12-03 | Deploy path | 1. Yes cloudfare for website |
-| 2026-12-03 | Copyright holder | 2. Abindran is fine |
-| 2026-12-03 | Spec directory rule | Nothing started yet |
-| 2026-12-03 | Tech stack, logged as approval in the next section | Tech stack is fine for now |
-| 2026-12-03 | Tech stack, owner's confirmation | Yes, log "Tech stack is fine for now" as my tech stack approval |
-| 2026-12-05 | SDD update | Apply Tommy's ssd first and go through the files after |
-| 2026-12-05 | Strictness | Everything needs to be strict |
-| 2026-12-05 | Unit test runner | Keep what's best for react native |
+| Date                     | Source                                             | Owner's words                                                                                                                                                                      |
+| ------------------------ | -------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 2026-11-28               | Bootstrap request                                  | a pass-and-play party game (based on the party game Undercover) on ONE device passed around a table                                                                                |
+| 2026-11-28               | Bootstrap request                                  | shipped as a website, an Android app and an iOS app                                                                                                                                |
+| 2026-11-28               | Bootstrap request                                  | Online multiplayer is out of scope.                                                                                                                                                |
+| 2026-11-29               | Owner decisions on the open questions              | replace the Expo/React Native/TypeScript stack with Flutter (Dart) for web, Android and iOS from one codebase                                                                      |
+| 2026-11-29               | Owner decisions on the open questions              | Cloudflare Pages on a subdomain of uyil.org (exact subdomain TBD, propose mrwhite.uyil.org)                                                                                        |
+| 2026-11-29               | Owner decisions on the open questions              | 100% coverage threshold: accepted.                                                                                                                                                 |
+| 2026-11-29               | Owner decisions on the open questions              | Native Android/iOS end-to-end tests deferred: testing proceeds once the UI is confirmed.                                                                                           |
+| 2026-11-29               | Owner decisions on the open questions              | App builds (Android/iOS binaries) only on demand when the owner wants to try the apps or release; CI runs analysis and tests on every PR.                                          |
+| 2026-11-29               | Owner decisions on the open questions              | keep strict, relax only if a tool forces it                                                                                                                                        |
+| 2026-11-29               | Owner decisions on the open questions              | Keep the three added constitution principles (adjust wording for Flutter/Dart).                                                                                                    |
+| 2026-11-29               | Owner decisions on the open questions              | App display name 'Mr. White'; Android applicationId and iOS bundle ID both 'org.uyil.mrwhite'; minimum OS versions = Flutter's current supported minimums (verify and state them). |
+| 2026-11-29               | Owner decisions on the open questions              | Languages: English only.                                                                                                                                                           |
+| 2026-11-29               | Owner decisions on the open questions              | License: MIT (add LICENSE file).                                                                                                                                                   |
+| 2026-11-29               | Owner decisions on the open questions              | Markdown files and LICENSE excluded from the traceability check: yes.                                                                                                              |
+| 2026-11-29               | Owner decisions on the open questions              | Loosen the multi-feature spec-folder rule: a change must include only the spec folder of the feature(s) it touches.                                                                |
+| 2026-11-30 to 2026-12-03 | Stack decision, superseded by the next row         | We can use kmp                                                                                                                                                                     |
+| 2026-12-03               | Stack decision                                     | Let's go with react native for android, ios and website                                                                                                                            |
+| 2026-12-03               | Owner decisions relayed with the stack decision    | Website SEO is a requirement (performance less so)                                                                                                                                 |
+| 2026-12-03               | Owner decisions relayed with the stack decision    | subdomain mrwhite.uyil.org (confirmed), TypeScript 6 fine                                                                                                                          |
+| 2026-12-03               | Deploy path                                        | 1. Yes cloudfare for website                                                                                                                                                       |
+| 2026-12-03               | Copyright holder                                   | 2. Abindran is fine                                                                                                                                                                |
+| 2026-12-03               | Spec directory rule                                | Nothing started yet                                                                                                                                                                |
+| 2026-12-03               | Tech stack, logged as approval in the next section | Tech stack is fine for now                                                                                                                                                         |
+| 2026-12-03               | Tech stack, owner's confirmation                   | Yes, log "Tech stack is fine for now" as my tech stack approval                                                                                                                    |
+| 2026-12-05               | SDD update                                         | Apply Tommy's ssd first and go through the files after                                                                                                                             |
+| 2026-12-05               | Strictness                                         | Everything needs to be strict                                                                                                                                                      |
+| 2026-12-05               | Unit test runner                                   | Keep what's best for react native                                                                                                                                                  |
 
 ## Approvals
 
-| Date | Gate | Owner's words |
-| --- | --- | --- |
-| 2026-12-03 | Tech stack | Tech stack is fine for now |
-| 2026-12-18 | PRD | Proceed . Approved 001 PRD |
-| 2026-12-18 | Spec | Approved |
-| 2026-12-18 | Dependency (Zod 4.6.7) | Approved |
+| Date       | Gate                                       | Owner's words              |
+| ---------- | ------------------------------------------ | -------------------------- |
+| 2026-12-03 | Tech stack                                 | Tech stack is fine for now |
+| 2026-12-18 | PRD                                        | Proceed . Approved 001 PRD |
+| 2026-12-18 | Spec                                       | Approved                   |
+| 2026-12-18 | Dependency (Zod 4.6.7)                     | Approved                   |
+| 2026-12-18 | Plan                                       | approved 001               |
+| 2026-12-18 | Dependency (expo-build-properties 58.0.12) | approved 001               |
 
 Confirmation of the tech stack approval, same date: "Yes, log "Tech
 stack is fine for now" as my tech stack approval".
@@ -64,6 +66,10 @@ stack is fine for now" as my tech stack approval".
 The Spec row and the Dependency (Zod 4.6.7) row were both recorded
 from the owner's reply `Approved` on 2026-12-18, right after merging
 PR #2.
+
+The Plan row and the Dependency (expo-build-properties 58.0.12) row
+were both recorded from the owner's reply `approved 001` on
+2026-12-18.
 
 ## Findings
 
@@ -359,23 +365,23 @@ Line numbers above are from the plan as round 2 read it.
 
 Each check is one of `local`, `CI`, `unavailable`, or `not applicable`.
 
-| Check | Record |
-| --- | --- |
-| PRD review, fresh context | `local` |
-| Spec review round 1, fresh context | `local` |
-| Spec review round 2, fresh context | `local` |
-| Plan review round 1, fresh context | `local` |
-| Plan review round 2, fresh context | `local` |
-| Relative link check of the Markdown files | `local` |
-| Lint | `not applicable` |
-| Type check | `not applicable` |
-| Unit tests | `not applicable` |
-| End-to-end tests | `not applicable` |
-| Traceability check | `unavailable` |
-| CI | `unavailable` |
-| `REQ-HRN-001` Android and iOS build scenario | `unavailable` |
-| `REQ-HRN-013` CI run scenarios | `unavailable` |
-| `REQ-HRN-015` production deploy scenario | `unavailable` |
-| `REQ-HRN-016` native build scenarios | `unavailable` |
+| Check                                        | Record           |
+| -------------------------------------------- | ---------------- |
+| PRD review, fresh context                    | `local`          |
+| Spec review round 1, fresh context           | `local`          |
+| Spec review round 2, fresh context           | `local`          |
+| Plan review round 1, fresh context           | `local`          |
+| Plan review round 2, fresh context           | `local`          |
+| Relative link check of the Markdown files    | `local`          |
+| Lint                                         | `not applicable` |
+| Type check                                   | `not applicable` |
+| Unit tests                                   | `not applicable` |
+| End-to-end tests                             | `not applicable` |
+| Traceability check                           | `unavailable`    |
+| CI                                           | `unavailable`    |
+| `REQ-HRN-001` Android and iOS build scenario | `unavailable`    |
+| `REQ-HRN-013` CI run scenarios               | `unavailable`    |
+| `REQ-HRN-015` production deploy scenario     | `unavailable`    |
+| `REQ-HRN-016` native build scenarios         | `unavailable`    |
 
 NEVER record a check as passed that did not run.
