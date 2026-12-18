@@ -479,9 +479,9 @@ Each check is one of `local`, `CI`, `unavailable`, or `not applicable`.
 | Traceability check (`pnpm traceability`)          | `local`       |
 | Docs (`pnpm run docs`)                            | `local`       |
 | All checks (`pnpm check`)                         | `local`       |
-| CI                                                | `unavailable` |
+| CI                                                | `CI`          |
 | `REQ-HRN-001` Android and iOS build scenario      | `unavailable` |
-| `REQ-HRN-013` CI run scenarios                    | `unavailable` |
+| `REQ-HRN-013` CI run scenarios                    | `CI`          |
 | `REQ-HRN-015` production deploy scenario          | `unavailable` |
 | `REQ-HRN-016` native launch scenario              | `unavailable` |
 | `REQ-HRN-016` native build scenarios              | `unavailable` |
