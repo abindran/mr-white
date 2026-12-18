@@ -8,8 +8,7 @@ import { canonicalUrlFor } from "../src/seo/constants";
 export function buildSitemapXml(routes: string[]): string {
   const urls = routes
     .map(
-      (route) =>
-        `  <url>\n    <loc>${canonicalUrlFor(route)}</loc>\n  </url>`,
+      (route) => `  <url>\n    <loc>${canonicalUrlFor(route)}</loc>\n  </url>`,
     )
     .join("\n");
   return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls}\n</urlset>\n`;

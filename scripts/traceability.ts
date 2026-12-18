@@ -80,7 +80,7 @@ export function listRequirementIds(path: string): string[] {
       inRequirements = true;
       continue;
     }
-    if (inRequirements && /^## /u.test(line)) {
+    if (inRequirements && line.startsWith("## ")) {
       break;
     }
     if (!inRequirements) {
@@ -142,8 +142,7 @@ export function isImplementationFile(path: string): boolean {
  */
 export function touchesFeature(path: string, feature: string): boolean {
   return (
-    path === `SDD/specs/${feature}` ||
-    path.startsWith(`SDD/specs/${feature}/`)
+    path === `SDD/specs/${feature}` || path.startsWith(`SDD/specs/${feature}/`)
   );
 }
 

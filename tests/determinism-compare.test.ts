@@ -1,8 +1,4 @@
-import {
-  mkdirSync,
-  mkdtempSync,
-  writeFileSync,
-} from "node:fs";
+import { mkdirSync, mkdtempSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 
@@ -20,7 +16,11 @@ test("[REQ-HRN-014] compareExports names differing files", () => {
   writeFileSync(join(right, "nested/only-right.txt"), "right\n");
   const diffs = compareExports(left, right);
   expect(diffs).toEqual(
-    expect.arrayContaining(["index.html", "only-left.txt", "nested/only-right.txt"]),
+    expect.arrayContaining([
+      "index.html",
+      "only-left.txt",
+      "nested/only-right.txt",
+    ]),
   );
   expect(diffs).not.toContain("robots.txt");
 });

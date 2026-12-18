@@ -2,10 +2,7 @@ import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { spawnSync } from "node:child_process";
 
-import {
-  packageManagerVersion,
-  stripLeadingV,
-} from "./install-check.ts";
+import { packageManagerVersion, stripLeadingV } from "./install-check.ts";
 
 const ROOT = process.cwd();
 const NODE_PIN_TEXT = "22.23.5";
@@ -37,7 +34,10 @@ export function runHostBuild(
   if (packageManager === undefined) {
     fail("host-build failed: package manager");
   }
-  if (nodePin !== NODE_PIN_TEXT || stripLeadingV(runningNode) !== NODE_PIN_TEXT) {
+  if (
+    nodePin !== NODE_PIN_TEXT ||
+    stripLeadingV(runningNode) !== NODE_PIN_TEXT
+  ) {
     fail("host-build failed: runtime");
   }
   if (

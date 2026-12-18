@@ -16,23 +16,23 @@ Gates live only in [workflow](_shared/workflow.md).
 
 ## When doing this, load
 
-| When | Load |
-| --- | --- |
-| Running a gate | [workflow](_shared/workflow.md) |
-| Replying at the end of an SDD step | [response-format](_shared/response-format.md) |
-| Writing a requirement | [format](_shared/requirements-format.md) |
-| Adding tests | [traceability](_shared/traceability.md) |
-| Reviewing a PRD, spec, plan or code | [review](_shared/skills/review/SKILL.md) |
-| Writing a PRD | `prd/NNN-feature/` + [template](_shared/templates/prd.md) |
-| Writing a spec | [spec template](_shared/templates/spec.md) |
-| Writing a plan | [template](_shared/templates/plan.md) |
-| Writing tasks | [template](_shared/templates/tasks.md) |
-| Recording status | [status](_shared/templates/status.md) |
-| Recording a decision | [adr template](_shared/templates/adr.md) |
-| Checking principles | [constitution](project/constitution.md) |
-| Choosing a stack | [tech stack](project/tech-stack.md) |
-| Bootstrapping a project | [bootstrap-harness](_shared/skills/bootstrap-harness/SKILL.md) |
-| Using a domain term | [glossary](project/glossary.md) |
+| When                                | Load                                                           |
+| ----------------------------------- | -------------------------------------------------------------- |
+| Running a gate                      | [workflow](_shared/workflow.md)                                |
+| Replying at the end of an SDD step  | [response-format](_shared/response-format.md)                  |
+| Writing a requirement               | [format](_shared/requirements-format.md)                       |
+| Adding tests                        | [traceability](_shared/traceability.md)                        |
+| Reviewing a PRD, spec, plan or code | [review](_shared/skills/review/SKILL.md)                       |
+| Writing a PRD                       | `prd/NNN-feature/` + [template](_shared/templates/prd.md)      |
+| Writing a spec                      | [spec template](_shared/templates/spec.md)                     |
+| Writing a plan                      | [template](_shared/templates/plan.md)                          |
+| Writing tasks                       | [template](_shared/templates/tasks.md)                         |
+| Recording status                    | [status](_shared/templates/status.md)                          |
+| Recording a decision                | [adr template](_shared/templates/adr.md)                       |
+| Checking principles                 | [constitution](project/constitution.md)                        |
+| Choosing a stack                    | [tech stack](project/tech-stack.md)                            |
+| Bootstrapping a project             | [bootstrap-harness](_shared/skills/bootstrap-harness/SKILL.md) |
+| Using a domain term                 | [glossary](project/glossary.md)                                |
 
 Paths: `SDD/prd/NNN-feature/`, `SDD/specs/NNN-feature/spec.md`,
 `SDD/decisions/ADR-NNNN-title.md`. Do not reuse `NNN` or `NNNN`.

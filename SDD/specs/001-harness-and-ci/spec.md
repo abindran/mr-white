@@ -946,21 +946,21 @@ The system shall provide the commands in this table, and the README
 shall document each row. CI shall run the same check commands, as
 [`REQ-HRN-013`](#req-hrn-013-ci-on-every-pull-request) lists them.
 
-| Check | Command |
-| --- | --- |
-| Frozen install | `pnpm install --frozen-lockfile` |
-| Install check | `pnpm install:check` |
-| Lint | `pnpm lint` |
-| Format check | `pnpm format:check` |
-| Type check | `pnpm typecheck` |
-| Unit, component, and property tests | `pnpm test` |
-| End-to-end tests | `pnpm test:e2e` |
-| SEO check | `pnpm test:seo` |
-| Traceability check | `pnpm traceability` |
-| Docs generation | `pnpm docs` |
-| Web export | `pnpm export:web` |
-| Determinism check | `pnpm determinism` |
-| All checks | `pnpm check` |
+| Check                               | Command                          |
+| ----------------------------------- | -------------------------------- |
+| Frozen install                      | `pnpm install --frozen-lockfile` |
+| Install check                       | `pnpm install:check`             |
+| Lint                                | `pnpm lint`                      |
+| Format check                        | `pnpm format:check`              |
+| Type check                          | `pnpm typecheck`                 |
+| Unit, component, and property tests | `pnpm test`                      |
+| End-to-end tests                    | `pnpm test:e2e`                  |
+| SEO check                           | `pnpm test:seo`                  |
+| Traceability check                  | `pnpm traceability`              |
+| Docs generation                     | `pnpm docs`                      |
+| Web export                          | `pnpm export:web`                |
+| Determinism check                   | `pnpm determinism`               |
+| All checks                          | `pnpm check`                     |
 
 `pnpm check` shall run, in this order: `pnpm install:check`,
 `pnpm lint`, `pnpm format:check`, `pnpm typecheck`, `pnpm test`,
@@ -1217,9 +1217,9 @@ shall live in `tests/`.
   Then they are identical.
 - Given the automation tree,
   When the layout test lists it,
-Then cases are only under `automation/cases/`, the schema, registry,
-runner, pages, components, and fixtures are only in the folders named
-above, and `automation/components/.gitkeep` is present.
+  Then cases are only under `automation/cases/`, the schema, registry,
+  runner, pages, components, and fixtures are only in the folders named
+  above, and `automation/components/.gitkeep` is present.
 
 ### Owner-dependent scenarios
 

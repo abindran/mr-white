@@ -662,7 +662,6 @@ shall live in `tests/`.
   When the results are compared,
   Then they are identical.
 
-
 ### Owner-dependent scenarios
 
 These scenarios cannot run before the owner completes the matching
@@ -731,31 +730,31 @@ in the status file, section Inputs. The stack decision of 2026-12-03
 replaces the Flutter decision of 2026-11-29. Every other decision of
 2026-11-29 stands.
 
-| Topic | Decision |
-| --- | --- |
-| Stack | React Native with Expo, Expo Router, and react-native-web, in strict TypeScript, one codebase for Android, iOS, and the website (2026-12-03). [tech stack](../../project/tech-stack.md) holds the pins and was approved by the owner on 2026-12-03. |
-| Tech stack approval | Approved on 2026-12-03, with the owner's confirmation. Logged in the status file, Approvals. |
-| Language version | TypeScript 6 is accepted. |
-| Unit test runner | Jest, with React Native Testing Library and fast-check, in `tests/`. The owner's words: "Keep what's best for react native". |
-| Strictness | Every lint, type, format, and documentation check runs at its strictest setting, and a warning is an error. |
-| Test folders | Unit, property, and golden tests live in `tests/`. All Playwright automation lives in `automation/`. Neither is a coverage target. |
-| Automation cases | YAML cases with a page object model, strict schema, no selectors in YAML, explicit registry, one Playwright test per case, Chromium only, HTML report only, screenshots and traces kept on failure. |
-| Review rounds | At most two fresh-context review rounds per change. Leftover findings are listed in the pull request. |
-| Git rules | One git skill holds every git rule. `docs` is a change type. |
-| Website SEO | A requirement. Website performance matters less. See `REQ-HRN-018`. |
-| Host and domain | The host named in the tech stack, at `mrwhite.uyil.org` (confirmed). |
-| Coverage | The proposed threshold in the tech stack is accepted. |
-| Native end-to-end tests | Deferred until the UI is confirmed. |
-| Native builds | Android and iOS binaries only on demand, when the owner wants to try the apps or release. CI runs checks and tests on every pull request. |
-| Determinism | Keep `REQ-HRN-014` strict. Relax it only through an ADR and the owner's approval. |
-| Constitution | Keep the three added principles, worded for React Native and TypeScript. |
-| Identifiers | Display name "Mr. White". Android application identifier and iOS bundle identifier are both `org.uyil.mrwhite`. Minimum versions are those the pinned Expo SDK supports, as [tech stack](../../project/tech-stack.md) states them. |
-| Language | English only. |
-| License | MIT. The `LICENSE` file is at the repository root. |
-| Implementation file | Markdown files and `LICENSE` are not implementation files for the traceability check. |
-| Spec directories | Loosened. A change includes only the spec directory of each feature it touches. While a feature is not `Delivered`, a code change that includes no spec directory fails the check. The owner said "Nothing started yet", so the agent set the safer default. Work on a single feature also needs that feature's spec directory in the diff. |
-| Deploy path | The Cloudflare Pages build service builds the site from the build command in the repository. CI holds no host secret. |
-| Copyright holder | `abindran`. |
+| Topic                   | Decision                                                                                                                                                                                                                                                                                                                                    |
+| ----------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Stack                   | React Native with Expo, Expo Router, and react-native-web, in strict TypeScript, one codebase for Android, iOS, and the website (2026-12-03). [tech stack](../../project/tech-stack.md) holds the pins and was approved by the owner on 2026-12-03.                                                                                         |
+| Tech stack approval     | Approved on 2026-12-03, with the owner's confirmation. Logged in the status file, Approvals.                                                                                                                                                                                                                                                |
+| Language version        | TypeScript 6 is accepted.                                                                                                                                                                                                                                                                                                                   |
+| Unit test runner        | Jest, with React Native Testing Library and fast-check, in `tests/`. The owner's words: "Keep what's best for react native".                                                                                                                                                                                                                |
+| Strictness              | Every lint, type, format, and documentation check runs at its strictest setting, and a warning is an error.                                                                                                                                                                                                                                 |
+| Test folders            | Unit, property, and golden tests live in `tests/`. All Playwright automation lives in `automation/`. Neither is a coverage target.                                                                                                                                                                                                          |
+| Automation cases        | YAML cases with a page object model, strict schema, no selectors in YAML, explicit registry, one Playwright test per case, Chromium only, HTML report only, screenshots and traces kept on failure.                                                                                                                                         |
+| Review rounds           | At most two fresh-context review rounds per change. Leftover findings are listed in the pull request.                                                                                                                                                                                                                                       |
+| Git rules               | One git skill holds every git rule. `docs` is a change type.                                                                                                                                                                                                                                                                                |
+| Website SEO             | A requirement. Website performance matters less. See `REQ-HRN-018`.                                                                                                                                                                                                                                                                         |
+| Host and domain         | The host named in the tech stack, at `mrwhite.uyil.org` (confirmed).                                                                                                                                                                                                                                                                        |
+| Coverage                | The proposed threshold in the tech stack is accepted.                                                                                                                                                                                                                                                                                       |
+| Native end-to-end tests | Deferred until the UI is confirmed.                                                                                                                                                                                                                                                                                                         |
+| Native builds           | Android and iOS binaries only on demand, when the owner wants to try the apps or release. CI runs checks and tests on every pull request.                                                                                                                                                                                                   |
+| Determinism             | Keep `REQ-HRN-014` strict. Relax it only through an ADR and the owner's approval.                                                                                                                                                                                                                                                           |
+| Constitution            | Keep the three added principles, worded for React Native and TypeScript.                                                                                                                                                                                                                                                                    |
+| Identifiers             | Display name "Mr. White". Android application identifier and iOS bundle identifier are both `org.uyil.mrwhite`. Minimum versions are those the pinned Expo SDK supports, as [tech stack](../../project/tech-stack.md) states them.                                                                                                          |
+| Language                | English only.                                                                                                                                                                                                                                                                                                                               |
+| License                 | MIT. The `LICENSE` file is at the repository root.                                                                                                                                                                                                                                                                                          |
+| Implementation file     | Markdown files and `LICENSE` are not implementation files for the traceability check.                                                                                                                                                                                                                                                       |
+| Spec directories        | Loosened. A change includes only the spec directory of each feature it touches. While a feature is not `Delivered`, a code change that includes no spec directory fails the check. The owner said "Nothing started yet", so the agent set the safer default. Work on a single feature also needs that feature's spec directory in the diff. |
+| Deploy path             | The Cloudflare Pages build service builds the site from the build command in the repository. CI holds no host secret.                                                                                                                                                                                                                       |
+| Copyright holder        | `abindran`.                                                                                                                                                                                                                                                                                                                                 |
 
 ## Open questions
 

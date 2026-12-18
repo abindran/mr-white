@@ -1,4 +1,4 @@
-import { render } from "@testing-library/react-native";
+import { render, screen } from "@testing-library/react-native";
 import type { ReactNode } from "react";
 
 import HomeScreen from "../src/app/index.tsx";
@@ -27,12 +27,12 @@ jest.mock("expo-status-bar", () => {
 });
 
 test("[REQ-HRN-001] home screen renders heading Mr. White and no game content", async () => {
-  const view = await render(<HomeScreen />);
-  expect(view.getByRole("header", { name: "Mr. White" })).toBeTruthy();
-  expect(view.queryByText(/vote/iu)).toBeNull();
-  expect(view.queryByText(/score/iu)).toBeNull();
-  expect(view.queryByText(/word pair/iu)).toBeNull();
-  expect(view.queryByText(/rule/iu)).toBeNull();
+  await render(<HomeScreen />);
+  expect(screen.getByRole("header", { name: "Mr. White" })).toBeTruthy();
+  expect(screen.queryByText(/vote/iu)).toBeNull();
+  expect(screen.queryByText(/score/iu)).toBeNull();
+  expect(screen.queryByText(/word pair/iu)).toBeNull();
+  expect(screen.queryByText(/rule/iu)).toBeNull();
 });
 
 test("[REQ-HRN-001] root layout renders without throwing", async () => {

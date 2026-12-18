@@ -2,10 +2,7 @@ import { mkdirSync, mkdtempSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 
-import {
-  computeRouteList,
-  routePathFromRelative,
-} from "../scripts/routes.ts";
+import { computeRouteList, routePathFromRelative } from "../scripts/routes.ts";
 
 test("[REQ-HRN-018] routePathFromRelative maps index to /", () => {
   expect(routePathFromRelative("index")).toBe("/");
@@ -25,8 +22,14 @@ test("[REQ-HRN-018] computeRouteList for src/app returns only /", () => {
 
 test("[REQ-HRN-018] computeRouteList skips underscore layout files", () => {
   const appDir = mkdtempSync(join(tmpdir(), "routes-app-"));
-  writeFileSync(join(appDir, "index.tsx"), "export default function Home() { return null; }\n");
-  writeFileSync(join(appDir, "_layout.tsx"), "export default function Layout() { return null; }\n");
+  writeFileSync(
+    join(appDir, "index.tsx"),
+    "export default function Home() { return null; }\n",
+  );
+  writeFileSync(
+    join(appDir, "_layout.tsx"),
+    "export default function Layout() { return null; }\n",
+  );
   mkdirSync(join(appDir, "rules"));
   writeFileSync(
     join(appDir, "rules/index.tsx"),

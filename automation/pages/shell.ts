@@ -5,11 +5,11 @@ import { expect } from "@playwright/test";
  * Page object for the Mr. White shell screen.
  */
 export class ShellPage {
-  /**
-   * Creates a shell page object.
-   * @param page - Playwright page.
-   */
-  public constructor(private readonly page: Page) {}
+  private readonly page: Page;
+
+  public constructor(page: Page) {
+    this.page = page;
+  }
 
   /**
    * Opens a path on the served export.

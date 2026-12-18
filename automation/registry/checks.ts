@@ -2,22 +2,16 @@ import type { ShellPage } from "../pages/shell.ts";
 
 /** Explicit check registry for the shell page. */
 export const checkRegistry = {
-  heading: (
-    page: ShellPage,
-    expected: { name: string },
-  ): Promise<void> => page.heading(expected),
-  title: (
-    page: ShellPage,
-    expected: { text: string },
-  ): Promise<void> => page.title(expected),
+  heading: (page: ShellPage, expected: { name: string }): Promise<void> =>
+    page.heading(expected),
+  title: (page: ShellPage, expected: { text: string }): Promise<void> =>
+    page.title(expected),
   meta: (
     page: ShellPage,
     expected: { name: string; content: string },
   ): Promise<void> => page.meta(expected),
-  canonical: (
-    page: ShellPage,
-    expected: { href: string },
-  ): Promise<void> => page.canonical(expected),
+  canonical: (page: ShellPage, expected: { href: string }): Promise<void> =>
+    page.canonical(expected),
   openGraph: (
     page: ShellPage,
     expected: {
@@ -31,14 +25,10 @@ export const checkRegistry = {
     page: ShellPage,
     expected: { context: string; type: string },
   ): Promise<void> => page.jsonLd(expected),
-  sitemap: (
-    page: ShellPage,
-    expected: { urls: string[] },
-  ): Promise<void> => page.sitemap(expected),
-  robots: (
-    page: ShellPage,
-    expected: { sitemap: string },
-  ): Promise<void> => page.robots(expected),
+  sitemap: (page: ShellPage, expected: { urls: string[] }): Promise<void> =>
+    page.sitemap(expected),
+  robots: (page: ShellPage, expected: { sitemap: string }): Promise<void> =>
+    page.robots(expected),
 } as const;
 
 /** Check registry key. */

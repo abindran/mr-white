@@ -10,7 +10,10 @@ test("[REQ-HRN-015] host-build script contains pin texts and required commands",
     join(process.cwd(), "scripts/host-build.ts"),
     "utf8",
   );
-  const nodePin = readFileSync(join(process.cwd(), ".node-version"), "utf8").trim();
+  const nodePin = readFileSync(
+    join(process.cwd(), ".node-version"),
+    "utf8",
+  ).trim();
   const manifest = JSON.parse(
     readFileSync(join(process.cwd(), "package.json"), "utf8"),
   ) as { packageManager: string };
@@ -28,7 +31,7 @@ test("[REQ-HRN-015] workflow does not run host-build", () => {
   expect(text).not.toContain("host-build");
   expect(text).not.toContain("scripts/host-build.ts");
   const workflow = parseYaml(text) as {
-    jobs?: Record<string, { steps?: Array<{ run?: string }> }>;
+    jobs?: Record<string, { steps?: { run?: string }[] }>;
   };
   const runs = Object.values(workflow.jobs ?? {})
     .flatMap((job) => job.steps ?? [])

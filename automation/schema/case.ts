@@ -83,13 +83,7 @@ export const caseSchema = z
 /** Parsed automation case type. */
 export type Case = z.infer<typeof caseSchema>;
 
-const FORBIDDEN_KEYS = new Set([
-  "selector",
-  "code",
-  "hook",
-  "script",
-  "eval",
-]);
+const FORBIDDEN_KEYS = new Set(["selector", "code", "hook", "script", "eval"]);
 
 /**
  * Walks a value and returns a forbidden key if present.

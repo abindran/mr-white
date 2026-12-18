@@ -26,6 +26,7 @@
     "esModuleInterop": true,
     "allowJs": false,
     "noEmit": true,
+    "allowImportingTsExtensions": true,
     "lib": ["ES2022", "DOM"],
     "types": ["jest", "node"]
   },

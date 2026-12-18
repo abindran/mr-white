@@ -2,10 +2,7 @@ import { mkdtempSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 
-import {
-  isExactVersion,
-  runInstallCheck,
-} from "../scripts/install-check.ts";
+import { isExactVersion, runInstallCheck } from "../scripts/install-check.ts";
 
 function writeManifest(
   root: string,
@@ -16,7 +13,10 @@ function writeManifest(
     dependencies?: Record<string, string>;
   } = {},
 ): void {
-  writeFileSync(join(root, ".node-version"), `${overrides.nodeVersion ?? "22.23.5"}\n`);
+  writeFileSync(
+    join(root, ".node-version"),
+    `${overrides.nodeVersion ?? "22.23.5"}\n`,
+  );
   writeFileSync(
     join(root, "package.json"),
     JSON.stringify({

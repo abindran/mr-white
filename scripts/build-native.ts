@@ -1,11 +1,17 @@
 import { spawnSync } from "node:child_process";
 
+/**
+ * Credential name checked before a native build.
+ */
 export type CredentialName =
   | "Expo account"
   | "Android keystore"
   | "Apple Developer certificate"
   | "iOS provisioning profile";
 
+/**
+ * Query functions that report whether each credential is present.
+ */
 export type CredentialQueries = {
   hasExpoAccount: () => boolean;
   hasAndroidKeystore: () => boolean;
@@ -125,9 +131,7 @@ export function findMissingCredential(
  * @param target - Build target.
  * @returns The eas.json profile name.
  */
-export function profileFor(
-  target: "android" | "ios" | "ios-device",
-): string {
+export function profileFor(target: "android" | "ios" | "ios-device"): string {
   if (target === "android") {
     return "android-apk";
   }
@@ -166,11 +170,7 @@ export function runNativeBuild(
   }
   const device = argv.includes("--device");
   const target =
-    platformArg === "android"
-      ? "android"
-      : device
-        ? "ios-device"
-        : "ios";
+    platformArg === "android" ? "android" : device ? "ios-device" : "ios";
   const missing = findMissingCredential(target, queries);
   if (missing !== null) {
     process.stderr.write(`missing credential: ${missing}\n`);

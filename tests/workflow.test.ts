@@ -41,10 +41,8 @@ const ALLOWED_ACTIONS = new Set([
   "pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115",
 ]);
 
-const IGNORE_FAILURE =
-  /\|\|\s*(true|:|exit\s+0)\b|;\s*exit\s+0\b/u;
-const DEPLOY =
-  /wrangler|cloudflare|eas[\s-]build|eas[\s-]submit|fastlane/iu;
+const IGNORE_FAILURE = /\|\|\s*(true|:|exit\s+0)\b|;\s*exit\s+0\b/u;
+const DEPLOY = /wrangler|cloudflare|eas[\s-]build|eas[\s-]submit|fastlane/iu;
 const SECRET = /secrets\.[A-Za-z0-9_]+|github\.token/gu;
 const SHA = /^[a-f0-9]{40}$/u;
 
@@ -75,11 +73,12 @@ test("[REQ-HRN-013] workflow has no continue-on-error and no ignored failures", 
   for (const [jobId, job] of Object.entries(workflow.jobs ?? {})) {
     expect(job["continue-on-error"]).not.toBe(true);
     for (const step of job.steps ?? []) {
-      expect({ jobId, name: step.name, value: step["continue-on-error"] })
-        .toEqual(expect.objectContaining({ value: undefined }));
-      if (typeof step.run === "string") {
-        expect(IGNORE_FAILURE.test(step.run)).toBe(false);
-      }
+      expect({
+        jobId,
+        name: step.name,
+        value: step["continue-on-error"],
+      }).toEqual(expect.objectContaining({ value: undefined }));
+      expect(IGNORE_FAILURE.test(step.run ?? "")).toBe(false);
     }
   }
 });

@@ -32,10 +32,7 @@ function registerOne(current: ResolvedCase): void {
       }
       for (const check of current.checks) {
         const run = checkRegistry[check.name as keyof typeof checkRegistry];
-        await run(
-          pageObject,
-          (check.expected ?? {}) as never,
-        );
+        await run(pageObject, (check.expected ?? {}) as never);
       }
     },
   );

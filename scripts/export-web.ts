@@ -6,7 +6,6 @@ import { computeRouteList } from "./routes.ts";
 import { buildSitemapXml } from "./sitemap.ts";
 
 const ROOT = process.cwd();
-const DIST = join(ROOT, "dist");
 
 function fail(message: string): never {
   process.stderr.write(`${message}\n`);

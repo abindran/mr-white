@@ -12,7 +12,7 @@
   "scripts": {
     "prepare": "lefthook install --force",
     "install:check": "node scripts/install-check.ts",
-    "lint": "eslint --max-warnings 0 . && markdownlint-cli2",
+    "lint": "eslint --flag unstable_native_nodejs_ts_config --max-warnings 0 . && markdownlint-cli2",
     "format:check": "prettier --check .",
     "typecheck": "tsc --noEmit && node scripts/typecheck-coverage.ts",
     "test": "jest --coverage --coverageReporters=json --coverageReporters=text && node scripts/coverage-check.ts",

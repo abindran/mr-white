@@ -1,8 +1,4 @@
-import {
-  mkdirSync,
-  mkdtempSync,
-  writeFileSync,
-} from "node:fs";
+import { mkdirSync, mkdtempSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 
@@ -50,7 +46,10 @@ test("[REQ-HRN-010] isImplementationFile excludes LICENSE md and SDD paths", () 
 
 test("[REQ-HRN-010] touchesFeature matches the feature spec directory", () => {
   expect(
-    touchesFeature("SDD/specs/001-harness-and-ci/spec.md", "001-harness-and-ci"),
+    touchesFeature(
+      "SDD/specs/001-harness-and-ci/spec.md",
+      "001-harness-and-ci",
+    ),
   ).toBe(true);
   expect(touchesFeature("SDD/specs/other/spec.md", "001-harness-and-ci")).toBe(
     false,

@@ -43,7 +43,9 @@ test("[REQ-HRN-002] frozen install fails on range edit and leaves node_modules u
   const beforeLock = readFileSync(join(root, "pnpm-lock.yaml"), "utf8");
   const marker = join(root, "node_modules/is-number/.frozen-marker");
   writeFileSync(marker, "unchanged\n");
-  const beforePackage = readdirSync(join(root, "node_modules/is-number")).sort();
+  const beforePackage = readdirSync(
+    join(root, "node_modules/is-number"),
+  ).sort();
 
   const manifest = JSON.parse(
     readFileSync(join(root, "package.json"), "utf8"),

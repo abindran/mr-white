@@ -5,9 +5,7 @@ import type { ConfigContext, ExpoConfig } from "expo/config";
  * @param context - Expo config context.
  * @returns The Expo configuration object.
  */
-export default function createAppConfig({
-  config,
-}: ConfigContext): ExpoConfig {
+export default function createAppConfig({ config }: ConfigContext): ExpoConfig {
   return {
     ...config,
     name: "Mr. White",

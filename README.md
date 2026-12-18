@@ -10,21 +10,21 @@ codebase.
 
 ## Checks
 
-| Check | Command |
-| --- | --- |
-| Frozen install | `pnpm install --frozen-lockfile` |
-| Install check | `pnpm install:check` |
-| Lint | `pnpm lint` |
-| Format check | `pnpm format:check` |
-| Type check | `pnpm typecheck` |
-| Unit, component, and property tests | `pnpm test` |
-| End-to-end tests | `pnpm test:e2e` |
-| SEO check | `pnpm test:seo` |
-| Traceability check | `pnpm traceability` |
-| Docs generation | `pnpm docs` |
-| Web export | `pnpm export:web` |
-| Determinism check | `pnpm determinism` |
-| All checks | `pnpm check` |
+| Check                               | Command                          |
+| ----------------------------------- | -------------------------------- |
+| Frozen install                      | `pnpm install --frozen-lockfile` |
+| Install check                       | `pnpm install:check`             |
+| Lint                                | `pnpm lint`                      |
+| Format check                        | `pnpm format:check`              |
+| Type check                          | `pnpm typecheck`                 |
+| Unit, component, and property tests | `pnpm test`                      |
+| End-to-end tests                    | `pnpm test:e2e`                  |
+| SEO check                           | `pnpm test:seo`                  |
+| Traceability check                  | `pnpm traceability`              |
+| Docs generation                     | `pnpm docs`                      |
+| Web export                          | `pnpm export:web`                |
+| Determinism check                   | `pnpm determinism`               |
+| All checks                          | `pnpm check`                     |
 
 ## Native builds
 

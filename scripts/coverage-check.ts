@@ -3,12 +3,6 @@ import { join, relative, sep } from "node:path";
 
 const ROOT = process.cwd();
 
-type CoverageMetric = {
-  total: number;
-  covered: number;
-  skipped?: number;
-};
-
 type FileCoverage = {
   path: string;
   s: Record<string, number>;
@@ -59,7 +53,8 @@ export function coveragePercents(file: FileCoverage): {
   const functionCovered = functions.filter((n) => n > 0).length;
   const functionTotal = functions.length;
 
-  const lines = statementTotal === 0 ? 100 : (statementCovered / statementTotal) * 100;
+  const lines =
+    statementTotal === 0 ? 100 : (statementCovered / statementTotal) * 100;
   return {
     statements:
       statementTotal === 0 ? 100 : (statementCovered / statementTotal) * 100,

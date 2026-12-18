@@ -3,8 +3,6 @@ import { join } from "node:path";
 import { spawnSync } from "node:child_process";
 
 const ROOT = process.cwd();
-const EXACT =
-  /^[0-9]+\.[0-9]+\.[0-9]+(-[0-9A-Za-z.]+)?$/u;
 const FORBIDDEN = ["^", "~", "*", "x", "latest", ">", "<", "workspace:"];
 
 type Manifest = {
@@ -22,10 +20,23 @@ type Manifest = {
  * @returns True when the version is exact.
  */
 export function isExactVersion(version: string): boolean {
-  if (!EXACT.test(version)) {
+  if (FORBIDDEN.some((token) => version.includes(token))) {
     return false;
   }
-  return !FORBIDDEN.some((token) => version.includes(token));
+  const dash = version.indexOf("-");
+  const core = dash === -1 ? version : version.slice(0, dash);
+  const preRelease = dash === -1 ? "" : version.slice(dash + 1);
+  const coreParts = core.split(".");
+  if (coreParts.length !== 3) {
+    return false;
+  }
+  if (!coreParts.every((part) => /^\d+$/u.test(part) && part.length > 0)) {
+    return false;
+  }
+  if (preRelease.length === 0) {
+    return true;
+  }
+  return /^[0-9A-Za-z.]+$/u.test(preRelease);
 }
 
 /**
