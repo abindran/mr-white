@@ -13,7 +13,7 @@ PRD: [prd](../../prd/001-harness-and-ci/prd.md).
 
 ## Phase
 
-Current phase: `Spec` (PRD approved on 2026-12-18; writing the spec)
+Current phase: `Spec` (draft written; review not yet recorded)
 
 ## Inputs
 
