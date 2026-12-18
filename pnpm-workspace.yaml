@@ -1,0 +1,7 @@
+allowBuilds:
+  "@parcel/watcher": true
+  dtrace-provider: true
+  lefthook: true
+  protobufjs: true
+publicHoistPattern:
+  - "@types/node"

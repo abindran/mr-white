@@ -1,0 +1,21 @@
+import createAppConfig from "../app.config.ts";
+
+test("[REQ-HRN-001] app.config sets name package bundleIdentifier deploymentTarget and minSdkVersion", () => {
+  const config = createAppConfig({
+    config: {},
+    projectRoot: process.cwd(),
+  } as Parameters<typeof createAppConfig>[0]);
+  expect(config.name).toBe("Mr. White");
+  expect(config.android?.package).toBe("org.uyil.mrwhite");
+  expect(config.ios?.bundleIdentifier).toBe("org.uyil.mrwhite");
+  expect(config.ios?.deploymentTarget).toBe("16.4");
+  const plugin = config.plugins?.find(
+    (entry) => Array.isArray(entry) && entry[0] === "expo-build-properties",
+  );
+  expect(plugin).toBeDefined();
+  if (!Array.isArray(plugin)) {
+    throw new Error("expected expo-build-properties plugin tuple");
+  }
+  const options = plugin[1] as { android?: { minSdkVersion?: number } };
+  expect(options.android?.minSdkVersion).toBe(24);
+});

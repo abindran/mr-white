@@ -686,7 +686,7 @@ fail the check for that reason.
 
 The system shall generate API documentation from the exported symbols
 under `src/` with the generator in the tech stack. The command is
-`pnpm docs`. The output directory shall be `docs/api/`, and that
+`pnpm run docs`. The output directory shall be `docs/api/`, and that
 directory shall be listed in `.gitignore`. The system shall not commit
 generated docs.
 
@@ -731,7 +731,7 @@ other check commands:
 - `pnpm test:e2e`
 - `pnpm test:seo`
 - `pnpm traceability`
-- `pnpm docs`
+- `pnpm run docs`
 
 `pnpm test` shall include the unit tests of
 [`REQ-HRN-019`](#req-hrn-019-yaml-automation-cases). `pnpm test:e2e`
@@ -946,26 +946,26 @@ The system shall provide the commands in this table, and the README
 shall document each row. CI shall run the same check commands, as
 [`REQ-HRN-013`](#req-hrn-013-ci-on-every-pull-request) lists them.
 
-| Check | Command |
-| --- | --- |
-| Frozen install | `pnpm install --frozen-lockfile` |
-| Install check | `pnpm install:check` |
-| Lint | `pnpm lint` |
-| Format check | `pnpm format:check` |
-| Type check | `pnpm typecheck` |
-| Unit, component, and property tests | `pnpm test` |
-| End-to-end tests | `pnpm test:e2e` |
-| SEO check | `pnpm test:seo` |
-| Traceability check | `pnpm traceability` |
-| Docs generation | `pnpm docs` |
-| Web export | `pnpm export:web` |
-| Determinism check | `pnpm determinism` |
-| All checks | `pnpm check` |
+| Check                               | Command                          |
+| ----------------------------------- | -------------------------------- |
+| Frozen install                      | `pnpm install --frozen-lockfile` |
+| Install check                       | `pnpm install:check`             |
+| Lint                                | `pnpm lint`                      |
+| Format check                        | `pnpm format:check`              |
+| Type check                          | `pnpm typecheck`                 |
+| Unit, component, and property tests | `pnpm test`                      |
+| End-to-end tests                    | `pnpm test:e2e`                  |
+| SEO check                           | `pnpm test:seo`                  |
+| Traceability check                  | `pnpm traceability`              |
+| Docs generation                     | `pnpm run docs`                  |
+| Web export                          | `pnpm export:web`                |
+| Determinism check                   | `pnpm determinism`               |
+| All checks                          | `pnpm check`                     |
 
 `pnpm check` shall run, in this order: `pnpm install:check`,
 `pnpm lint`, `pnpm format:check`, `pnpm typecheck`, `pnpm test`,
 `pnpm export:web`, `pnpm determinism`, `pnpm test:e2e`,
-`pnpm test:seo`, `pnpm traceability`, and `pnpm docs`. It shall not
+`pnpm test:seo`, `pnpm traceability`, and `pnpm run docs`. It shall not
 run a native build or the host build script.
 
 IF any check in that list fails, THEN `pnpm check` shall exit non-zero
@@ -1217,9 +1217,9 @@ shall live in `tests/`.
   Then they are identical.
 - Given the automation tree,
   When the layout test lists it,
-Then cases are only under `automation/cases/`, the schema, registry,
-runner, pages, components, and fixtures are only in the folders named
-above, and `automation/components/.gitkeep` is present.
+  Then cases are only under `automation/cases/`, the schema, registry,
+  runner, pages, components, and fixtures are only in the folders named
+  above, and `automation/components/.gitkeep` is present.
 
 ### Owner-dependent scenarios
 

@@ -1,0 +1,10 @@
+{
+  "entryPoints": ["src"],
+  "entryPointStrategy": "expand",
+  "out": "docs/api",
+  "excludePrivate": true,
+  "excludeExternals": true,
+  "treatWarningsAsErrors": true,
+  "readme": "none",
+  "tsconfig": "tsconfig.json"
+}

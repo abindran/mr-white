@@ -26,14 +26,14 @@ AI NEVER merges.
 
 ## Change types
 
-| Type | Use for |
-| --- | --- |
-| `feature` | A new feature. |
-| `bugfix` | A bug fix. |
-| `build` | A dependency, build change, or third-party upgrade. |
-| `enhancement` | An improvement to an existing feature. |
-| `hotfix` | An urgent production fix. |
-| `docs` | A change to documents only, with no code or config. |
+| Type          | Use for                                             |
+| ------------- | --------------------------------------------------- |
+| `feature`     | A new feature.                                      |
+| `bugfix`      | A bug fix.                                          |
+| `build`       | A dependency, build change, or third-party upgrade. |
+| `enhancement` | An improvement to an existing feature.              |
+| `hotfix`      | An urgent production fix.                           |
+| `docs`        | A change to documents only, with no code or config. |
 
 ## Branch
 

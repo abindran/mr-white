@@ -14,16 +14,16 @@ Current phase: `<gate>`
 
 ## Approvals
 
-| Date | Gate | Owner's words |
-| --- | --- | --- |
+| Date       | Gate     | Owner's words   |
+| ---------- | -------- | --------------- |
 | YYYY-MM-DD | `<gate>` | `<exact words>` |
 
 ## Validation
 
 Each check is one of `local`, `CI`, `unavailable`, or `not applicable`.
 
-| Check | Record |
-| --- | --- |
+| Check    | Record        |
+| -------- | ------------- |
 | `<name>` | `<one value>` |
 
 NEVER record a check as passed that did not run.
