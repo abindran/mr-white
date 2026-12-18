@@ -66,7 +66,7 @@ test("[REQ-HRN-017] pnpm check runs checks in the required order", () => {
     "pnpm test:e2e",
     "pnpm test:seo",
     "pnpm traceability",
-    "pnpm docs",
+    "pnpm run docs",
   ];
   let cursor = 0;
   for (const command of order) {

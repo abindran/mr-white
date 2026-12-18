@@ -51,6 +51,7 @@ export class ShellPage {
   }): Promise<void> {
     const content = await this.page
       .locator(`meta[name="${expected.name}"]`)
+      .first()
       .getAttribute("content");
     expect(content).toBe(expected.content);
   }
@@ -63,6 +64,7 @@ export class ShellPage {
   public async canonical(expected: { href: string }): Promise<void> {
     const href = await this.page
       .locator('link[rel="canonical"]')
+      .first()
       .getAttribute("href");
     expect(href).toBe(expected.href);
   }
@@ -79,7 +81,10 @@ export class ShellPage {
     url: string;
   }): Promise<void> {
     const read = async (property: string): Promise<string | null> =>
-      this.page.locator(`meta[property="${property}"]`).getAttribute("content");
+      this.page
+        .locator(`meta[property="${property}"]`)
+        .first()
+        .getAttribute("content");
     expect(await read("og:title")).toBe(expected.title);
     expect(await read("og:description")).toBe(expected.description);
     expect(await read("og:type")).toBe(expected.type);
@@ -97,6 +102,7 @@ export class ShellPage {
   }): Promise<void> {
     const raw = await this.page
       .locator('script[type="application/ld+json"]')
+      .first()
       .textContent();
     expect(raw).not.toBeNull();
     const parsed = JSON.parse(raw ?? "") as {

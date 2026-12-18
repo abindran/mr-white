@@ -3,10 +3,10 @@ import type { ReactElement } from "react";
 import { StyleSheet, Text, View } from "react-native";
 
 import {
-  CANONICAL_ORIGIN,
   HOME_DESCRIPTION,
   HOME_TITLE,
   buildHomeJsonLd,
+  canonicalUrlFor,
 } from "../seo/constants";
 
 /**
@@ -15,7 +15,7 @@ import {
  */
 export default function HomeScreen(): ReactElement {
   const jsonLd = buildHomeJsonLd();
-  const canonical = `${CANONICAL_ORIGIN}/`;
+  const canonical = canonicalUrlFor("/");
   return (
     <View style={styles.container}>
       <Head>

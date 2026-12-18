@@ -4,6 +4,7 @@ coverage/
 docs/api/
 playwright-report/
 test-results/
+determinism-diff.json
 .expo/
 *.log
 .DS_Store

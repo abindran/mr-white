@@ -22,7 +22,7 @@
     "docs": "typedoc --options typedoc.json",
     "export:web": "node scripts/export-web.ts",
     "determinism": "node scripts/determinism.ts",
-    "check": "pnpm install:check && pnpm lint && pnpm format:check && pnpm typecheck && pnpm test && pnpm export:web && pnpm determinism && pnpm test:e2e && pnpm test:seo && pnpm traceability && pnpm docs",
+    "check": "pnpm install:check && pnpm lint && pnpm format:check && pnpm typecheck && pnpm test && pnpm export:web && pnpm determinism && pnpm test:e2e && pnpm test:seo && pnpm traceability && pnpm run docs",
     "build:android": "node scripts/build-native.ts android",
     "build:ios": "node scripts/build-native.ts ios"
   },

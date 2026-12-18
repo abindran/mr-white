@@ -8,6 +8,7 @@ import {
   readdirSync,
   rmSync,
   statSync,
+  symlinkSync,
   writeFileSync,
 } from "node:fs";
 import { tmpdir } from "node:os";
@@ -58,9 +59,10 @@ function copyProject(target: string): void {
     }
     cpSync(join(ROOT, entry), join(target, entry), { recursive: true });
   }
-  cpSync(join(ROOT, "node_modules"), join(target, "node_modules"), {
-    recursive: true,
-  });
+  const modules = join(ROOT, "node_modules");
+  if (existsSync(modules)) {
+    symlinkSync(modules, join(target, "node_modules"), "dir");
+  }
 }
 
 /**

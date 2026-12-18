@@ -60,4 +60,4 @@ jobs:
         run: pnpm traceability
 
       - name: Docs
-        run: pnpm docs
+        run: pnpm run docs

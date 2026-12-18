@@ -21,7 +21,7 @@ codebase.
 | End-to-end tests                    | `pnpm test:e2e`                  |
 | SEO check                           | `pnpm test:seo`                  |
 | Traceability check                  | `pnpm traceability`              |
-| Docs generation                     | `pnpm docs`                      |
+| Docs generation                     | `pnpm run docs`                  |
 | Web export                          | `pnpm export:web`                |
 | Determinism check                   | `pnpm determinism`               |
 | All checks                          | `pnpm check`                     |

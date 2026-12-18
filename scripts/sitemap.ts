@@ -1,4 +1,4 @@
-import { canonicalUrlFor } from "../src/seo/constants";
+import { canonicalUrlFor } from "../src/seo/constants.ts";
 
 /**
  * Builds a sitemap.xml document for the given route paths.

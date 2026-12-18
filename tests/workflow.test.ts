@@ -32,7 +32,7 @@ const REQUIRED_RUNS = [
   "pnpm test:e2e",
   "pnpm test:seo",
   "pnpm traceability",
-  "pnpm docs",
+  "pnpm run docs",
 ];
 
 const ALLOWED_ACTIONS = new Set([

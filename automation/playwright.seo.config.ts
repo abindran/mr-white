@@ -28,7 +28,8 @@ export default defineConfig({
     },
   ],
   webServer: {
-    command: "pnpm exec expo serve --port 8081 dist",
+    command: "pnpm exec expo serve --port 8081 ../dist",
+    cwd: import.meta.dirname,
     url: "http://127.0.0.1:8081",
     reuseExistingServer: false,
     timeout: 120000,
