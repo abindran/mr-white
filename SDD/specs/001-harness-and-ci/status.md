@@ -13,7 +13,7 @@ PRD: [prd](../../prd/001-harness-and-ci/prd.md).
 
 ## Phase
 
-Current phase: `Spec` (draft written; review not yet recorded)
+Current phase: `Spec` (reviewed; waiting for the owner's approval of the spec)
 
 ## Inputs
 
@@ -226,6 +226,80 @@ Leftover Nits for the Spec gate:
 
 There is no open Blocker.
 
+### 2026-12-18, spec review round 1
+
+Scope: `SDD/specs/001-harness-and-ci/spec.md` after the PRD approval.
+The reviewer was a fresh subagent and received file paths only.
+Blockers: 2. Should-fix: 7. Nit: 3. Verdict: `Changes needed`.
+
+Blockers, both fixed before round 2:
+
+- `spec.md:954` The route-path steps turned `src/app/index.tsx` into
+  `/index` and also said the route is `/`.
+- `spec.md:1078` A custom-code hook in the runner or the registry
+  named the file. The PRD names the case.
+
+Should-fix findings, all fixed before round 2:
+
+- `spec.md:1042` `extends` had no type.
+- `spec.md:1048` Step and check `data` and `expected` had no shape,
+  and no page key was registered.
+- `spec.md:998` One failure rule could not name both routes, or a
+  sitemap URL that is not a route.
+- `spec.md:812` A failed host-build version check had no result, and
+  `v22.23.5` versus `22.23.5` was undefined.
+- `spec.md:349` "Available" for the property-test library had no pass
+  condition.
+- `spec.md:450` A unit-test name could match a requirement ID without
+  brackets.
+- `spec.md:623` The missing-`status` rule did not say which files it
+  scans.
+
+Nits, all fixed before round 2:
+
+- `spec.md:383` `automation/components/` could be absent.
+- `spec.md:1092` Tag order said "sorted" and not lexicographic.
+- `spec.md:41` "Names" did not cover the runtime, the package manager,
+  a line, or a function.
+
+Line numbers above are from the spec as round 1 read it.
+
+### 2026-12-18, spec review round 2 (last round)
+
+The reviewer was a new fresh subagent and received file paths only.
+Blockers: 0. Should-fix: 5. Nit: 3. Verdict: `Changes needed`.
+No third round. These leftovers were not edited after this review.
+
+Should-fix leftovers:
+
+- `spec.md:104` An exact version matches the regular expression, and
+  a version that contains `x` or `latest` is not exact. A prerelease
+  such as `1.2.3-experimental` matches both sentences.
+- `spec.md:121` The install check compares the whole `packageManager`
+  field. `spec.md:836` compares the version after `pnpm@`, and only in
+  the host script. Neither rule says whether a running runtime
+  `v22.23.5` matches the pin `22.23.5`.
+- `spec.md:56` Game content excludes a role whose name is the app
+  title, so a screen that reveals the Mr. White role is not called
+  game content.
+- `spec.md:1151` The `jsonLd` check allows only `expected.context` and
+  `expected.type`. The home JSON-LD object also has `name` and `url`,
+  and an unknown key in `expected` fails, so a case cannot assert
+  them.
+- `spec.md:1201` A custom-code hook is source text found when a case
+  is loaded. The scenario says the schema validates that hook.
+
+Nit leftovers:
+
+- `spec.md:1219` The `Then` of the layout scenario is not indented
+  with the list item.
+- `spec.md:838` The host-build example copies the version `12.26.0`.
+  The spec says it does not copy version pins.
+- `spec.md:69` The Android and iOS minimums do not name the
+  `app.config.ts` properties the configuration test reads.
+
+There is no open Blocker.
+
 ## Validation
 
 Each check is one of `local`, `CI`, `unavailable`, or `not applicable`.
@@ -233,6 +307,8 @@ Each check is one of `local`, `CI`, `unavailable`, or `not applicable`.
 | Check | Record |
 | --- | --- |
 | PRD review, fresh context | `local` |
+| Spec review round 1, fresh context | `local` |
+| Spec review round 2, fresh context | `local` |
 | Relative link check of the Markdown files | `local` |
 | Lint | `not applicable` |
 | Type check | `not applicable` |

@@ -1,5 +1,5 @@
 ---
-status: Draft
+status: Ready
 ---
 
 # Spec: Harness and CI
@@ -39,9 +39,12 @@ outside such a heading does not list it. The same rule is how a PRD
 lists an ID.
 
 Output names a thing when the output contains the identifier this
-spec gives for it: a requirement ID, a repository-relative path, a
-feature directory name, a route path, a case `name`, a credential
-name, or a key.
+spec gives for it. That identifier is a requirement ID, a
+repository-relative path, a feature directory name, a route path, a
+case `name`, a credential name, a key, the word `runtime`, the words
+`package manager`, a line number, a function or export name, a
+Markdown rule id, a workflow step `name`, or a secret name such as
+`secrets.CLOUDFLARE_API_TOKEN`.
 
 ### `REQ-HRN-001`. Shell app on three targets
 
@@ -346,9 +349,11 @@ imports is a gap.
 
 `coverage/` shall be listed in `.gitignore`.
 
-This feature adds no property test. The runner configuration shall
-still make the property-test library in the tech stack available to
-`tests/`.
+This feature adds no property test. `fast-check`, the property-test
+library in the tech stack, shall be a direct dependency at its exact
+version. A configuration test shall fail if `fast-check` is absent
+from `package.json`. A file under `tests/` shall be able to import
+`fast-check` without a type error or a lint error.
 
 IF coverage of a file is below the threshold, THEN the test run shall
 fail and name the file.
@@ -369,6 +374,9 @@ fail and name the file.
 - Given a file under `tests/` or `automation/` that no test reaches,
   When the unit tests run with coverage,
   Then the coverage check does not count it.
+- Given `package.json` with `fast-check` removed,
+  When the configuration test runs,
+  Then it exits non-zero and names `fast-check`.
 
 ### `REQ-HRN-007`. Web end-to-end tests
 
@@ -381,7 +389,8 @@ folder, in only these places:
 - `automation/cases/`: YAML cases.
 - `automation/pages/`: page objects.
 - `automation/components/`: component objects shared by pages. This
-  feature has none, so the directory may be absent.
+  feature has no component object. The directory shall exist and shall
+  contain `automation/components/.gitkeep`.
 - `automation/schema/`: the strict case schema.
 - `automation/registry/`: explicit maps from step names and check
   names to page-object methods.
@@ -447,11 +456,13 @@ unit test runner loads. A case file in `automation/cases/` is a test.
 The Playwright test the runner registers for that case is the same
 test, not a second test. The check shall count the case file once.
 
-A test references a requirement ID when its name contains `[REQ-...]`
-matching `REQ-[A-Z]+-[0-9]{3}`, or it carries the tag `@REQ-...` with
-that form. The `id` of a case is its requirement ID. The runner shall
-put `[<id>]` in the Playwright test name and shall add the tag
-`@<id>`.
+A unit test references a requirement ID only when its name contains
+`[REQ-AREA-NNN]`, brackets included, and the ID matches
+`REQ-[A-Z]+-[0-9]{3}`. A name that contains the ID without those
+brackets does not reference it. A test also references a requirement
+ID when it carries the tag `@REQ-AREA-NNN` with that same ID form.
+The `id` of a case is the ID without brackets. The runner shall put
+`[<id>]` in the Playwright test name and shall add the tag `@<id>`.
 
 An ID is checked against the live sources of every feature, whether or
 not that feature is checked in the run. The missing-test rule below
@@ -484,6 +495,11 @@ that sentence stays.
 - Given a test tagged with a retired ID,
   When the check runs,
   Then it fails and names the test and the ID.
+- Given a unit test whose name contains `REQ-HRN-001` and does not
+  contain `[REQ-HRN-001]`,
+  When the check runs,
+  Then it treats that test as referencing no requirement ID and names
+  the test.
 
 ### `REQ-HRN-009`. Live source of requirement IDs
 
@@ -620,9 +636,13 @@ The feature status file is `SDD/specs/<feature>/status.md` only. The
 front matter of `spec.md` is not the feature `status`, and a difference
 between `spec.md` and the PRD shall not fail the check.
 
-IF a `status` value is not `Draft`, `Ready`, `Approved`, or
-`Delivered`, or the front matter has no `status` key, THEN the system
-shall fail the check and name the file.
+The status-value rule applies only to `SDD/prd/<feature>/prd.md` and
+`SDD/specs/<feature>/status.md`. It does not apply to `spec.md`,
+`SDD/AI_ROOT.md`, `SDD/project/tech-stack.md`, or any other file.
+IF the `status` of a PRD or a feature status file is not `Draft`,
+`Ready`, `Approved`, or `Delivered`, or that file's front matter has
+no `status` key, THEN the system shall fail the check and name the
+file.
 
 IF a feature `status` is `Delivered` and its spec is missing, THEN the
 system shall fail the check and name the feature. WHILE a feature
@@ -657,6 +677,10 @@ fail the check for that reason.
 - Given no ADR files and no `SDD/decisions/` directory,
   When the check runs,
   Then it does not fail for that reason.
+- Given `SDD/AI_ROOT.md` and `SDD/project/tech-stack.md` with no
+  `status` key,
+  When the check runs,
+  Then it does not fail for those files.
 
 ### `REQ-HRN-012`. API docs from exports
 
@@ -805,14 +829,26 @@ on 2026-12-03. The system shall not deploy from CI and shall not hold
 a host secret in CI. There is no second deploy path.
 
 The repository shall contain `scripts/host-build.ts`. That file shall
-contain the runtime version string stored in `.node-version`, the
-package manager version string stored in `package.json`
-`packageManager`, the string `pnpm install --frozen-lockfile`, and the
-string `pnpm export:web`. WHEN the host runs
-`node scripts/host-build.ts`, the script shall check the running
-runtime and package manager against those version strings, run the
-frozen install, then run `pnpm export:web`, and return that command's
-exit status.
+contain the exact text of `.node-version`, the exact `packageManager`
+string from `package.json` (including the `pnpm@` prefix), the string
+`pnpm install --frozen-lockfile`, and the string `pnpm export:web`.
+
+The runtime pin compared at run time is the exact text of
+`.node-version`, with no `v` prefix. The package manager pin compared
+at run time is the version after `pnpm@` in `packageManager`. For the
+string `pnpm@12.26.0`, that version is `12.26.0`.
+
+WHEN the host runs `node scripts/host-build.ts`, the script shall
+check the running runtime against the runtime pin and the running
+package manager against the package manager pin before it installs.
+IF the runtime does not match, THEN the script shall exit non-zero,
+name the runtime, and shall not install or export. IF the package
+manager does not match, THEN the script shall exit non-zero, name the
+package manager, and shall not install or export. WHEN both match, the
+script shall run the frozen install. IF that install exits non-zero,
+the script shall return that status and shall not export. WHEN the
+install exits zero, the script shall run `pnpm export:web` and return
+that command's exit status.
 
 The CI web export step shall run `pnpm export:web`. It shall not run
 `scripts/host-build.ts`. The README shall document the host build
@@ -826,6 +862,10 @@ command as `node scripts/host-build.ts`.
   Then the script names the pinned runtime and package manager
   versions, both files contain `pnpm export:web`, and the workflow
   does not run `scripts/host-build.ts`.
+- Given a running runtime that differs from `.node-version`,
+  When `node scripts/host-build.ts` runs,
+  Then it exits non-zero, names the runtime, and does not install or
+  export.
 - Given the workflow files in the repository,
   When the no-secret test scans them,
   Then none has a deploy step, as
@@ -950,12 +990,26 @@ content is present before any script runs. The SEO command is
 JavaScript disabled.
 
 The route list shall be computed from `src/app/`, not from a
-handwritten URL list. A route file is a `.tsx` file under `src/app/`
-whose path has no segment that starts with `_` or `+`. The path is the
-file path without the extension, without a trailing `/index`, and
-without segments wrapped in parentheses, prefixed with `/`. The file
-`src/app/index.tsx` is the route `/`. This feature has that one route
-and no other.
+handwritten URL list. A route file is a `.tsx` file under `src/app/`.
+After the `.tsx` extension is removed, no remaining path segment may
+start with `_` or `+`. A file with such a segment is not a route.
+
+The route path of a route file is computed from its path relative to
+`src/app/`, in this order:
+
+1. Remove the `.tsx` extension. `src/app/index.tsx` leaves `index`.
+   `src/app/rules/index.tsx` leaves `rules/index`.
+   `src/app/(site)/about.tsx` leaves `(site)/about`.
+2. Remove every segment wrapped in parentheses. `(site)/about` leaves
+   `about`. `(site)/index` leaves `index`.
+3. If the remaining path is `index`, or it ends with `/index`, remove
+   that `index` suffix. `index` leaves an empty path. `rules/index`
+   leaves `rules`.
+4. Prefix `/`. An empty path becomes `/`. Any other remaining path
+   becomes `/` plus that path.
+
+`src/app/index.tsx` is therefore the route `/`. This feature has that
+one route and no other.
 
 The canonical origin is the origin in the tech stack. The canonical
 URL of `/` is `https://mrwhite.uyil.org/`. The canonical URL of any
@@ -995,9 +1049,17 @@ JavaScript disabled. Those cases are the SEO tests. The cases live in
 does not exist, THEN `pnpm test:seo` shall fail before it starts a
 browser, and the output shall contain `missing export: dist/index.html`.
 
-IF a route lacks any required tag, two routes share a title, or the
-sitemap and the route list disagree, THEN the SEO check shall fail and
-name the route.
+IF a route lacks any required tag, THEN the SEO check shall fail and
+name that route.
+
+IF two or more routes share a title, THEN the SEO check shall fail and
+name each of those routes.
+
+IF a route's canonical URL is missing from the sitemap, THEN the SEO
+check shall fail and name that route.
+
+IF a sitemap URL is not the canonical URL of a route, THEN the SEO
+check shall fail and name that URL.
 
 - Given the served web export and a browser with JavaScript turned
   off,
@@ -1024,6 +1086,9 @@ name the route.
 - Given two routes with the same title,
   When the SEO check runs,
   Then it exits non-zero and names both routes.
+- Given a sitemap URL that is not a route's canonical URL,
+  When the SEO check runs,
+  Then it exits non-zero and names that URL.
 
 ### `REQ-HRN-019`. YAML automation cases
 
@@ -1040,13 +1105,19 @@ the tech stack, with no custom tags. The file name ends in `.yaml`.
 
 A case has an `id` that matches `^REQ-[A-Z]+-[0-9]{3}$`, a `name`, a
 `page`, optional `extends`, `steps`, `checks`, and optional `tags`.
-`steps` and `checks` are arrays. `tags` is an array of strings when it
-is present. `name` is unique among cases. `page` is a key of the page
-registry. The allowed top-level keys are those seven names and no
+`steps` and `checks` are arrays. `tags`, when present, is an array of
+strings. `name` is a non-empty string and is unique among cases.
+`page` is a non-empty string and is a key of the page registry.
+`extends`, when present, is the `name` of another case. It is not a
+file path. The allowed top-level keys are those seven names and no
 others.
 
 A step or a check has a `name` and optional `data` and `expected`.
-Those are the only allowed keys on a step or a check.
+Those are the only allowed keys on a step or a check. `data` and
+`expected`, when present, are mappings. Each mapping value is a
+string, except `expected.urls` on the `sitemap` check, which is a
+sequence of strings. An unknown key inside `data` or `expected` shall
+fail and name the case and the key.
 
 The strict schema is the one the tech stack Automation section
 describes. Zod 4.6.7 is pending owner approval. This requirement does
@@ -1062,11 +1133,29 @@ reference to a page-object method. The runner shall look up a name
 only as an own key of that object. It shall not enumerate page-object
 methods to discover a step or a check.
 
-Feature `001` registers the step `open` with data `path`. It registers
-the checks `heading`, `title`, `meta`, `canonical`, `openGraph`,
-`jsonLd`, `sitemap`, and `robots`. A later feature may register more
-names in its own spec. A name that is not an own key of the registry
-is unknown.
+Feature `001` registers one page, `shell`, implemented by
+`automation/pages/shell.ts`.
+
+Feature `001` registers the step `open`. Its `data` is required and
+has the only key `path`, a string. It has no `expected`.
+
+Feature `001` registers these checks. Each has `expected` required
+and no `data`:
+
+- `heading`: `expected.name`, a string.
+- `title`: `expected.text`, a string.
+- `meta`: `expected.name` and `expected.content`, both strings.
+- `canonical`: `expected.href`, a string.
+- `openGraph`: `expected.title`, `expected.description`,
+  `expected.type`, and `expected.url`, all strings.
+- `jsonLd`: `expected.context` and `expected.type`, both strings.
+- `sitemap`: `expected.urls`, a sequence of strings.
+- `robots`: `expected.sitemap`, a string.
+
+A later feature may register more names in its own spec. A name that
+is not an own key of the registry is unknown. A step or check that
+includes a key its registered shape does not allow shall fail and
+name the case and the key.
 
 IF a case has an unknown key, an unknown step name, an unknown check
 name, or an unknown page, THEN the system shall fail and name the case
@@ -1075,9 +1164,9 @@ and the unknown name.
 IF a case holds a `selector`, `code`, `hook`, `script`, or `eval` key
 at any depth, THEN the system shall fail and name the case.
 
-IF the runner or a registry names a custom-code hook, THEN the system
-shall fail and name the file. A custom-code hook is the text `eval(`,
-`new Function`, or `customCode` in `automation/runner/` or
+IF the runner or a registry names a custom-code hook, THEN loading a
+case shall fail and name that case. A custom-code hook is the text
+`eval(`, `new Function`, or `customCode` in `automation/runner/` or
 `automation/registry/`.
 
 IF `extends` forms a cycle or names a missing case, THEN the system
@@ -1085,13 +1174,14 @@ shall fail and name the case. On a cycle, the named case is the one
 whose `name` is lexicographically smallest in the cycle.
 
 The system shall resolve `extends` in the same order every time. It
-shall read case files in lexicographic path order. Resolved `steps`
+shall read case files in ascending lexicographic order of the relative
+path. Resolved `steps`
 shall be the ancestors' steps from the root through the child,
 concatenated in that order. Resolved `checks` shall be concatenated
 the same way. The child's `id`, `name`, and `page` shall win. Resolved
-`tags` shall be the sorted unique union of the tags on the child and
-its ancestors. The runner shall register tests in ascending order of
-resolved `name`.
+`tags` shall be the unique union of the tags on the child and its
+ancestors, sorted in ascending lexicographic order. The runner shall
+register tests in ascending lexicographic order of resolved `name`.
 
 IF two case files share a `name`, THEN the system shall fail and name
 both paths.
@@ -1126,9 +1216,9 @@ shall live in `tests/`.
   Then they are identical.
 - Given the automation tree,
   When the layout test lists it,
-  Then cases are only under `automation/cases/`, and the schema,
-  registry, runner, pages, and fixtures are only in the folders named
-  above.
+Then cases are only under `automation/cases/`, the schema, registry,
+runner, pages, components, and fixtures are only in the folders named
+above, and `automation/components/.gitkeep` is present.
 
 ### Owner-dependent scenarios
 
