@@ -1,10 +1,7 @@
 import AsyncStorage from "@react-native-async-storage/async-storage";
 
 import { LAST_PAIR_KEY, SCOREBOARD_KEY } from "../src/persistence/keys.ts";
-import {
-  readLastPair,
-  writeLastPair,
-} from "../src/persistence/last-pair.ts";
+import { readLastPair, writeLastPair } from "../src/persistence/last-pair.ts";
 import {
   EMPTY_SCOREBOARD,
   lastPairDocumentSchema,
@@ -103,9 +100,7 @@ test("[REQ-SCR-001] writeScoreboard failure keeps document and reports error", a
   });
   expect(result.ok).toBe(false);
   expect(result.ok).toBe(false);
-  expect(
-    result.ok ? undefined : result.document.scores["Ada"],
-  ).toBe(3);
+  expect(result.ok ? undefined : result.document.scores["Ada"]).toBe(3);
   expect(result.ok ? undefined : result.error).toContain("disk full");
 });
 
@@ -157,7 +152,10 @@ test("[REQ-WDL-002] lastPair schema and read fallbacks", async () => {
   await expect(readLastPair()).resolves.toBeNull();
   await AsyncStorage.setItem(
     LAST_PAIR_KEY,
-    JSON.stringify({ version: 2, lastPair: { civilianWord: "A", undercoverWord: "B" } }),
+    JSON.stringify({
+      version: 2,
+      lastPair: { civilianWord: "A", undercoverWord: "B" },
+    }),
   );
   await expect(readLastPair()).resolves.toBeNull();
   await AsyncStorage.setItem(
@@ -220,9 +218,6 @@ test("[REQ-SCR-001] storage readRaw and writeRaw round-trip", async () => {
 
 test("[REQ-WDL-002] readLastPair treats absent lastPair field as null", async () => {
   await resetPersistenceMocks();
-  await AsyncStorage.setItem(
-    LAST_PAIR_KEY,
-    JSON.stringify({ version: 1 }),
-  );
+  await AsyncStorage.setItem(LAST_PAIR_KEY, JSON.stringify({ version: 1 }));
   await expect(readLastPair()).resolves.toBeNull();
 });

@@ -1,6 +1,9 @@
-import { render, screen, fireEvent, waitFor } from "@testing-library/react-native";
-
-
+import {
+  render,
+  screen,
+  fireEvent,
+  waitFor,
+} from "@testing-library/react-native";
 
 import type { ReactElement } from "react";
 import { Pressable, Text } from "react-native";
@@ -13,7 +16,6 @@ import {
   SessionProvider,
   useSession,
 } from "../src/session/SessionProvider.tsx";
-
 
 function testIdText(testId: string): string {
   const node = screen.getByTestId(testId) as {
@@ -44,19 +46,21 @@ function testIdText(testId: string): string {
 
 const mockReduceSession = jest.fn(
   (state: SessionState, ..._args: [SessionAction]): SessionState => {
-  void _args;
-  return state;
-},
+    void _args;
+    return state;
+  },
 );
 
 const boardReads = {
   count: 0,
-  resolveSecond:
-    null as null | ((value: { version: 1; scores: Record<string, number> }) => void),
+  resolveSecond: null as
+    null | ((value: { version: 1; scores: Record<string, number> }) => void),
 };
 
 jest.mock("@react-native-async-storage/async-storage", () =>
-  jest.requireActual<typeof import("@react-native-async-storage/async-storage")>("@react-native-async-storage/async-storage/jest/async-storage-mock"),
+  jest.requireActual<
+    typeof import("@react-native-async-storage/async-storage")
+  >("@react-native-async-storage/async-storage/jest/async-storage-mock"),
 );
 
 jest.mock("expo-crypto", () => ({
@@ -68,21 +72,19 @@ jest.mock("expo-crypto", () => ({
 
 jest.mock("../src/engine/index.ts", () => {
   const actual = jest.requireActual<typeof import("../src/engine/index.ts")>(
-    "../src/engine/index.ts"
+    "../src/engine/index.ts",
   );
   return {
     ...actual,
-    reduceSession: (
-      state: SessionState,
-      action: SessionAction,
-    ): SessionState => mockReduceSession(state, action),
+    reduceSession: (state: SessionState, action: SessionAction): SessionState =>
+      mockReduceSession(state, action),
   };
 });
 
 jest.mock("../src/persistence/scoreboard.ts", () => {
-  const actual = jest.requireActual<typeof import("../src/persistence/scoreboard.ts")>(
-    "../src/persistence/scoreboard.ts"
-  );
+  const actual = jest.requireActual<
+    typeof import("../src/persistence/scoreboard.ts")
+  >("../src/persistence/scoreboard.ts");
   return {
     ...actual,
     readScoreboard: async (): Promise<{
@@ -156,9 +158,9 @@ async function resetTestState(): Promise<void> {
   await AsyncStorage.clear();
   boardReads.count = 0;
   boardReads.resolveSecond = null;
-  const actualEngine = jest.requireActual<typeof import("../src/engine/index.ts")>(
-    "../src/engine/index.ts"
-  );
+  const actualEngine = jest.requireActual<
+    typeof import("../src/engine/index.ts")
+  >("../src/engine/index.ts");
   mockReduceSession.mockReset();
   mockReduceSession.mockImplementation(actualEngine.reduceSession);
 }
@@ -185,9 +187,7 @@ test("[REQ-SCR-001] goScoreboard ignores stale disk while write is pending", asy
   );
   await waitFor(() => {
     expect(testIdText("ready")).toBe("true");
-    expect(testIdText("score-Ada")).toBe(
-      "Ada:1",
-    );
+    expect(testIdText("score-Ada")).toBe("Ada:1");
   });
   void fireEvent.press(screen.getByTestId("go-scoreboard"));
   await waitFor(() => {
@@ -200,15 +200,11 @@ test("[REQ-SCR-001] goScoreboard ignores stale disk while write is pending", asy
   void fireEvent.press(screen.getByTestId("to-summary"));
   await waitFor(() => {
     expect(testIdText("stage")).toBe("Summary");
-    expect(testIdText("score-Ada")).toBe(
-      "Ada:2",
-    );
+    expect(testIdText("score-Ada")).toBe("Ada:2");
   });
   boardReads.resolveSecond?.({ version: 1, scores: { Ada: 1 } });
   await waitFor(() => {
     expect(testIdText("view")).toBe("scoreboard");
-    expect(testIdText("score-Ada")).toBe(
-      "Ada:2",
-    );
+    expect(testIdText("score-Ada")).toBe("Ada:2");
   });
 });

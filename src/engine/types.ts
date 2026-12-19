@@ -50,11 +50,7 @@ export type ValidationError = {
 
 /** Purpose string for a PRNG draw. */
 export type Purpose =
-  | "player-order"
-  | "role-bag"
-  | "word-pair"
-  | "speaking-order"
-  | "tie-break";
+  "player-order" | "role-bag" | "word-pair" | "speaking-order" | "tie-break";
 
 /** Full mutable session document held by the reducer. */
 export type SessionState = {

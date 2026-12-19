@@ -1,6 +1,9 @@
-import { render, screen, fireEvent, waitFor } from "@testing-library/react-native";
-
-
+import {
+  render,
+  screen,
+  fireEvent,
+  waitFor,
+} from "@testing-library/react-native";
 
 import type { ReactElement } from "react";
 import { Pressable, Text } from "react-native";
@@ -11,7 +14,6 @@ import {
   SessionProvider,
   useSession,
 } from "../src/session/SessionProvider.tsx";
-
 
 function stageText(): string {
   const node = screen.getByTestId("stage") as {
@@ -41,7 +43,9 @@ function stageText(): string {
 }
 
 jest.mock("@react-native-async-storage/async-storage", () =>
-  jest.requireActual<typeof import("@react-native-async-storage/async-storage")>("@react-native-async-storage/async-storage/jest/async-storage-mock"),
+  jest.requireActual<
+    typeof import("@react-native-async-storage/async-storage")
+  >("@react-native-async-storage/async-storage/jest/async-storage-mock"),
 );
 
 jest.mock("expo-crypto", () => ({

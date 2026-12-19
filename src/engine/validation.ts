@@ -60,7 +60,10 @@ export function validateSetup(input: SetupInput): ValidationError | null {
       message: "Role counts must be integers.",
     };
   }
-  if (input.civilians + input.undercovers + input.mrWhites !== input.playerCount) {
+  if (
+    input.civilians + input.undercovers + input.mrWhites !==
+    input.playerCount
+  ) {
     return {
       code: "rolesSum",
       message: "Role counts must sum to the player count.",

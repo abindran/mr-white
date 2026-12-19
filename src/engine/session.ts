@@ -28,7 +28,9 @@ export type SessionAction =
   | { type: "submitGuess"; guess: string };
 
 function aliveNames(state: SessionState): string[] {
-  return state.players.filter((player) => player.alive).map((player) => player.name);
+  return state.players
+    .filter((player) => player.alive)
+    .map((player) => player.name);
 }
 
 function enterClueRound(state: SessionState, round: number): SessionState {
@@ -164,10 +166,7 @@ function reduceAdvanceClue(state: SessionState): SessionState {
   return { ...state, speakerIndex: nextSpeaker };
 }
 
-function reduceCastVote(
-  state: SessionState,
-  target: string,
-): SessionState {
+function reduceCastVote(state: SessionState, target: string): SessionState {
   if (state.stage !== "Vote" && state.stage !== "Revote") {
     return state;
   }
@@ -209,10 +208,7 @@ function reduceSubmitGuess(state: SessionState, guess: string): SessionState {
   if (state.stage !== "Guess" || state.eliminatedRole !== "MrWhite") {
     return state;
   }
-  const matches = guessMatchesCivilian(
-    guess,
-    state.wordPair.civilianWord,
-  );
+  const matches = guessMatchesCivilian(guess, state.wordPair.civilianWord);
   if (matches) {
     return {
       ...state,

@@ -12,9 +12,9 @@ jest.mock("expo-status-bar", () => ({
 }));
 
 jest.mock("@react-native-async-storage/async-storage", () =>
-  jest.requireActual<typeof import("@react-native-async-storage/async-storage")>(
-    "@react-native-async-storage/async-storage/jest/async-storage-mock",
-  ),
+  jest.requireActual<
+    typeof import("@react-native-async-storage/async-storage")
+  >("@react-native-async-storage/async-storage/jest/async-storage-mock"),
 );
 
 jest.mock("../src/session/SessionProvider.tsx", () => ({

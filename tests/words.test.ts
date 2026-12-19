@@ -34,9 +34,10 @@ test("[REQ-WDL-001] wordPairSchema rejects identical words and extra keys", () =
       extra: true,
     }).success,
   ).toBe(false);
-  expect(wordPairSchema.safeParse({ civilianWord: "  ", undercoverWord: "Moon" }).success).toBe(
-    false,
-  );
+  expect(
+    wordPairSchema.safeParse({ civilianWord: "  ", undercoverWord: "Moon" })
+      .success,
+  ).toBe(false);
 });
 
 test("[REQ-WDL-001] parseWordList accepts the bundled payload", () => {

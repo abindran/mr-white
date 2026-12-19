@@ -40,7 +40,7 @@ test("[REQ-GAM-002] rejects empty or overlong trimmed names", () => {
   expect(
     validateSetup({
       ...validBase(),
-      names: ["Ada", ' '.repeat(3), "Cal", "Deb"],
+      names: ["Ada", " ".repeat(3), "Cal", "Deb"],
     }).code,
   ).toBe("name");
   expect(
@@ -61,9 +61,9 @@ test("[REQ-GAM-002] rejects case-insensitive duplicate trimmed names", () => {
 });
 
 test("[REQ-GAM-002] rejects non-integer role counts", () => {
-  expect(
-    validateSetup({ ...validBase(), civilians: 2.5 }).code,
-  ).toBe("rolesInteger");
+  expect(validateSetup({ ...validBase(), civilians: 2.5 }).code).toBe(
+    "rolesInteger",
+  );
 });
 
 test("[REQ-GAM-002] rejects role sum mismatch", () => {
@@ -144,9 +144,7 @@ test("[REQ-GAM-002] rejects civilians not strictly greater than opposing roles",
 
 test("[REQ-GAM-002] rejects seed outside Uint32 range", () => {
   expect(validateSetup({ ...validBase(), seed: -1 }).code).toBe("seed");
-  expect(validateSetup({ ...validBase(), seed: 4294967296 }).code).toBe(
-    "seed",
-  );
+  expect(validateSetup({ ...validBase(), seed: 4294967296 }).code).toBe("seed");
   expect(validateSetup({ ...validBase(), seed: 1.5 }).code).toBe("seed");
 });
 

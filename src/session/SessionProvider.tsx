@@ -19,10 +19,7 @@ import {
   type ValidationError,
   type WordPair,
 } from "../engine/index.ts";
-import {
-  readLastPair,
-  writeLastPair,
-} from "../persistence/last-pair.ts";
+import { readLastPair, writeLastPair } from "../persistence/last-pair.ts";
 import {
   awardPoints,
   listScoreRows,

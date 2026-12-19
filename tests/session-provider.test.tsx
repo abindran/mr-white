@@ -1,6 +1,9 @@
-import { render, screen, fireEvent, waitFor } from "@testing-library/react-native";
-
-
+import {
+  render,
+  screen,
+  fireEvent,
+  waitFor,
+} from "@testing-library/react-native";
 
 import type { ReactElement } from "react";
 import { Pressable, Text } from "react-native";
@@ -13,7 +16,6 @@ import {
   SessionProvider,
   useSession,
 } from "../src/session/SessionProvider.tsx";
-
 
 function testIdText(testId: string): string {
   const node = screen.getByTestId(testId) as {
@@ -44,14 +46,16 @@ function testIdText(testId: string): string {
 
 const mockReduceSession = jest.fn(
   (state: SessionState, ..._args: [SessionAction]): SessionState => {
-  void _args;
-  return state;
-},
+    void _args;
+    return state;
+  },
 );
 const mockWriteLastPair = jest.fn();
 
 jest.mock("@react-native-async-storage/async-storage", () =>
-  jest.requireActual<typeof import("@react-native-async-storage/async-storage")>("@react-native-async-storage/async-storage/jest/async-storage-mock"),
+  jest.requireActual<
+    typeof import("@react-native-async-storage/async-storage")
+  >("@react-native-async-storage/async-storage/jest/async-storage-mock"),
 );
 
 jest.mock("expo-crypto", () => ({
@@ -63,21 +67,19 @@ jest.mock("expo-crypto", () => ({
 
 jest.mock("../src/engine/index.ts", () => {
   const actual = jest.requireActual<typeof import("../src/engine/index.ts")>(
-    "../src/engine/index.ts"
+    "../src/engine/index.ts",
   );
   return {
     ...actual,
-    reduceSession: (
-      state: SessionState,
-      action: SessionAction,
-    ): SessionState => mockReduceSession(state, action),
+    reduceSession: (state: SessionState, action: SessionAction): SessionState =>
+      mockReduceSession(state, action),
   };
 });
 
 jest.mock("../src/persistence/last-pair.ts", () => {
-  const actual = jest.requireActual<typeof import("../src/persistence/last-pair.ts")>(
-    "../src/persistence/last-pair.ts"
-  );
+  const actual = jest.requireActual<
+    typeof import("../src/persistence/last-pair.ts")
+  >("../src/persistence/last-pair.ts");
   return {
     ...actual,
     writeLastPair: (
@@ -140,7 +142,10 @@ function Probe(): ReactElement {
       >
         <Text>confirm handoff</Text>
       </Pressable>
-      <Pressable testID="continue-summary" onPress={session.continueAfterSummary}>
+      <Pressable
+        testID="continue-summary"
+        onPress={session.continueAfterSummary}
+      >
         <Text>continue summary</Text>
       </Pressable>
       <Pressable
@@ -177,12 +182,12 @@ function restoreStorageMock(): void {
 async function resetTestState(): Promise<void> {
   await AsyncStorage.clear();
   restoreStorageMock();
-  const actualEngine = jest.requireActual<typeof import("../src/engine/index.ts")>(
-    "../src/engine/index.ts"
-  );
-  const actualLast = jest.requireActual<typeof import("../src/persistence/last-pair.ts")>(
-    "../src/persistence/last-pair.ts"
-  );
+  const actualEngine = jest.requireActual<
+    typeof import("../src/engine/index.ts")
+  >("../src/engine/index.ts");
+  const actualLast = jest.requireActual<
+    typeof import("../src/persistence/last-pair.ts")
+  >("../src/persistence/last-pair.ts");
   mockReduceSession.mockReset();
   mockReduceSession.mockImplementation(actualEngine.reduceSession);
   mockWriteLastPair.mockReset();
@@ -228,9 +233,7 @@ test("[REQ-GAM-002] SessionProvider surfaces validation errors", async () => {
   );
   void fireEvent.press(screen.getByTestId("start-invalid"));
   await waitFor(() => {
-    expect(testIdText("error")).toMatch(
-      /Player count/u,
-    );
+    expect(testIdText("error")).toMatch(/Player count/u);
   });
 });
 
@@ -290,7 +293,6 @@ test("[REQ-SCR-001] SessionProvider awards scores on Summary", async () => {
     expect(screen.queryAllByTestId(/^score-/u).length).toBeGreaterThan(0);
   });
 });
-
 
 test("[REQ-UI-008] dispatch is a no-op when session is null", async () => {
   await resetTestState();

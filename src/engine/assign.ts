@@ -1,11 +1,6 @@
 import { streamFor } from "./prng.ts";
 import { fisherYatesShuffle, pickIndex } from "./shuffle.ts";
-import type {
-  PlayerState,
-  Role,
-  SetupInput,
-  WordPair,
-} from "./types.ts";
+import type { PlayerState, Role, SetupInput, WordPair } from "./types.ts";
 
 /**
  * Compares trimmed names with ascending localeCompare en.

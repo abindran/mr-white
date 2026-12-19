@@ -18,7 +18,9 @@ export function PersistenceErrorBanner(props: {
       accessibilityLabel={`Persistence error: ${props.message}`}
       style={styles.banner}
     >
-      <Text style={styles.text}>Could not save on this device. Will retry.</Text>
+      <Text style={styles.text}>
+        Could not save on this device. Will retry.
+      </Text>
     </View>
   );
 }

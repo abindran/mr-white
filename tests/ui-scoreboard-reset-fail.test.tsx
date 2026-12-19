@@ -1,8 +1,15 @@
-import { render, screen, fireEvent, waitFor } from "@testing-library/react-native";
+import {
+  render,
+  screen,
+  fireEvent,
+  waitFor,
+} from "@testing-library/react-native";
 
 import { ScoreboardScreen } from "../src/screens/ScoreboardScreen.tsx";
 
-const mockConfirmReset = jest.fn((): Promise<boolean> => Promise.resolve(false));
+const mockConfirmReset = jest.fn((): Promise<boolean> =>
+  Promise.resolve(false),
+);
 
 jest.mock("../src/session/SessionProvider.tsx", () => ({
   useSession: (): {
@@ -22,7 +29,9 @@ jest.mock("../src/session/SessionProvider.tsx", () => ({
 
 test("[REQ-SCR-002] Scoreboard shows reset failure after confirm write fails", async () => {
   await render(<ScoreboardScreen />);
-  void fireEvent.press(screen.getByRole("button", { name: "Reset scoreboard" }));
+  void fireEvent.press(
+    screen.getByRole("button", { name: "Reset scoreboard" }),
+  );
   await waitFor(() => {
     expect(
       screen.getByRole("button", { name: "Confirm reset scoreboard" }),

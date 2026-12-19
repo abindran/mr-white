@@ -56,9 +56,9 @@ const mockReduceSession = jest.fn(
 );
 
 jest.mock("@react-native-async-storage/async-storage", () =>
-  jest.requireActual<typeof import("@react-native-async-storage/async-storage")>(
-    "@react-native-async-storage/async-storage/jest/async-storage-mock",
-  ),
+  jest.requireActual<
+    typeof import("@react-native-async-storage/async-storage")
+  >("@react-native-async-storage/async-storage/jest/async-storage-mock"),
 );
 
 jest.mock("expo-crypto", () => ({
@@ -74,10 +74,8 @@ jest.mock("../src/engine/index.ts", () => {
   );
   return {
     ...actual,
-    reduceSession: (
-      state: SessionState,
-      action: SessionAction,
-    ): SessionState => mockReduceSession(state, action),
+    reduceSession: (state: SessionState, action: SessionAction): SessionState =>
+      mockReduceSession(state, action),
   };
 });
 

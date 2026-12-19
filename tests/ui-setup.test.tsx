@@ -19,8 +19,7 @@ jest.mock("../src/session/SessionProvider.tsx", () => ({
 }));
 
 test("[REQ-UI-001] Setup screen shows no word no role and surfaces validation", async () => {
-  validationState.error =
-    "Player count must be an integer from 3 through 10.";
+  validationState.error = "Player count must be an integer from 3 through 10.";
   await render(<SetupScreen />);
   expect(screen.getByRole("header", { name: "Setup" })).toBeTruthy();
   expect(screen.queryByText("Sun")).toBeNull();

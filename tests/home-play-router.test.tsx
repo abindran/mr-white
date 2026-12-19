@@ -13,7 +13,8 @@ jest.mock("expo-router/head", () => ({
 
 jest.mock("expo-router", () => {
   const React = jest.requireActual<typeof import("react")>("react");
-  const { Text } = jest.requireActual<typeof import("react-native")>("react-native");
+  const { Text } =
+    jest.requireActual<typeof import("react-native")>("react-native");
   return {
     Stack: (): null => null,
     Link: ({ children }: { children?: ReactNode }): ReactElement =>
@@ -23,7 +24,8 @@ jest.mock("expo-router", () => {
 
 jest.mock("../src/screens/PlayRouter.tsx", () => {
   const React = jest.requireActual<typeof import("react")>("react");
-  const { Text } = jest.requireActual<typeof import("react-native")>("react-native");
+  const { Text } =
+    jest.requireActual<typeof import("react-native")>("react-native");
   return {
     PlayRouter: (): ReactElement =>
       React.createElement(Text, null, "Play router"),

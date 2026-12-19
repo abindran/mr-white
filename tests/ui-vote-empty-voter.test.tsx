@@ -5,7 +5,7 @@ import { VoteScreen } from "../src/screens/VoteScreen.tsx";
 
 jest.mock("../src/engine/index.ts", () => {
   const actual = jest.requireActual<typeof import("../src/engine/index.ts")>(
-    "../src/engine/index.ts"
+    "../src/engine/index.ts",
   );
   return {
     ...actual,

@@ -46,4 +46,6 @@ const RAW_PAIRS = [
 ] as const;
 
 /** Bundled offline curated word list (at least 40 pairs). */
-export const WORD_LIST: readonly ParsedWordPair[] = parseWordList([...RAW_PAIRS]);
+export const WORD_LIST: readonly ParsedWordPair[] = parseWordList([
+  ...RAW_PAIRS,
+]);

@@ -17,7 +17,8 @@ jest.mock("expo-router/head", () => ({
 
 jest.mock("expo-router", () => {
   const React = jest.requireActual<typeof import("react")>("react");
-  const { Text } = jest.requireActual<typeof import("react-native")>("react-native");
+  const { Text } =
+    jest.requireActual<typeof import("react-native")>("react-native");
   return {
     Stack: (): null => null,
     Link: ({ children }: { children?: ReactNode }): ReactElement =>
@@ -30,12 +31,15 @@ jest.mock("expo-status-bar", () => ({
 }));
 
 jest.mock("@react-native-async-storage/async-storage", () =>
-  jest.requireActual<typeof import("@react-native-async-storage/async-storage")>("@react-native-async-storage/async-storage/jest/async-storage-mock"),
+  jest.requireActual<
+    typeof import("@react-native-async-storage/async-storage")
+  >("@react-native-async-storage/async-storage/jest/async-storage-mock"),
 );
 
 jest.mock("../src/screens/PlayRouter.tsx", () => {
   const React = jest.requireActual<typeof import("react")>("react");
-  const { Text } = jest.requireActual<typeof import("react-native")>("react-native");
+  const { Text } =
+    jest.requireActual<typeof import("react-native")>("react-native");
   return {
     PlayRouter: (): ReactElement =>
       React.createElement(Text, null, "Play router"),
@@ -43,9 +47,9 @@ jest.mock("../src/screens/PlayRouter.tsx", () => {
 });
 
 jest.mock("../src/session/SessionProvider.tsx", () => {
-  const actual = jest.requireActual<typeof import("../src/session/SessionProvider.tsx")>(
-    "../src/session/SessionProvider.tsx"
-  );
+  const actual = jest.requireActual<
+    typeof import("../src/session/SessionProvider.tsx")
+  >("../src/session/SessionProvider.tsx");
   return {
     SessionProvider: actual.SessionProvider,
     useSession: (): {

@@ -20,19 +20,19 @@ const FIXTURE_PAIRS: WordPair[] = [
 ];
 
 test("[REQ-GAM-001] FNV player-order seed 0 derives 0xbaac3c01", () => {
-  expect(deriveSeed("player-order", 0)).toBe(0xBAAC3C01);
+  expect(deriveSeed("player-order", 0)).toBe(0xbaac3c01);
   expect(deriveSeed("player-order", 0)).toBe(3131849729);
 });
 
 test("[REQ-GAM-001] FNV role-bag seed 1 derives 0xa56d1d05", () => {
-  expect(deriveSeed("role-bag", 1)).toBe(0xA56D1D05);
+  expect(deriveSeed("role-bag", 1)).toBe(0xa56d1d05);
   expect(deriveSeed("role-bag", 1)).toBe(2775391493);
 });
 
 test("[REQ-GAM-001] mulberry32 first draw for player-order seed 42 is 0x6d83a6f7", () => {
-  expect(deriveSeed("player-order", 42)).toBe(0xA82CADED);
+  expect(deriveSeed("player-order", 42)).toBe(0xa82caded);
   const next = streamFor("player-order", 42);
-  expect(next()).toBe(0x6D83A6F7);
+  expect(next()).toBe(0x6d83a6f7);
 });
 
 test("[REQ-GAM-001] Fisher-Yates Ada Bea Cal Deb player-order seed 1 is Deb Bea Cal Ada", () => {
@@ -66,12 +66,12 @@ test("[REQ-GAM-001] word pair seed 9 excluding Apple Orange selects Sun Moon", (
 
 test("[REQ-GAM-001] mixFields joins with U+0000 and no trailing separator", () => {
   expect(mixFields("player-order", "0")).toBe("player-order\u{0}0");
-  expect(fnv1a32("player-order\u{0}0")).toBe(0xBAAC3C01);
+  expect(fnv1a32("player-order\u{0}0")).toBe(0xbaac3c01);
 });
 
 test("[REQ-GAM-001] mulberry32 is a pure stream from initial state", () => {
-  const a = mulberry32(0xA82CADED);
-  const b = mulberry32(0xA82CADED);
+  const a = mulberry32(0xa82caded);
+  const b = mulberry32(0xa82caded);
   expect(a()).toBe(b());
   expect(a()).toBe(b());
 });

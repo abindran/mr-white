@@ -1,11 +1,5 @@
 import { useState, type ReactElement } from "react";
-import {
-  Pressable,
-  StyleSheet,
-  Text,
-  TextInput,
-  View,
-} from "react-native";
+import { Pressable, StyleSheet, Text, TextInput, View } from "react-native";
 
 import { useSession } from "../session/SessionProvider.tsx";
 

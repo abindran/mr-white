@@ -8,15 +8,22 @@ import {
 } from "../src/engine/index.ts";
 import type { PlayerState } from "../src/engine/types.ts";
 
-function players(entries: {
-  name: string;
-  role: PlayerState["role"];
-  alive?: boolean;
-}[]): PlayerState[] {
+function players(
+  entries: {
+    name: string;
+    role: PlayerState["role"];
+    alive?: boolean;
+  }[],
+): PlayerState[] {
   return entries.map((entry) => ({
     name: entry.name,
     role: entry.role,
-    word: entry.role === "Civilian" ? "Sun" : entry.role === "Undercover" ? "Moon" : null,
+    word:
+      entry.role === "Civilian"
+        ? "Sun"
+        : entry.role === "Undercover"
+          ? "Moon"
+          : null,
     alive: entry.alive ?? true,
   }));
 }

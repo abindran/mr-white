@@ -1,6 +1,9 @@
-import { render, screen, fireEvent, waitFor } from "@testing-library/react-native";
-
-
+import {
+  render,
+  screen,
+  fireEvent,
+  waitFor,
+} from "@testing-library/react-native";
 
 import type { ReactElement } from "react";
 import { Pressable, Text } from "react-native";
@@ -13,7 +16,6 @@ import {
   SessionProvider,
   useSession,
 } from "../src/session/SessionProvider.tsx";
-
 
 function testIdText(testId: string): string {
   const node = screen.getByTestId(testId) as {
@@ -44,9 +46,9 @@ function testIdText(testId: string): string {
 
 const mockReduceSession = jest.fn(
   (state: SessionState, ..._args: [SessionAction]): SessionState => {
-  void _args;
-  return state;
-},
+    void _args;
+    return state;
+  },
 );
 const writeGate: {
   resolve:
@@ -59,7 +61,9 @@ const writeGate: {
 } = { resolve: null };
 
 jest.mock("@react-native-async-storage/async-storage", () =>
-  jest.requireActual<typeof import("@react-native-async-storage/async-storage")>("@react-native-async-storage/async-storage/jest/async-storage-mock"),
+  jest.requireActual<
+    typeof import("@react-native-async-storage/async-storage")
+  >("@react-native-async-storage/async-storage/jest/async-storage-mock"),
 );
 
 jest.mock("expo-crypto", () => ({
@@ -71,33 +75,29 @@ jest.mock("expo-crypto", () => ({
 
 jest.mock("../src/engine/index.ts", () => {
   const actual = jest.requireActual<typeof import("../src/engine/index.ts")>(
-    "../src/engine/index.ts"
+    "../src/engine/index.ts",
   );
   return {
     ...actual,
-    reduceSession: (
-      state: SessionState,
-      action: SessionAction,
-    ): SessionState => mockReduceSession(state, action),
+    reduceSession: (state: SessionState, action: SessionAction): SessionState =>
+      mockReduceSession(state, action),
   };
 });
 
 jest.mock("../src/persistence/scoreboard.ts", () => {
-  const actual = jest.requireActual<typeof import("../src/persistence/scoreboard.ts")>(
-    "../src/persistence/scoreboard.ts"
-  );
+  const actual = jest.requireActual<
+    typeof import("../src/persistence/scoreboard.ts")
+  >("../src/persistence/scoreboard.ts");
   return {
     ...actual,
     readScoreboard: (): Promise<{
       version: 1;
       scores: Record<string, number>;
     }> => Promise.resolve({ version: 1, scores: { Ada: 1 } }),
-    writeScoreboard: (
-      _document: {
-        version: 1;
-        scores: Record<string, number>;
-      },
-    ): Promise<{
+    writeScoreboard: (_document: {
+      version: 1;
+      scores: Record<string, number>;
+    }): Promise<{
       ok: false;
       document: { version: 1; scores: Record<string, number> };
       error: string;
@@ -153,9 +153,9 @@ function Probe(): ReactElement {
 async function resetTestState(): Promise<void> {
   await AsyncStorage.clear();
   writeGate.resolve = null;
-  const actualEngine = jest.requireActual<typeof import("../src/engine/index.ts")>(
-    "../src/engine/index.ts"
-  );
+  const actualEngine = jest.requireActual<
+    typeof import("../src/engine/index.ts")
+  >("../src/engine/index.ts");
   mockReduceSession.mockReset();
   mockReduceSession.mockImplementation(actualEngine.reduceSession);
 }
@@ -181,9 +181,7 @@ test("[REQ-SCR-001] awarded scores are visible before write settles", async () =
     </SessionProvider>,
   );
   await waitFor(() => {
-    expect(testIdText("score-Ada")).toBe(
-      "Ada:1",
-    );
+    expect(testIdText("score-Ada")).toBe("Ada:1");
   });
   void fireEvent.press(screen.getByTestId("start"));
   await waitFor(() => {
@@ -191,16 +189,12 @@ test("[REQ-SCR-001] awarded scores are visible before write settles", async () =
   });
   void fireEvent.press(screen.getByTestId("to-summary"));
   await waitFor(() => {
-    expect(testIdText("score-Ada")).toBe(
-      "Ada:2",
-    );
+    expect(testIdText("score-Ada")).toBe("Ada:2");
   });
   void fireEvent.press(screen.getByTestId("go-scoreboard"));
   await waitFor(() => {
     expect(testIdText("view")).toBe("scoreboard");
-    expect(testIdText("score-Ada")).toBe(
-      "Ada:2",
-    );
+    expect(testIdText("score-Ada")).toBe("Ada:2");
   });
   writeGate.resolve?.({
     ok: false,

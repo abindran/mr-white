@@ -5,7 +5,7 @@ import { HandOffScreen } from "../src/screens/HandOffScreen.tsx";
 
 jest.mock("../src/engine/index.ts", () => {
   const actual = jest.requireActual<typeof import("../src/engine/index.ts")>(
-    "../src/engine/index.ts"
+    "../src/engine/index.ts",
   );
   return {
     ...actual,

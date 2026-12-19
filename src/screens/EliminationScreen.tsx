@@ -17,9 +17,7 @@ export function EliminationScreen(): ReactElement {
   return (
     <View style={styles.container}>
       <Text accessibilityRole="header">Eliminated</Text>
-      <Text
-        accessibilityLabel={`${session.eliminatedName} was ${roleLabel}`}
-      >
+      <Text accessibilityLabel={`${session.eliminatedName} was ${roleLabel}`}>
         {session.eliminatedName} was {roleLabel}
       </Text>
       <Pressable

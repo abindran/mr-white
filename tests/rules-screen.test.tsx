@@ -13,7 +13,8 @@ jest.mock("expo-router/head", () => ({
 
 jest.mock("expo-router", () => {
   const React = jest.requireActual<typeof import("react")>("react");
-  const { Text } = jest.requireActual<typeof import("react-native")>("react-native");
+  const { Text } =
+    jest.requireActual<typeof import("react-native")>("react-native");
   return {
     Link: ({ children }: { children?: ReactNode }): ReactElement =>
       React.createElement(Text, null, children),

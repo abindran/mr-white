@@ -12,7 +12,9 @@ jest.mock("../src/session/SessionProvider.tsx", () => ({
     goSetup: jest.fn(),
     goScoreboard: jest.fn(),
     continueAfterSummary: jest.fn(),
-    confirmResetScoreboard: jest.fn((): Promise<boolean> => Promise.resolve(true)),
+    confirmResetScoreboard: jest.fn((): Promise<boolean> =>
+      Promise.resolve(true),
+    ),
     scoreRows: [],
   }),
 }));

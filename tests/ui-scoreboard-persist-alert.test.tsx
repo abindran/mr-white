@@ -13,7 +13,9 @@ jest.mock("../src/session/SessionProvider.tsx", () => ({
     scoreRows: [{ name: "Ada", score: 2 }],
     goLanding: jest.fn(),
     goSetup: jest.fn(),
-    confirmResetScoreboard: jest.fn((): Promise<boolean> => Promise.resolve(true)),
+    confirmResetScoreboard: jest.fn((): Promise<boolean> =>
+      Promise.resolve(true),
+    ),
     persistenceError: "score-write-failed",
   }),
 }));

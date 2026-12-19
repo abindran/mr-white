@@ -1,4 +1,9 @@
-import { render, screen, fireEvent, waitFor } from "@testing-library/react-native";
+import {
+  render,
+  screen,
+  fireEvent,
+  waitFor,
+} from "@testing-library/react-native";
 
 import { ScoreboardScreen } from "../src/screens/ScoreboardScreen.tsx";
 
@@ -28,7 +33,9 @@ jest.mock("../src/session/SessionProvider.tsx", () => ({
 test("[REQ-SCR-002] Scoreboard lists rows reset and navigation", async () => {
   await render(<ScoreboardScreen />);
   expect(screen.getByText("Ada: 2")).toBeTruthy();
-  void fireEvent.press(screen.getByRole("button", { name: "Reset scoreboard" }));
+  void fireEvent.press(
+    screen.getByRole("button", { name: "Reset scoreboard" }),
+  );
   await waitFor(() => {
     expect(
       screen.getByRole("button", { name: "Confirm reset scoreboard" }),

@@ -53,11 +53,7 @@ test("[REQ-GAM-003] assignSession trims names and assigns words by role", () => 
 });
 
 test("[REQ-GAM-003] stable name order uses localeCompare en", () => {
-  expect(stableNameOrder(["Cal", "Ada", "Bea"])).toEqual([
-    "Ada",
-    "Bea",
-    "Cal",
-  ]);
+  expect(stableNameOrder(["Cal", "Ada", "Bea"])).toEqual(["Ada", "Bea", "Cal"]);
   expect(compareStableName("Ada", "Bea")).toBeLessThan(0);
 });
 
@@ -81,11 +77,10 @@ test("[REQ-WDL-002] assignSession applies last-pair exclusion", () => {
 });
 
 test("[REQ-WDL-002] selectWordPair trims pair identity for exclusion match", () => {
-  const pair = selectWordPair(
-    9,
-    FIXTURE_PAIRS,
-    { civilianWord: " Apple ", undercoverWord: " Orange " },
-  );
+  const pair = selectWordPair(9, FIXTURE_PAIRS, {
+    civilianWord: " Apple ",
+    undercoverWord: " Orange ",
+  });
   expect(pair).toEqual({ civilianWord: "Sun", undercoverWord: "Moon" });
 });
 

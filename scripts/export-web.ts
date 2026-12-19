@@ -9,10 +9,7 @@ import {
 import { join } from "node:path";
 import { spawnSync } from "node:child_process";
 
-import {
-  buildHomeHeadHtml,
-  buildRulesHeadHtml,
-} from "../src/seo/head-tags.ts";
+import { buildHomeHeadHtml, buildRulesHeadHtml } from "../src/seo/head-tags.ts";
 import { normalizeExport } from "./normalize-export.ts";
 import { computeRouteList } from "./routes.ts";
 import { buildSitemapXml } from "./sitemap.ts";

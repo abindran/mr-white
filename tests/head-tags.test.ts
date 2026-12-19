@@ -1,7 +1,4 @@
-import {
-  buildHomeHeadHtml,
-  buildRulesHeadHtml,
-} from "../src/seo/head-tags.ts";
+import { buildHomeHeadHtml, buildRulesHeadHtml } from "../src/seo/head-tags.ts";
 import { injectHeadTags } from "../scripts/export-web.ts";
 
 describe("home head tags [REQ-HRN-018]", () => {

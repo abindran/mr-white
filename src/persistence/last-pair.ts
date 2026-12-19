@@ -5,8 +5,7 @@ import { readRaw, writeRaw } from "./storage.ts";
 
 /** Result of a last-pair write attempt. */
 export type LastPairWriteResult =
-  | { ok: true; pair: WordPair }
-  | { ok: false; pair: WordPair; error: string };
+  { ok: true; pair: WordPair } | { ok: false; pair: WordPair; error: string };
 
 /**
  * Reads the excluded last pair, or null when absent or corrupt.
