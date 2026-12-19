@@ -117,7 +117,9 @@ export class ShellPage {
   }
 
   public async textAbsent(expected: { text: string }): Promise<void> {
-    await expect(this.page.getByText(expected.text)).toHaveCount(0);
+    await expect(
+      this.page.getByText(expected.text, { exact: true }),
+    ).toHaveCount(0);
   }
 
   public async alertContains(expected: { text: string }): Promise<void> {

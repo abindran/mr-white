@@ -37,6 +37,11 @@ jest.mock("../src/session/SessionProvider.tsx", () => ({
 test("[REQ-UI-004] ClueRound lists speaking order and advances", async () => {
   const view = await render(<ClueRoundScreen />);
   expect(view.getByText("Current speaker: Bea")).toBeTruthy();
+  expect(view.queryByText("Sun")).toBeNull();
+  expect(view.queryByText("Moon")).toBeNull();
+  expect(view.queryByText(/^Civilian$/u)).toBeNull();
+  expect(view.queryByText(/^Undercover$/u)).toBeNull();
+  expect(view.queryByText(/^Mr\. White$/u)).toBeNull();
   fireEvent.press(view.getByRole("button", { name: "Next speaker" }));
   expect(mockDispatch).toHaveBeenCalledWith({ type: "advanceClue" });
   view.unmount();

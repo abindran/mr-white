@@ -40,8 +40,13 @@ export function ScoreboardScreen(): ReactElement {
           </Text>
         ))
       )}
-      {resetFailed || persistenceError !== null ? (
+      {resetFailed ? (
         <Text accessibilityRole="alert">Reset failed. Scores unchanged.</Text>
+      ) : null}
+      {!resetFailed && persistenceError !== null ? (
+        <Text accessibilityRole="alert">
+          Could not save on this device. Scores shown may be in memory only.
+        </Text>
       ) : null}
       {confirming ? (
         <View style={styles.row}>

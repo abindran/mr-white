@@ -37,5 +37,6 @@ test("[REQ-UI-003] Reveal shows undercover word without role labels", async () =
   expect(view.getByText("Moon")).toBeTruthy();
   expect(view.queryByText("Sun")).toBeNull();
   expect(view.queryByText(/^Undercover$/u)).toBeNull();
+  expect(view.queryByText(/^Civilian$/u)).toBeNull();
   view.unmount();
 });

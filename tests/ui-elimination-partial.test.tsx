@@ -28,7 +28,7 @@ jest.mock("../src/session/SessionProvider.tsx", () => ({
   }),
 }));
 
-test("[REQ-UI-005] Elimination empty when eliminated name missing", async () => {
+test("[REQ-UI-006] Elimination empty when eliminated name missing", async () => {
   const view = await render(<EliminationScreen />);
   expect(view.queryByRole("header")).toBeNull();
   view.unmount();

@@ -15,7 +15,12 @@ jest.mock("../src/session/SessionProvider.tsx", () => ({
 test("[REQ-SCR-002] Scoreboard cancel reset and persistence alert", async () => {
   const view = await render(<ScoreboardScreen />);
   expect(view.getByLabelText("No scores yet")).toBeTruthy();
-  expect(view.getByText("Reset failed. Scores unchanged.")).toBeTruthy();
+  expect(
+    view.getByText(
+      "Could not save on this device. Scores shown may be in memory only.",
+    ),
+  ).toBeTruthy();
+  expect(view.queryByText("Reset failed. Scores unchanged.")).toBeNull();
   fireEvent.press(view.getByRole("button", { name: "Reset scoreboard" }));
   await waitFor(() => {
     expect(

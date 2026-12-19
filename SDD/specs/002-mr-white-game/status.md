@@ -13,11 +13,11 @@ PRD: [prd](../../prd/002-mr-white-game/prd.md).
 
 ## Phase
 
-Current phase: `Tasks` (Gates 5 and 6 complete; Plan and both
-dependency pins approved on 2026-12-19; Plan document front matter is
-`Approved`; Spec document front matter stays `Ready`; feature
-`status` remains `Approved`; Gate 7 Tasks starts after PR #8 is
-squash-merged into `main`)
+Current phase: `Verify` (Gates 7 through 10 complete; Tasks,
+Implement, Tests, and code review done on branch
+`feature__002_mr_white_game`; Spec document front matter stays
+`Ready`; feature `status` remains `Approved`; Gate 12 Deliver is a
+separate PR after this change merges)
 
 ## Inputs
 
@@ -267,9 +267,48 @@ encoding/join) were confirmed resolved by the round-2 reviewer.
 Plan document front matter is `Approved`. Feature `status` stays
 `Approved` to match the PRD. Spec document front matter stays
 `Ready`. Gates 5 and 6 are complete with owner Plan approval and both
-dependency pin approvals logged above. The pins are listed in the
-tech stack and remain uninstalled in `package.json` until Tasks /
-Implement. Gate 7 Tasks starts after PR #8 is squash-merged.
+dependency pin approvals logged above.
+
+### Code reviews
+
+Artifact: implementation on `feature__002_mr_white_game` vs
+`origin/main`.
+Source Spec: `SDD/specs/002-mr-white-game/spec.md`.
+Source Plan: `SDD/specs/002-mr-white-game/plan.md`.
+
+### 2026-12-19, Code review 1
+
+Blockers: 2. Should-fix: 3. Nit: 2. Verdict: `Changes needed`.
+
+Blockers, fixed before round 2:
+
+- `src/session/SessionProvider.tsx` Scoreboard hydration could race
+  awarding against empty `scores: {}`. Gated awarding on
+  `scoreboardReady` and used a scoreboard ref for the hydrated
+  document.
+- `src/session/SessionProvider.tsx` `goScoreboard` reloaded from disk
+  and discarded dirty in-memory scores after a failed write. Track
+  `dirtyScores` and keep in-memory document until a write succeeds.
+
+Should-fix, fixed before round 2:
+
+- `src/screens/ScoreboardScreen.tsx` Any persistence error was shown
+  as reset failure. Split reset-failure and general persistence
+  alerts.
+- `tests/ui-clue.test.tsx` Missing no-word/no-role assertions for
+  ClueRound.
+- `tests/ui-elimination-partial.test.tsx` Wrong REQ tag (`UI-005`
+  instead of `UI-006`).
+
+Nits, fixed before round 2:
+
+- `tests/ui-reveal-undercover.test.tsx` Also asserts `Civilian` label
+  absent.
+- `automation/pages/shell.ts` `textAbsent` uses exact text matching.
+
+### 2026-12-19, Code review 2 (last round)
+
+Pending fresh-context re-review after the round-1 fixes.
 
 ## Validation
 

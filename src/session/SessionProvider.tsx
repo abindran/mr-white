@@ -42,6 +42,7 @@ type SessionContextValue = {
   session: SessionState | null;
   validationError: string | null;
   persistenceError: string | null;
+  scoreboardReady: boolean;
   scoreboard: ScoreboardDocument;
   scoreRows: { name: string; score: number }[];
   goLanding: () => void;
@@ -67,21 +68,31 @@ export function SessionProvider(props: {
   const [session, setSession] = useState<SessionState | null>(null);
   const [validationError, setValidationError] = useState<string | null>(null);
   const [persistenceError, setPersistenceError] = useState<string | null>(null);
+  const [scoreboardReady, setScoreboardReady] = useState(false);
   const [scoreboard, setScoreboard] = useState<ScoreboardDocument>({
     version: 1,
     scores: {},
   });
   const [pendingLastPair, setPendingLastPair] = useState<WordPair | null>(null);
+  const [dirtyScores, setDirtyScores] = useState(false);
   const scoredKeyRef = useRef<string | null>(null);
-
-  const loadScoreboard = useCallback(async (): Promise<void> => {
-    const document = await readScoreboard();
-    setScoreboard(document);
-  }, []);
+  const scoreboardRef = useRef(scoreboard);
+  scoreboardRef.current = scoreboard;
 
   useEffect(() => {
-    void loadScoreboard();
-  }, [loadScoreboard]);
+    let cancelled = false;
+    void readScoreboard().then((document) => {
+      if (cancelled) {
+        return;
+      }
+      setScoreboard(document);
+      setScoreboardReady(true);
+      setDirtyScores(false);
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, []);
 
   const goLanding = useCallback((): void => {
     setView("landing");
@@ -98,19 +109,26 @@ export function SessionProvider(props: {
   }, []);
 
   const goScoreboard = useCallback((): void => {
-    void loadScoreboard().then(() => {
+    if (dirtyScores) {
+      setView("scoreboard");
+      return;
+    }
+    void readScoreboard().then((document) => {
+      setScoreboard(document);
       setView("scoreboard");
     });
-  }, [loadScoreboard]);
+  }, [dirtyScores]);
 
   const persistScores = useCallback(
     async (document: ScoreboardDocument): Promise<void> => {
       const result = await writeScoreboard(document);
       setScoreboard(result.document);
       if (!result.ok) {
+        setDirtyScores(true);
         setPersistenceError(result.error);
         return;
       }
+      setDirtyScores(false);
       setPersistenceError(null);
     },
     [],
@@ -127,7 +145,12 @@ export function SessionProvider(props: {
   }, []);
 
   useEffect(() => {
-    if (session === null || session.stage !== "Summary" || session.winningTeam === null) {
+    if (
+      !scoreboardReady ||
+      session === null ||
+      session.stage !== "Summary" ||
+      session.winningTeam === null
+    ) {
       return;
     }
     const key = `${session.seed}:${session.winningTeam}:${session.players.map((player) => player.name).join(",")}`;
@@ -135,10 +158,14 @@ export function SessionProvider(props: {
       return;
     }
     scoredKeyRef.current = key;
-    const awarded = awardPoints(scoreboard, session.players, session.winningTeam);
+    const awarded = awardPoints(
+      scoreboardRef.current,
+      session.players,
+      session.winningTeam,
+    );
     void persistScores(awarded);
     void persistLastPair(session.wordPair);
-  }, [persistLastPair, persistScores, scoreboard, session]);
+  }, [persistLastPair, persistScores, scoreboardReady, session]);
 
   const startSetup = useCallback(
     async (input: Omit<SetupInput, "seed">): Promise<void> => {
@@ -181,6 +208,7 @@ export function SessionProvider(props: {
       return false;
     }
     setScoreboard(result.document);
+    setDirtyScores(false);
     setPersistenceError(null);
     return true;
   }, []);
@@ -193,6 +221,7 @@ export function SessionProvider(props: {
       session,
       validationError,
       persistenceError,
+      scoreboardReady,
       scoreboard,
       scoreRows,
       goLanding,
@@ -208,6 +237,7 @@ export function SessionProvider(props: {
       session,
       validationError,
       persistenceError,
+      scoreboardReady,
       scoreboard,
       scoreRows,
       goLanding,
