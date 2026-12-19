@@ -1,0 +1,28 @@
+id: REQ-UI-004
+name: clue order and advance to vote hand-off
+page: play
+steps:
+  - name: open
+    data:
+      path: /
+  - name: clickStartSetup
+  - name: fillSetup
+    data:
+      playerCount: "3"
+      names: "Ada, Bea, Cal"
+      civilians: "2"
+      undercovers: "0"
+      mrWhites: "1"
+  - name: clickStartSession
+  - name: completeRevealPhase
+  - name: expectText
+    data:
+      text: Current speaker
+  - name: expectText
+    data:
+      text: Speaking order
+  - name: advanceClueRoundToVote
+checks:
+  - name: heading
+    expected:
+      name: Pass the device

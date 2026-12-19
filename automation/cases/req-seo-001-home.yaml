@@ -1,0 +1,45 @@
+id: REQ-SEO-001
+name: home js-off content and seo tags
+page: home
+tags:
+  - seo
+steps:
+  - name: open
+    data:
+      path: /
+checks:
+  - name: heading
+    expected:
+      name: Mr. White
+  - name: textVisible
+    expected:
+      text: Pass one device around the table
+  - name: textVisible
+    expected:
+      text: Start setup
+  - name: textVisible
+    expected:
+      text: How to play
+  - name: textVisible
+    expected:
+      text: Scoreboard
+  - name: title
+    expected:
+      text: Mr. White
+  - name: meta
+    expected:
+      name: description
+      content: A pass-and-play party game.
+  - name: canonical
+    expected:
+      href: https://mrwhite.uyil.org/
+  - name: openGraph
+    expected:
+      title: Mr. White
+      description: A pass-and-play party game.
+      type: website
+      url: https://mrwhite.uyil.org/
+  - name: jsonLd
+    expected:
+      context: https://schema.org
+      type: WebSite

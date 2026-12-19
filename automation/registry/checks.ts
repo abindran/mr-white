@@ -1,6 +1,6 @@
 import type { ShellPage } from "../pages/shell.ts";
 
-/** Explicit check registry for the shell page. */
+/** Explicit check registry for page objects. */
 export const checkRegistry = {
   heading: (page: ShellPage, expected: { name: string }): Promise<void> =>
     page.heading(expected),
@@ -29,6 +29,20 @@ export const checkRegistry = {
     page.sitemap(expected),
   robots: (page: ShellPage, expected: { sitemap: string }): Promise<void> =>
     page.robots(expected),
+  buttonVisible: (
+    page: ShellPage,
+    expected: { name: string },
+  ): Promise<void> => page.buttonVisible(expected),
+  linkVisible: (page: ShellPage, expected: { name: string }): Promise<void> =>
+    page.linkVisible(expected),
+  textVisible: (page: ShellPage, expected: { text: string }): Promise<void> =>
+    page.textVisible(expected),
+  textAbsent: (page: ShellPage, expected: { text: string }): Promise<void> =>
+    page.textAbsent(expected),
+  alertContains: (
+    page: ShellPage,
+    expected: { text: string },
+  ): Promise<void> => page.alertContains(expected),
 } as const;
 
 /** Check registry key. */

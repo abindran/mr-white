@@ -1,0 +1,12 @@
+id: REQ-SEO-001
+name: home js-on start setup
+page: home
+steps:
+  - name: open
+    data:
+      path: /
+  - name: clickStartSetup
+checks:
+  - name: heading
+    expected:
+      name: Setup

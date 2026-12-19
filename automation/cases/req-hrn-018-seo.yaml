@@ -35,6 +35,7 @@ checks:
     expected:
       urls:
         - https://mrwhite.uyil.org/
+        - https://mrwhite.uyil.org/rules
   - name: robots
     expected:
       sitemap: https://mrwhite.uyil.org/sitemap.xml

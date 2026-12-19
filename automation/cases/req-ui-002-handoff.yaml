@@ -1,0 +1,35 @@
+id: REQ-UI-002
+name: hand-off names next player without secrets
+page: play
+steps:
+  - name: open
+    data:
+      path: /
+  - name: clickStartSetup
+  - name: fillSetup
+    data:
+      playerCount: "3"
+      names: "Ada, Bea, Cal"
+      civilians: "2"
+      undercovers: "0"
+      mrWhites: "1"
+  - name: clickStartSession
+  - name: expectHeading
+    data:
+      name: Pass the device
+  - name: expectText
+    data:
+      text: Pass the device to
+  - name: expectTextAbsent
+    data:
+      text: Civilian
+  - name: expectTextAbsent
+    data:
+      text: Undercover
+  - name: expectTextAbsent
+    data:
+      text: Your secret
+checks:
+  - name: heading
+    expected:
+      name: Pass the device
