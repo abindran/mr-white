@@ -34,7 +34,8 @@ import { readSessionSeed } from "./entropy.ts";
 /** Top-level in-app view outside or around a session. */
 export type AppView = "landing" | "setup" | "play" | "scoreboard";
 
-type SessionContextValue = {
+/** Session navigation, play state, and scoreboard context value. */
+export type SessionContextValue = {
   view: AppView;
   session: SessionState | null;
   validationError: string | null;
