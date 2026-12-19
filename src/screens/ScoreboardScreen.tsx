@@ -40,10 +40,13 @@ export function ScoreboardScreen(): ReactElement {
           </Text>
         ))
       )}
-      {resetFailed ? (
+      {resetFailed ||
+      (persistenceError !== null && persistenceError.startsWith("reset:")) ? (
         <Text accessibilityRole="alert">Reset failed. Scores unchanged.</Text>
       ) : null}
-      {!resetFailed && persistenceError !== null ? (
+      {!resetFailed &&
+      persistenceError !== null &&
+      !persistenceError.startsWith("reset:") ? (
         <Text accessibilityRole="alert">
           Could not save on this device. Scores shown may be in memory only.
         </Text>

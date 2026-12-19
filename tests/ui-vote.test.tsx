@@ -40,6 +40,10 @@ test("[REQ-UI-005] Vote lists legal targets and no secrets", async () => {
   expect(view.getByRole("button", { name: "Vote for Bea" })).toBeTruthy();
   expect(view.queryByRole("button", { name: "Vote for Ada" })).toBeNull();
   expect(view.queryByText("Sun")).toBeNull();
+  expect(view.queryByText("Moon")).toBeNull();
+  expect(view.queryByText(/^Civilian$/u)).toBeNull();
+  expect(view.queryByText(/^Undercover$/u)).toBeNull();
+  expect(view.queryByText(/^Mr\. White$/u)).toBeNull();
   fireEvent.press(view.getByRole("button", { name: "Vote for Bea" }));
   expect(mockDispatch).toHaveBeenCalledWith({
     type: "castVote",

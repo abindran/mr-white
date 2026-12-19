@@ -308,7 +308,32 @@ Nits, fixed before round 2:
 
 ### 2026-12-19, Code review 2 (last round)
 
-Pending fresh-context re-review after the round-1 fixes.
+The reviewer was a new fresh subagent and received file paths only.
+Blockers: 1. Should-fix: 1. Nit: 1. Verdict: `Changes needed`.
+No third round. The findings below were fixed after this round and
+were not re-reviewed. There is no open Blocker. There is no leftover
+Should-fix or Nit.
+
+Blocker, fixed after round 2:
+
+- `src/session/SessionProvider.tsx` Awarded scores were not applied to
+  React state until the async write finished, so a concurrent
+  scoreboard re-read could clobber in-memory points. Apply
+  `awardPoints` synchronously, mark `dirtyScores` / `writePending`,
+  and skip storage re-reads while dirty or pending.
+
+Should-fix, fixed after round 2:
+
+- Reset write failures used the generic persistence banner that says
+  retry. Prefix reset errors, hide that banner for reset failures, and
+  keep the Scoreboard reset-failed alert.
+
+Nit, fixed after round 2:
+
+- `tests/ui-vote.test.tsx` Now asserts undercover word and role labels
+  are absent on the Vote screen.
+
+Round-1 focus items were confirmed resolved by the round-2 reviewer.
 
 ## Validation
 

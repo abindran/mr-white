@@ -75,9 +75,14 @@ export function SessionProvider(props: {
   });
   const [pendingLastPair, setPendingLastPair] = useState<WordPair | null>(null);
   const [dirtyScores, setDirtyScores] = useState(false);
+  const [writePending, setWritePending] = useState(false);
   const scoredKeyRef = useRef<string | null>(null);
   const scoreboardRef = useRef(scoreboard);
+  const dirtyScoresRef = useRef(dirtyScores);
+  const writePendingRef = useRef(writePending);
   scoreboardRef.current = scoreboard;
+  dirtyScoresRef.current = dirtyScores;
+  writePendingRef.current = writePending;
 
   useEffect(() => {
     let cancelled = false;
@@ -109,19 +114,25 @@ export function SessionProvider(props: {
   }, []);
 
   const goScoreboard = useCallback((): void => {
-    if (dirtyScores) {
+    if (dirtyScores || writePending) {
       setView("scoreboard");
       return;
     }
     void readScoreboard().then((document) => {
+      if (dirtyScoresRef.current || writePendingRef.current) {
+        setView("scoreboard");
+        return;
+      }
       setScoreboard(document);
       setView("scoreboard");
     });
-  }, [dirtyScores]);
+  }, [dirtyScores, writePending]);
 
   const persistScores = useCallback(
     async (document: ScoreboardDocument): Promise<void> => {
+      setWritePending(true);
       const result = await writeScoreboard(document);
+      setWritePending(false);
       setScoreboard(result.document);
       if (!result.ok) {
         setDirtyScores(true);
@@ -163,6 +174,9 @@ export function SessionProvider(props: {
       session.players,
       session.winningTeam,
     );
+    setScoreboard(awarded);
+    setDirtyScores(true);
+    setWritePending(true);
     void persistScores(awarded);
     void persistLastPair(session.wordPair);
   }, [persistLastPair, persistScores, scoreboardReady, session]);
@@ -204,11 +218,12 @@ export function SessionProvider(props: {
   const confirmResetScoreboard = useCallback(async (): Promise<boolean> => {
     const result = await resetScoreboard();
     if (!result.ok) {
-      setPersistenceError(result.error);
+      setPersistenceError(`reset:${result.error}`);
       return false;
     }
     setScoreboard(result.document);
     setDirtyScores(false);
+    setWritePending(false);
     setPersistenceError(null);
     return true;
   }, []);

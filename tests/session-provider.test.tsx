@@ -211,7 +211,7 @@ test("[REQ-SCR-002] SessionProvider reset scoreboard success and failure", async
   setItem.mockRejectedValueOnce(new Error("denied"));
   fireEvent.press(view.getByTestId("reset-scores"));
   await waitFor(() => {
-    expect(view.getByTestId("persist").props.children).toBe("denied");
+    expect(view.getByTestId("persist").props.children).toBe("reset:denied");
   });
   view.unmount();
 });
