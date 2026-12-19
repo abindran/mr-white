@@ -1,4 +1,4 @@
-import { fireEvent, render } from "@testing-library/react-native";
+import { render, screen, fireEvent } from "@testing-library/react-native";
 
 import type { SessionState } from "../src/engine/types.ts";
 import { HandOffScreen } from "../src/screens/HandOffScreen.tsx";
@@ -38,13 +38,12 @@ jest.mock("../src/session/SessionProvider.tsx", () => ({
 }));
 
 test("[REQ-UI-002] HandOff names next player and shows no secrets", async () => {
-  const view = await render(<HandOffScreen />);
-  expect(view.getByText("Pass the device to Ada")).toBeTruthy();
-  expect(view.queryByText("Sun")).toBeNull();
-  expect(view.queryByText("Moon")).toBeNull();
-  expect(view.queryByText(/^Civilian$/u)).toBeNull();
-  expect(view.queryByText(/^Undercover$/u)).toBeNull();
-  fireEvent.press(view.getByRole("button", { name: "Ada is ready" }));
+  await render(<HandOffScreen />);
+  expect(screen.getByText("Pass the device to Ada")).toBeTruthy();
+  expect(screen.queryByText("Sun")).toBeNull();
+  expect(screen.queryByText("Moon")).toBeNull();
+  expect(screen.queryByText(/^Civilian$/u)).toBeNull();
+  expect(screen.queryByText(/^Undercover$/u)).toBeNull();
+  void fireEvent.press(screen.getByRole("button", { name: "Ada is ready" }));
   expect(mockDispatch).toHaveBeenCalledWith({ type: "confirmHandOff" });
-  view.unmount();
 });

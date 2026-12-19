@@ -109,17 +109,119 @@ function resolveVote(state: SessionState, isRevote: boolean): SessionState {
   };
 }
 
-function afterWinCheck(state: SessionState, mrWhiteCorrectGuess: boolean): SessionState {
-  const winningTeam = evaluateWin(state.players, mrWhiteCorrectGuess);
+function afterWinCheck(state: SessionState): SessionState {
+  const winningTeam = evaluateWin(state.players, false);
   if (winningTeam !== null) {
     return {
       ...state,
       stage: "Summary",
       winningTeam,
-      mrWhiteCorrectGuess,
+      mrWhiteCorrectGuess: false,
     };
   }
   return enterClueRound(state, state.round + 1);
+}
+
+function reduceConfirmHandOff(state: SessionState): SessionState {
+  if (state.stage === "HandOffReveal") {
+    return { ...state, stage: "Reveal" };
+  }
+  if (state.stage === "HandOffVote") {
+    return { ...state, stage: "Vote" };
+  }
+  if (state.stage === "HandOffRevote") {
+    return { ...state, stage: "Revote" };
+  }
+  if (state.stage === "HandOffGuess") {
+    return { ...state, stage: "Guess" };
+  }
+  return state;
+}
+
+function reduceDismissReveal(state: SessionState): SessionState {
+  if (state.stage !== "Reveal") {
+    return state;
+  }
+  const nextIndex = state.revealIndex + 1;
+  if (nextIndex >= state.playerOrder.length) {
+    return enterClueRound(state, 1);
+  }
+  return {
+    ...state,
+    stage: "HandOffReveal",
+    revealIndex: nextIndex,
+  };
+}
+
+function reduceAdvanceClue(state: SessionState): SessionState {
+  if (state.stage !== "ClueRound") {
+    return state;
+  }
+  const nextSpeaker = state.speakerIndex + 1;
+  if (nextSpeaker >= state.speakingOrder.length) {
+    return beginVote(state);
+  }
+  return { ...state, speakerIndex: nextSpeaker };
+}
+
+function reduceCastVote(
+  state: SessionState,
+  target: string,
+): SessionState {
+  if (state.stage !== "Vote" && state.stage !== "Revote") {
+    return state;
+  }
+  const voter = currentHolder(state);
+  if (voter === null) {
+    return state;
+  }
+  const targets =
+    state.stage === "Vote"
+      ? legalVoteTargets(voter, aliveNames(state))
+      : legalRevoteTargets(voter, state.revoteTargets);
+  if (!targets.includes(target)) {
+    return state;
+  }
+  const votes = { ...state.votes, [voter]: target };
+  const nextIndex = state.voterIndex + 1;
+  if (nextIndex >= state.voteOrder.length) {
+    return resolveVote({ ...state, votes }, state.stage === "Revote");
+  }
+  return {
+    ...state,
+    votes,
+    voterIndex: nextIndex,
+    stage: state.stage === "Vote" ? "HandOffVote" : "HandOffRevote",
+  };
+}
+
+function reduceContinueElimination(state: SessionState): SessionState {
+  if (state.stage !== "Elimination" || state.eliminatedRole === null) {
+    return state;
+  }
+  if (state.eliminatedRole === "MrWhite") {
+    return { ...state, stage: "HandOffGuess" };
+  }
+  return afterWinCheck(state);
+}
+
+function reduceSubmitGuess(state: SessionState, guess: string): SessionState {
+  if (state.stage !== "Guess" || state.eliminatedRole !== "MrWhite") {
+    return state;
+  }
+  const matches = guessMatchesCivilian(
+    guess,
+    state.wordPair.civilianWord,
+  );
+  if (matches) {
+    return {
+      ...state,
+      stage: "Summary",
+      winningTeam: "MrWhite",
+      mrWhiteCorrectGuess: true,
+    };
+  }
+  return afterWinCheck({ ...state, mrWhiteCorrectGuess: false });
 }
 
 /**
@@ -242,97 +344,22 @@ export function reduceSession(
 ): SessionState {
   switch (action.type) {
     case "confirmHandOff": {
-      if (state.stage === "HandOffReveal") {
-        return { ...state, stage: "Reveal" };
-      }
-      if (state.stage === "HandOffVote") {
-        return { ...state, stage: "Vote" };
-      }
-      if (state.stage === "HandOffRevote") {
-        return { ...state, stage: "Revote" };
-      }
-      if (state.stage === "HandOffGuess") {
-        return { ...state, stage: "Guess" };
-      }
-      return state;
+      return reduceConfirmHandOff(state);
     }
     case "dismissReveal": {
-      if (state.stage !== "Reveal") {
-        return state;
-      }
-      const nextIndex = state.revealIndex + 1;
-      if (nextIndex >= state.playerOrder.length) {
-        return enterClueRound(state, 1);
-      }
-      return {
-        ...state,
-        stage: "HandOffReveal",
-        revealIndex: nextIndex,
-      };
+      return reduceDismissReveal(state);
     }
     case "advanceClue": {
-      if (state.stage !== "ClueRound") {
-        return state;
-      }
-      const nextSpeaker = state.speakerIndex + 1;
-      if (nextSpeaker >= state.speakingOrder.length) {
-        return beginVote(state);
-      }
-      return { ...state, speakerIndex: nextSpeaker };
+      return reduceAdvanceClue(state);
     }
     case "castVote": {
-      if (state.stage !== "Vote" && state.stage !== "Revote") {
-        return state;
-      }
-      const voter = currentHolder(state);
-      if (voter === null) {
-        return state;
-      }
-      const targets =
-        state.stage === "Vote"
-          ? legalVoteTargets(voter, aliveNames(state))
-          : legalRevoteTargets(voter, state.revoteTargets);
-      if (!targets.includes(action.target)) {
-        return state;
-      }
-      const votes = { ...state.votes, [voter]: action.target };
-      const nextIndex = state.voterIndex + 1;
-      if (nextIndex >= state.voteOrder.length) {
-        return resolveVote({ ...state, votes }, state.stage === "Revote");
-      }
-      return {
-        ...state,
-        votes,
-        voterIndex: nextIndex,
-        stage: state.stage === "Vote" ? "HandOffVote" : "HandOffRevote",
-      };
+      return reduceCastVote(state, action.target);
     }
     case "continueElimination": {
-      if (state.stage !== "Elimination" || state.eliminatedRole === null) {
-        return state;
-      }
-      if (state.eliminatedRole === "MrWhite") {
-        return { ...state, stage: "HandOffGuess" };
-      }
-      return afterWinCheck(state, false);
+      return reduceContinueElimination(state);
     }
     case "submitGuess": {
-      if (state.stage !== "Guess" || state.eliminatedRole !== "MrWhite") {
-        return state;
-      }
-      const matches = guessMatchesCivilian(
-        action.guess,
-        state.wordPair.civilianWord,
-      );
-      if (matches) {
-        return {
-          ...state,
-          stage: "Summary",
-          winningTeam: "MrWhite",
-          mrWhiteCorrectGuess: true,
-        };
-      }
-      return afterWinCheck({ ...state, mrWhiteCorrectGuess: false }, false);
+      return reduceSubmitGuess(state, action.guess);
     }
   }
 }

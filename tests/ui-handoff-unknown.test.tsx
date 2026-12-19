@@ -1,12 +1,12 @@
-import { render } from "@testing-library/react-native";
+import { render, screen } from "@testing-library/react-native";
 
 import type { SessionState } from "../src/engine/types.ts";
 import { HandOffScreen } from "../src/screens/HandOffScreen.tsx";
 
 jest.mock("../src/engine/index.ts", () => {
-  const actual = jest.requireActual(
-    "../src/engine/index.ts",
-  ) as typeof import("../src/engine/index.ts");
+  const actual = jest.requireActual<typeof import("../src/engine/index.ts")>(
+    "../src/engine/index.ts"
+  );
   return {
     ...actual,
     currentHolder: (): string | null => null,
@@ -39,7 +39,6 @@ jest.mock("../src/session/SessionProvider.tsx", () => ({
 }));
 
 test("[REQ-UI-002] HandOff falls back to Unknown holder", async () => {
-  const view = await render(<HandOffScreen />);
-  expect(view.getByLabelText("Pass the device to Unknown")).toBeTruthy();
-  view.unmount();
+  await render(<HandOffScreen />);
+  expect(screen.getByLabelText("Pass the device to Unknown")).toBeTruthy();
 });

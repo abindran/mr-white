@@ -1,4 +1,7 @@
-import { fireEvent, render, waitFor } from "@testing-library/react-native";
+import { render, screen, fireEvent, waitFor } from "@testing-library/react-native";
+
+
+
 import type { ReactElement } from "react";
 import { Pressable, Text } from "react-native";
 
@@ -9,8 +12,36 @@ import {
   useSession,
 } from "../src/session/SessionProvider.tsx";
 
+
+function viewText(): string {
+  const node = screen.getByTestId("view") as {
+    props: { children?: unknown };
+  };
+  const value = node.props.children;
+  if (typeof value === "string") {
+    return value;
+  }
+  if (typeof value === "number") {
+    return value.toString();
+  }
+  if (Array.isArray(value)) {
+    return value
+      .map((part) => {
+        if (typeof part === "string") {
+          return part;
+        }
+        if (typeof part === "number") {
+          return part.toString();
+        }
+        return "";
+      })
+      .join("");
+  }
+  return "";
+}
+
 jest.mock("@react-native-async-storage/async-storage", () =>
-  require("@react-native-async-storage/async-storage/jest/async-storage-mock"),
+  jest.requireActual<typeof import("@react-native-async-storage/async-storage")>("@react-native-async-storage/async-storage/jest/async-storage-mock"),
 );
 
 jest.mock("expo-crypto", () => ({
@@ -38,27 +69,27 @@ function Probe(): ReactElement {
   );
 }
 
-beforeEach(async () => {
+async function resetTestState(): Promise<void> {
   await AsyncStorage.clear();
-});
+}
 
 test("[REQ-UI-008] SessionProvider goLanding and goScoreboard", async () => {
-  const view = await render(
+  await resetTestState();
+  await render(
     <SessionProvider>
       <Probe />
     </SessionProvider>,
   );
-  fireEvent.press(view.getByTestId("go-setup"));
+  void fireEvent.press(screen.getByTestId("go-setup"));
   await waitFor(() => {
-    expect(view.getByTestId("view").props.children).toBe("setup");
+    expect(viewText()).toBe("setup");
   });
-  fireEvent.press(view.getByTestId("go-landing"));
+  void fireEvent.press(screen.getByTestId("go-landing"));
   await waitFor(() => {
-    expect(view.getByTestId("view").props.children).toBe("landing");
+    expect(viewText()).toBe("landing");
   });
-  fireEvent.press(view.getByTestId("go-scoreboard"));
+  void fireEvent.press(screen.getByTestId("go-scoreboard"));
   await waitFor(() => {
-    expect(view.getByTestId("view").props.children).toBe("scoreboard");
+    expect(viewText()).toBe("scoreboard");
   });
-  view.unmount();
 });

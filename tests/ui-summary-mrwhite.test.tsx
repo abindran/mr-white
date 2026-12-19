@@ -1,4 +1,4 @@
-import { render } from "@testing-library/react-native";
+import { render, screen } from "@testing-library/react-native";
 
 import type { SessionState } from "../src/engine/types.ts";
 import { SummaryScreen } from "../src/screens/SummaryScreen.tsx";
@@ -37,7 +37,6 @@ jest.mock("../src/session/SessionProvider.tsx", () => ({
 }));
 
 test("[REQ-UI-007] Summary shows Mr. White winner label", async () => {
-  const view = await render(<SummaryScreen />);
-  expect(view.getByText("Mr. White won")).toBeTruthy();
-  view.unmount();
+  await render(<SummaryScreen />);
+  expect(screen.getByText("Mr. White won")).toBeTruthy();
 });

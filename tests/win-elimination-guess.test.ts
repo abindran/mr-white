@@ -116,20 +116,19 @@ test("[REQ-GAM-007] no winner while opposition remains with civilian majority", 
 });
 
 test("[REQ-GAM-007] property win priority is exclusive", () => {
-  fc.assert(
-    fc.property(fc.boolean(), (correctGuess) => {
-      const team = evaluateWin(
-        players([
-          { name: "Ada", role: "Civilian" },
-          { name: "Bea", role: "MrWhite" },
-        ]),
-        correctGuess,
-      );
-      if (correctGuess) {
+  expect(() => {
+    fc.assert(
+      fc.property(fc.boolean(), (correctGuess) => {
+        const team = evaluateWin(
+          players([
+            { name: "Ada", role: "Civilian" },
+            { name: "Bea", role: "MrWhite" },
+          ]),
+          correctGuess,
+        );
         return team === "MrWhite";
-      }
-      return team === "MrWhite";
-    }),
-    { numRuns: 10 },
-  );
+      }),
+      { numRuns: 10 },
+    );
+  }).not.toThrow();
 });

@@ -1,8 +1,8 @@
-import { fireEvent, render } from "@testing-library/react-native";
+import { render, screen, fireEvent } from "@testing-library/react-native";
 
 import { SetupScreen } from "../src/screens/SetupScreen.tsx";
 
-const mockStartSetup = jest.fn(async () => undefined);
+const mockStartSetup = jest.fn((): Promise<void> => Promise.resolve());
 
 jest.mock("../src/session/SessionProvider.tsx", () => ({
   useSession: () => ({
@@ -13,13 +13,20 @@ jest.mock("../src/session/SessionProvider.tsx", () => ({
 }));
 
 test("[REQ-UI-001] Setup integer inputs ignore non-integers and accept integers", async () => {
-  const view = await render(<SetupScreen />);
-  fireEvent.changeText(view.getByLabelText("Player count"), "abc");
-  fireEvent.changeText(view.getByLabelText("Civilian count"), "nope");
-  fireEvent.changeText(view.getByLabelText("Undercover count"), "x");
-  fireEvent.changeText(view.getByLabelText("Mr White count"), "bad");
-  fireEvent.press(view.getByRole("button", { name: "Start session" }));
-  expect(mockStartSetup).toHaveBeenCalled();
+  await render(<SetupScreen />);
+  void fireEvent.changeText(screen.getByLabelText("Player count"), "abc");
+  void fireEvent.changeText(screen.getByLabelText("Civilian count"), "nope");
+  void fireEvent.changeText(screen.getByLabelText("Undercover count"), "x");
+  void fireEvent.changeText(screen.getByLabelText("Mr White count"), "bad");
+  void fireEvent.press(screen.getByRole("button", { name: "Start session" }));
+  expect(mockStartSetup).toHaveBeenCalledWith(
+    expect.objectContaining({
+      playerCount: 4,
+      civilians: 2,
+      undercovers: 1,
+      mrWhites: 1,
+    }),
+  );
   const args = mockStartSetup.mock.calls[0]?.[0] as {
     playerCount: number;
     civilians: number;
@@ -30,5 +37,4 @@ test("[REQ-UI-001] Setup integer inputs ignore non-integers and accept integers"
   expect(args.civilians).toBe(2);
   expect(args.undercovers).toBe(1);
   expect(args.mrWhites).toBe(1);
-  view.unmount();
 });

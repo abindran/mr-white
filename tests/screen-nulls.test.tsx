@@ -1,4 +1,4 @@
-import { render } from "@testing-library/react-native";
+import { render, screen } from "@testing-library/react-native";
 
 import { ClueRoundScreen } from "../src/screens/ClueRoundScreen.tsx";
 import { EliminationScreen } from "../src/screens/EliminationScreen.tsx";
@@ -25,8 +25,7 @@ test("[REQ-UI-002] null-session screens render empty shells", async () => {
     EliminationScreen,
     SummaryScreen,
   ]) {
-    const view = await render(<Screen />);
-    expect(view.queryByRole("header")).toBeNull();
-    view.unmount();
+    await render(<Screen />);
+    expect(screen.queryByRole("header")).toBeNull();
   }
 });

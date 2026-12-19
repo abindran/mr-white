@@ -11,5 +11,5 @@ jest.mock("expo-crypto", () => ({
 
 test("[REQ-UI-001] readSessionSeed returns Uint32 from expo-crypto", () => {
   expect(readSessionSeed()).toBe(123456789);
-  expect(getRandomValues).toHaveBeenCalled();
+  expect(getRandomValues).toHaveBeenCalledWith(expect.any(Uint32Array));
 });

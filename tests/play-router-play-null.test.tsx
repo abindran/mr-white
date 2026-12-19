@@ -12,7 +12,6 @@ jest.mock("../src/session/SessionProvider.tsx", () => ({
 }));
 
 test("[REQ-UI-008] PlayRouter play with null session keeps empty shell", async () => {
-  const view = await render(<PlayRouter />);
-  expect(view.toJSON()).toBeTruthy();
-  view.unmount();
+  const { toJSON } = await render(<PlayRouter />);
+  expect(toJSON()).toBeTruthy();
 });

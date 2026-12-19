@@ -1,4 +1,4 @@
-import { fireEvent, render } from "@testing-library/react-native";
+import { render, screen, fireEvent } from "@testing-library/react-native";
 
 import type { SessionState } from "../src/engine/types.ts";
 import { SummaryScreen } from "../src/screens/SummaryScreen.tsx";
@@ -41,13 +41,12 @@ jest.mock("../src/session/SessionProvider.tsx", () => ({
 }));
 
 test("[REQ-UI-007] Summary lists winner roles and both words", async () => {
-  const view = await render(<SummaryScreen />);
-  expect(view.getByText("Civilians won")).toBeTruthy();
-  expect(view.getByText("Civilian word: Sun")).toBeTruthy();
-  expect(view.getByText("Undercover word: Moon")).toBeTruthy();
-  fireEvent.press(view.getByRole("button", { name: "Open scoreboard" }));
-  expect(mockGoScoreboard).toHaveBeenCalled();
-  fireEvent.press(view.getByRole("button", { name: "New setup" }));
-  expect(mockContinueAfterSummary).toHaveBeenCalled();
-  view.unmount();
+  await render(<SummaryScreen />);
+  expect(screen.getByText("Civilians won")).toBeTruthy();
+  expect(screen.getByText("Civilian word: Sun")).toBeTruthy();
+  expect(screen.getByText("Undercover word: Moon")).toBeTruthy();
+  void fireEvent.press(screen.getByRole("button", { name: "Open scoreboard" }));
+  expect(mockGoScoreboard).toHaveBeenCalledWith(expect.anything());
+  void fireEvent.press(screen.getByRole("button", { name: "New setup" }));
+  expect(mockContinueAfterSummary).toHaveBeenCalledWith(expect.anything());
 });

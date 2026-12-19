@@ -1,4 +1,7 @@
-import { fireEvent, render, waitFor } from "@testing-library/react-native";
+import { render, screen, fireEvent, waitFor } from "@testing-library/react-native";
+
+
+
 import type { ReactElement } from "react";
 import { Pressable, Text } from "react-native";
 
@@ -11,13 +14,44 @@ import {
   useSession,
 } from "../src/session/SessionProvider.tsx";
 
+
+function testIdText(testId: string): string {
+  const node = screen.getByTestId(testId) as {
+    props: { children?: unknown };
+  };
+  const value = node.props.children;
+  if (typeof value === "string") {
+    return value;
+  }
+  if (typeof value === "number") {
+    return value.toString();
+  }
+  if (Array.isArray(value)) {
+    return value
+      .map((part) => {
+        if (typeof part === "string") {
+          return part;
+        }
+        if (typeof part === "number") {
+          return part.toString();
+        }
+        return "";
+      })
+      .join("");
+  }
+  return "";
+}
+
 const mockReduceSession = jest.fn(
-  (state: SessionState, _action: SessionAction): SessionState => state,
+  (state: SessionState, ..._args: [SessionAction]): SessionState => {
+  void _args;
+  return state;
+},
 );
 const mockWriteLastPair = jest.fn();
 
 jest.mock("@react-native-async-storage/async-storage", () =>
-  require("@react-native-async-storage/async-storage/jest/async-storage-mock"),
+  jest.requireActual<typeof import("@react-native-async-storage/async-storage")>("@react-native-async-storage/async-storage/jest/async-storage-mock"),
 );
 
 jest.mock("expo-crypto", () => ({
@@ -28,9 +62,9 @@ jest.mock("expo-crypto", () => ({
 }));
 
 jest.mock("../src/engine/index.ts", () => {
-  const actual = jest.requireActual(
-    "../src/engine/index.ts",
-  ) as typeof import("../src/engine/index.ts");
+  const actual = jest.requireActual<typeof import("../src/engine/index.ts")>(
+    "../src/engine/index.ts"
+  );
   return {
     ...actual,
     reduceSession: (
@@ -41,14 +75,15 @@ jest.mock("../src/engine/index.ts", () => {
 });
 
 jest.mock("../src/persistence/last-pair.ts", () => {
-  const actual = jest.requireActual(
-    "../src/persistence/last-pair.ts",
-  ) as typeof import("../src/persistence/last-pair.ts");
+  const actual = jest.requireActual<typeof import("../src/persistence/last-pair.ts")>(
+    "../src/persistence/last-pair.ts"
+  );
   return {
     ...actual,
     writeLastPair: (
       ...args: Parameters<typeof actual.writeLastPair>
-    ): ReturnType<typeof actual.writeLastPair> => mockWriteLastPair(...args),
+    ): ReturnType<typeof actual.writeLastPair> =>
+      mockWriteLastPair(...args) as ReturnType<typeof actual.writeLastPair>,
   };
 });
 
@@ -126,140 +161,144 @@ function Probe(): ReactElement {
 }
 
 function restoreStorageMock(): void {
-  const setItem = AsyncStorage.setItem as unknown as jest.Mock;
+  const setItem = jest.mocked(AsyncStorage.setItem);
   setItem.mockReset();
-  setItem.mockImplementation(async (key: string, value: string) => {
+  setItem.mockImplementation((key: string, value: string): Promise<void> => {
     const storage = (
       AsyncStorage as unknown as {
         __INTERNAL_MOCK_STORAGE__: Record<string, string>;
       }
     ).__INTERNAL_MOCK_STORAGE__;
     storage[key] = value;
-    return null;
+    return Promise.resolve();
   });
 }
 
-beforeEach(async () => {
+async function resetTestState(): Promise<void> {
   await AsyncStorage.clear();
   restoreStorageMock();
-  const actualEngine = jest.requireActual(
-    "../src/engine/index.ts",
-  ) as typeof import("../src/engine/index.ts");
-  const actualLast = jest.requireActual(
-    "../src/persistence/last-pair.ts",
-  ) as typeof import("../src/persistence/last-pair.ts");
+  const actualEngine = jest.requireActual<typeof import("../src/engine/index.ts")>(
+    "../src/engine/index.ts"
+  );
+  const actualLast = jest.requireActual<typeof import("../src/persistence/last-pair.ts")>(
+    "../src/persistence/last-pair.ts"
+  );
   mockReduceSession.mockReset();
   mockReduceSession.mockImplementation(actualEngine.reduceSession);
   mockWriteLastPair.mockReset();
   mockWriteLastPair.mockImplementation(actualLast.writeLastPair);
-  jest.spyOn(console, "error").mockImplementation(() => undefined);
-});
+  jest.spyOn(console, "error").mockImplementation(() => {
+    return;
+  });
+}
 
 test("[REQ-UI-008] SessionProvider navigates and starts a seeded session", async () => {
-  const view = await render(
+  await resetTestState();
+  await render(
     <SessionProvider>
       <Probe />
     </SessionProvider>,
   );
-  expect(view.getByTestId("view").props.children).toBe("landing");
-  fireEvent.press(view.getByTestId("go-setup"));
+  expect(testIdText("view")).toBe("landing");
+  void fireEvent.press(screen.getByTestId("go-setup"));
   await waitFor(() => {
-    expect(view.getByTestId("view").props.children).toBe("setup");
+    expect(testIdText("view")).toBe("setup");
   });
-  fireEvent.press(view.getByTestId("start-valid"));
+  void fireEvent.press(screen.getByTestId("start-valid"));
   await waitFor(() => {
-    expect(view.getByTestId("view").props.children).toBe("play");
-    expect(view.getByTestId("stage").props.children).toBe("HandOffReveal");
+    expect(testIdText("view")).toBe("play");
+    expect(testIdText("stage")).toBe("HandOffReveal");
   });
-  fireEvent.press(view.getByTestId("confirm-handoff"));
+  void fireEvent.press(screen.getByTestId("confirm-handoff"));
   await waitFor(() => {
-    expect(view.getByTestId("stage").props.children).toBe("Reveal");
+    expect(testIdText("stage")).toBe("Reveal");
   });
-  fireEvent.press(view.getByTestId("continue-summary"));
+  void fireEvent.press(screen.getByTestId("continue-summary"));
   await waitFor(() => {
-    expect(view.getByTestId("view").props.children).toBe("setup");
+    expect(testIdText("view")).toBe("setup");
   });
-  view.unmount();
 });
 
 test("[REQ-GAM-002] SessionProvider surfaces validation errors", async () => {
-  const view = await render(
+  await resetTestState();
+  await render(
     <SessionProvider>
       <Probe />
     </SessionProvider>,
   );
-  fireEvent.press(view.getByTestId("start-invalid"));
+  void fireEvent.press(screen.getByTestId("start-invalid"));
   await waitFor(() => {
-    expect(String(view.getByTestId("error").props.children)).toMatch(
+    expect(testIdText("error")).toMatch(
       /Player count/u,
     );
   });
-  view.unmount();
 });
 
 test("[REQ-SCR-002] SessionProvider reset scoreboard success and failure", async () => {
-  const view = await render(
+  await resetTestState();
+  await render(
     <SessionProvider>
       <Probe />
     </SessionProvider>,
   );
-  fireEvent.press(view.getByTestId("reset-scores"));
+  void fireEvent.press(screen.getByTestId("reset-scores"));
   await waitFor(() => {
-    expect(view.getByTestId("persist").props.children).toBe("none");
+    expect(testIdText("persist")).toBe("none");
   });
-  const setItem = AsyncStorage.setItem as unknown as jest.Mock;
+  const setItem = jest.mocked(AsyncStorage.setItem);
   setItem.mockRejectedValueOnce(new Error("denied"));
-  fireEvent.press(view.getByTestId("reset-scores"));
+  void fireEvent.press(screen.getByTestId("reset-scores"));
   await waitFor(() => {
-    expect(view.getByTestId("persist").props.children).toBe("reset:denied");
+    expect(testIdText("persist")).toBe("reset:denied");
   });
-  view.unmount();
 });
 
+function BrokenSessionConsumer(): ReactElement {
+  useSession();
+  return <Text>broken</Text>;
+}
+
 test("[REQ-UI-008] useSession throws outside provider", async () => {
-  function Broken(): ReactElement {
-    useSession();
-    return <Text>broken</Text>;
-  }
-  await expect(render(<Broken />)).rejects.toThrow(
+  await resetTestState();
+  await expect(render(<BrokenSessionConsumer />)).rejects.toThrow(
     /useSession requires SessionProvider/u,
   );
 });
 
 test("[REQ-SCR-001] SessionProvider awards scores on Summary", async () => {
+  await resetTestState();
   mockReduceSession.mockImplementation((state) => ({
     ...state,
     stage: "Summary",
     winningTeam: "Civilians",
     mrWhiteCorrectGuess: false,
   }));
-  const view = await render(
+  await render(
     <SessionProvider>
       <Probe />
     </SessionProvider>,
   );
-  fireEvent.press(view.getByTestId("start-valid"));
+  void fireEvent.press(screen.getByTestId("start-valid"));
   await waitFor(() => {
-    expect(view.getByTestId("stage").props.children).toBe("HandOffReveal");
+    expect(testIdText("stage")).toBe("HandOffReveal");
   });
-  fireEvent.press(view.getByTestId("confirm-handoff"));
+  void fireEvent.press(screen.getByTestId("confirm-handoff"));
   await waitFor(() => {
-    expect(view.getByTestId("stage").props.children).toBe("Summary");
+    expect(testIdText("stage")).toBe("Summary");
   });
   await waitFor(() => {
-    expect(view.queryAllByTestId(/^score-/u).length).toBeGreaterThan(0);
+    expect(screen.queryAllByTestId(/^score-/u).length).toBeGreaterThan(0);
   });
-  view.unmount();
 });
 
 
 test("[REQ-UI-008] dispatch is a no-op when session is null", async () => {
-  const view = await render(
+  await resetTestState();
+  await render(
     <SessionProvider>
       <Probe />
     </SessionProvider>,
   );
-  fireEvent.press(view.getByTestId("confirm-handoff"));
-  expect(view.getByTestId("stage").props.children).toBe("none");
-  view.unmount();
+  void fireEvent.press(screen.getByTestId("confirm-handoff"));
+  expect(testIdText("stage")).toBe("none");
 });

@@ -1,4 +1,4 @@
-import { expect } from "@playwright/test";
+import { expect, type Locator } from "@playwright/test";
 
 import { HomePage } from "./home.ts";
 
@@ -14,11 +14,71 @@ export class PlayPage extends HomePage {
 
   private tiedNames: string[] = [];
 
-  /**
-   * Fills the Setup screen fields.
-   * @param data - Setup field values as strings.
-   * @returns void
-   */
+  private async locatorVisible(
+    locator: Locator,
+  ): Promise<boolean> {
+    try {
+      return await locator.isVisible();
+    } catch {
+      return false;
+    }
+  }
+
+  private async castPreferring(preferred: string | null): Promise<void> {
+    if (preferred !== null) {
+      const preferredButton = this.page.getByRole("button", {
+        name: `Vote for ${preferred}`,
+      });
+      if (await this.locatorVisible(preferredButton)) {
+        await preferredButton.click();
+        return;
+      }
+    }
+    await this.page.getByRole("button", { name: /^Vote for /u }).first().click();
+  }
+
+  private async completeBallotsUntilElimination(
+    preferred: string | null,
+  ): Promise<void> {
+    for (;;) {
+      if (
+        await this.locatorVisible(this.page
+          .getByRole("heading", { name: "Eliminated" }))
+      ) {
+        return;
+      }
+      if (
+        await this.locatorVisible(this.page
+          .getByRole("heading", { name: "Pass the device" }))
+      ) {
+        await this.confirmHandOff();
+      }
+      const voteHeading = this.page.getByRole("heading", {
+        name: /^(Vote|Revote)$/u,
+      });
+      await expect(voteHeading).toBeVisible();
+      const voterLabel = this.page.getByLabel(/^Voter /u);
+      const voter =
+        (await voterLabel.getAttribute("aria-label") ?? "").replace(
+          /^Voter /u,
+          "",
+        );
+      expect(voter.length).toBeGreaterThan(0);
+      const buttons = this.page.getByRole("button", { name: /^Vote for /u });
+      const count = await buttons.count();
+      expect(count).toBeGreaterThan(0);
+      for (let index = 0; index < count; index += 1) {
+        const name =
+          (await buttons.nth(index).getAttribute("aria-label") ?? "").replace(
+            /^Vote for /u,
+            "",
+          );
+        expect(name).not.toBe(voter);
+      }
+      await this.castPreferring(preferred);
+    }
+  }
+
   public async fillSetup(data: {
     playerCount: string;
     names: string;
@@ -33,18 +93,10 @@ export class PlayPage extends HomePage {
     await this.page.getByLabel("Mr White count").fill(data.mrWhites);
   }
 
-  /**
-   * Clicks Start session on the Setup screen.
-   * @returns void
-   */
   public async clickStartSession(): Promise<void> {
     await this.page.getByRole("button", { name: "Start session" }).click();
   }
 
-  /**
-   * Confirms the current hand-off ready button.
-   * @returns void
-   */
   public async confirmHandOff(): Promise<void> {
     await expect(
       this.page.getByRole("heading", { name: "Pass the device" }),
@@ -54,18 +106,10 @@ export class PlayPage extends HomePage {
     await ready.click();
   }
 
-  /**
-   * Dismisses the private reveal screen.
-   * @returns void
-   */
   public async hideSecret(): Promise<void> {
     await this.page.getByRole("button", { name: "Hide secret" }).click();
   }
 
-  /**
-   * Walks every reveal hand-off, recording Mr. White and one seen word.
-   * @returns void
-   */
   public async completeRevealPhase(): Promise<void> {
     this.mrWhiteName = null;
     this.seenWord = null;
@@ -74,16 +118,16 @@ export class PlayPage extends HomePage {
         name: "Pass the device",
       });
       const clue = this.page.getByRole("heading", { name: /^Clue round /u });
-      if (await clue.isVisible().catch(() => false)) {
+      if (await this.locatorVisible(clue)) {
         return;
       }
       await expect(handOff).toBeVisible();
       const passLabel = this.page.getByLabel(/^Pass the device to /u);
       const passName =
-        (await passLabel.getAttribute("aria-label"))?.replace(
+        (await passLabel.getAttribute("aria-label") ?? "").replace(
           /^Pass the device to /u,
           "",
-        ) ?? "";
+        );
       await this.confirmHandOff();
       await expect(
         this.page.getByRole("heading", { name: "Your secret" }),
@@ -96,11 +140,11 @@ export class PlayPage extends HomePage {
       ).toHaveCount(0);
       const secretLabel = this.page.getByLabel(/^Your secret is /u);
       const secret =
-        (await secretLabel.getAttribute("aria-label"))?.replace(
+        (await secretLabel.getAttribute("aria-label") ?? "").replace(
           /^Your secret is /u,
           "",
-        ) ?? "";
-      if (secret === "You have no word") {
+        );
+      if (secret.localeCompare("You have no word") === 0) {
         this.mrWhiteName = passName;
       } else if (secret !== "No word" && this.seenWord === null) {
         this.seenWord = secret;
@@ -109,10 +153,6 @@ export class PlayPage extends HomePage {
     }
   }
 
-  /**
-   * Advances the clue round until the vote hand-off appears.
-   * @returns void
-   */
   public async advanceClueRoundToVote(): Promise<void> {
     await expect(
       this.page.getByRole("heading", { name: /^Clue round /u }),
@@ -120,10 +160,8 @@ export class PlayPage extends HomePage {
     await expect(this.page.getByLabel("Speaking order")).toBeVisible();
     await expect(this.page.getByLabel(/^Current speaker /u)).toBeVisible();
     while (
-      await this.page
-        .getByRole("heading", { name: /^Clue round /u })
-        .isVisible()
-        .catch(() => false)
+      await this.locatorVisible(this.page
+        .getByRole("heading", { name: /^Clue round /u }))
     ) {
       await this.page.getByRole("button", { name: "Next speaker" }).click();
     }
@@ -132,87 +170,10 @@ export class PlayPage extends HomePage {
     ).toBeVisible();
   }
 
-  /**
-   * Casts the current vote, preferring a target when it is legal.
-   * @param preferred - Preferred target name.
-   * @returns void
-   */
-  private async castPreferring(preferred: string | null): Promise<void> {
-    if (preferred !== null) {
-      const preferredButton = this.page.getByRole("button", {
-        name: `Vote for ${preferred}`,
-      });
-      if (await preferredButton.isVisible().catch(() => false)) {
-        await preferredButton.click();
-        return;
-      }
-    }
-    await this.page.getByRole("button", { name: /^Vote for /u }).first().click();
-  }
-
-  /**
-   * Completes one private vote or revote for every voter until elimination.
-   * @param preferred - Preferred elimination target when legal.
-   * @returns void
-   */
-  private async completeBallotsUntilElimination(
-    preferred: string | null,
-  ): Promise<void> {
-    for (;;) {
-      if (
-        await this.page
-          .getByRole("heading", { name: "Eliminated" })
-          .isVisible()
-          .catch(() => false)
-      ) {
-        return;
-      }
-      if (
-        await this.page
-          .getByRole("heading", { name: "Pass the device" })
-          .isVisible()
-          .catch(() => false)
-      ) {
-        await this.confirmHandOff();
-      }
-      const voteHeading = this.page.getByRole("heading", {
-        name: /^(Vote|Revote)$/u,
-      });
-      await expect(voteHeading).toBeVisible();
-      const voterLabel = this.page.getByLabel(/^Voter /u);
-      const voter =
-        (await voterLabel.getAttribute("aria-label"))?.replace(
-          /^Voter /u,
-          "",
-        ) ?? "";
-      expect(voter.length).toBeGreaterThan(0);
-      const buttons = this.page.getByRole("button", { name: /^Vote for /u });
-      const count = await buttons.count();
-      expect(count).toBeGreaterThan(0);
-      for (let index = 0; index < count; index += 1) {
-        const name =
-          (await buttons.nth(index).getAttribute("aria-label"))?.replace(
-            /^Vote for /u,
-            "",
-          ) ?? "";
-        expect(name).not.toBe(voter);
-      }
-      await this.castPreferring(preferred);
-    }
-  }
-
-  /**
-   * Votes until elimination, preferring the tracked Mr. White when known.
-   * @returns void
-   */
   public async voteOutTrackedMrWhite(): Promise<void> {
     await this.completeBallotsUntilElimination(this.mrWhiteName);
   }
 
-  /**
-   * Votes until elimination, preferring a non–Mr. White word holder.
-   * @returns void
-   */
   public async voteOutTrackedCivilian(): Promise<void> {
     const names = ["Ada", "Bea", "Cal", "Deb", "Eve", "Fay"];
     const preferred =
@@ -222,10 +183,6 @@ export class PlayPage extends HomePage {
     await this.completeBallotsUntilElimination(preferred);
   }
 
-  /**
-   * Forces a first-round two-way tie among four players, then finishes revote.
-   * @returns void
-   */
   public async voteForceTieThenRevote(): Promise<void> {
     const firstRoundVotes: Record<string, string> = {
       Ada: "Bea",
@@ -236,25 +193,19 @@ export class PlayPage extends HomePage {
     this.tiedNames = ["Ada", "Bea"];
     for (;;) {
       if (
-        await this.page
-          .getByRole("heading", { name: "Eliminated" })
-          .isVisible()
-          .catch(() => false)
+        await this.locatorVisible(this.page
+          .getByRole("heading", { name: "Eliminated" }))
       ) {
         return;
       }
       if (
-        await this.page
-          .getByRole("heading", { name: "Pass the device" })
-          .isVisible()
-          .catch(() => false)
+        await this.locatorVisible(this.page
+          .getByRole("heading", { name: "Pass the device" }))
       ) {
         await this.confirmHandOff();
       }
-      const isRevote = await this.page
-        .getByRole("heading", { name: "Revote" })
-        .isVisible()
-        .catch(() => false);
+      const isRevote = await this.locatorVisible(this.page
+        .getByRole("heading", { name: "Revote" }));
       if (!isRevote) {
         await expect(
           this.page.getByRole("heading", { name: "Vote" }),
@@ -262,19 +213,19 @@ export class PlayPage extends HomePage {
       }
       const voterLabel = this.page.getByLabel(/^Voter /u);
       const voter =
-        (await voterLabel.getAttribute("aria-label"))?.replace(
+        (await voterLabel.getAttribute("aria-label") ?? "").replace(
           /^Voter /u,
           "",
-        ) ?? "";
+        );
       const buttons = this.page.getByRole("button", { name: /^Vote for /u });
       const count = await buttons.count();
       const targets: string[] = [];
       for (let index = 0; index < count; index += 1) {
         const name =
-          (await buttons.nth(index).getAttribute("aria-label"))?.replace(
+          (await buttons.nth(index).getAttribute("aria-label") ?? "").replace(
             /^Vote for /u,
             "",
-          ) ?? "";
+          );
         targets.push(name);
         expect(name).not.toBe(voter);
       }
@@ -296,20 +247,12 @@ export class PlayPage extends HomePage {
     }
   }
 
-  /**
-   * Continues after the public elimination screen.
-   * @returns void
-   */
   public async continueAfterElimination(): Promise<void> {
     await this.page
       .getByRole("button", { name: "Continue after elimination" })
       .click();
   }
 
-  /**
-   * Asserts elimination shows a public role label.
-   * @returns void
-   */
   public async expectEliminationRole(): Promise<void> {
     await expect(
       this.page.getByRole("heading", { name: "Eliminated" }),
@@ -318,10 +261,6 @@ export class PlayPage extends HomePage {
     await expect(label).toBeVisible();
   }
 
-  /**
-   * Opens the Mr. White guess screen and asserts the civilian word is hidden.
-   * @returns void
-   */
   public async openGuessWithoutCivilianWord(): Promise<void> {
     await this.expectEliminationRole();
     const label = this.page.getByLabel(/ was (Civilian|Undercover|Mr\. White)$/u);
@@ -339,28 +278,15 @@ export class PlayPage extends HomePage {
     }
   }
 
-  /**
-   * Submits a Mr. White civilian-word guess.
-   * @param data - Guess text.
-   * @returns void
-   */
   public async submitGuess(data: { guess: string }): Promise<void> {
     await this.page.getByLabel("Civilian word guess").fill(data.guess);
     await this.page.getByRole("button", { name: "Submit guess" }).click();
   }
 
-  /**
-   * Clicks New setup from Summary or Scoreboard.
-   * @returns void
-   */
   public async clickNewSetup(): Promise<void> {
     await this.page.getByRole("button", { name: "New setup" }).click();
   }
 
-  /**
-   * Opens the scoreboard from Summary after scores have been written.
-   * @returns void
-   */
   public async clickSummaryScoreboard(): Promise<void> {
     await expect(
       this.page.getByRole("heading", { name: "Session summary" }),
@@ -372,107 +298,61 @@ export class PlayPage extends HomePage {
     await expect(this.page.getByLabel("No scores yet")).toHaveCount(0);
   }
 
-  /**
-   * Starts the reset confirmation on the scoreboard.
-   * @returns void
-   */
   public async clickResetScoreboard(): Promise<void> {
     await this.page.getByRole("button", { name: "Reset scoreboard" }).click();
   }
 
-  /**
-   * Confirms scoreboard reset.
-   * @returns void
-   */
   public async clickConfirmResetScoreboard(): Promise<void> {
     await this.page
       .getByRole("button", { name: "Confirm reset scoreboard" })
       .click();
   }
 
-  /**
-   * Cancels scoreboard reset.
-   * @returns void
-   */
   public async clickCancelResetScoreboard(): Promise<void> {
     await this.page
       .getByRole("button", { name: "Cancel reset scoreboard" })
       .click();
   }
 
-  /**
-   * Reloads the current document.
-   * @returns void
-   */
   public async reload(): Promise<void> {
     await this.page.reload();
   }
 
-  /**
-   * Stores the current scoreboard body text for later comparison.
-   * @returns void
-   */
   public async rememberScoreboard(): Promise<void> {
     await expect(
       this.page.getByRole("heading", { name: "Scoreboard" }),
     ).toBeVisible();
-    this.scoreSnapshot = (await this.page.locator("body").innerText()).trim();
+    const rememberedBody = await this.page.locator("body").innerText();
+    this.scoreSnapshot = rememberedBody.trim();
     expect(this.scoreSnapshot.includes("No scores yet")).toBe(false);
   }
 
-  /**
-   * Asserts the scoreboard body matches the remembered snapshot.
-   * @returns void
-   */
   public async expectScoreboardRemembered(): Promise<void> {
     await expect(
       this.page.getByRole("heading", { name: "Scoreboard" }),
     ).toBeVisible();
     expect(this.scoreSnapshot).not.toBeNull();
-    const current = (await this.page.locator("body").innerText()).trim();
+    const currentBody = await this.page.locator("body").innerText();
+    const current = currentBody.trim();
     expect(current).toBe(this.scoreSnapshot);
   }
 
-  /**
-   * Asserts mid-flow heading visibility.
-   * @param data - Heading accessible name.
-   * @returns void
-   */
   public async expectHeading(data: { name: string }): Promise<void> {
     await this.heading({ name: data.name });
   }
 
-  /**
-   * Asserts mid-flow alert text.
-   * @param data - Alert substring.
-   * @returns void
-   */
   public async expectAlert(data: { text: string }): Promise<void> {
     await this.alertContains({ text: data.text });
   }
 
-  /**
-   * Asserts mid-flow visible text.
-   * @param data - Substring.
-   * @returns void
-   */
   public async expectText(data: { text: string }): Promise<void> {
     await this.textVisible({ text: data.text });
   }
 
-  /**
-   * Asserts mid-flow text absence.
-   * @param data - Substring that must be absent.
-   * @returns void
-   */
   public async expectTextAbsent(data: { text: string }): Promise<void> {
     await this.textAbsent({ text: data.text });
   }
 
-  /**
-   * Asserts summary shows a winning team, roles list, and both words.
-   * @returns void
-   */
   public async expectSummaryComplete(): Promise<void> {
     await expect(
       this.page.getByRole("heading", { name: "Session summary" }),

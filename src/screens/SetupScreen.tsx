@@ -42,7 +42,7 @@ export function SetupScreen(): ReactElement {
         value={String(playerCount)}
         onChangeText={(value) => {
           const next = Number(value);
-          if (Number.isInteger(next)) {
+          if (Number.isSafeInteger(next)) {
             setPlayerCount(next);
           }
         }}
@@ -62,7 +62,7 @@ export function SetupScreen(): ReactElement {
         value={String(civilians)}
         onChangeText={(value) => {
           const next = Number(value);
-          if (Number.isInteger(next)) {
+          if (Number.isSafeInteger(next)) {
             setCivilians(next);
           }
         }}
@@ -75,7 +75,7 @@ export function SetupScreen(): ReactElement {
         value={String(undercovers)}
         onChangeText={(value) => {
           const next = Number(value);
-          if (Number.isInteger(next)) {
+          if (Number.isSafeInteger(next)) {
             setUndercovers(next);
           }
         }}
@@ -88,15 +88,15 @@ export function SetupScreen(): ReactElement {
         value={String(mrWhites)}
         onChangeText={(value) => {
           const next = Number(value);
-          if (Number.isInteger(next)) {
+          if (Number.isSafeInteger(next)) {
             setMrWhites(next);
           }
         }}
         style={styles.input}
       />
-      {validationError !== null ? (
+      {validationError === null ? null : (
         <Text accessibilityRole="alert">{validationError}</Text>
-      ) : null}
+      )}
       <Pressable
         accessibilityRole="button"
         accessibilityLabel="Start session"

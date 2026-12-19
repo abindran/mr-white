@@ -16,11 +16,7 @@ export function RevealScreen(): ReactElement {
   const holder = currentHolder(session);
   const player = session.players.find((entry) => entry.name === holder);
   const secret =
-    player === undefined
-      ? "No word"
-      : player.word === null
-        ? "You have no word"
-        : player.word;
+    player === undefined ? "No word" : (player.word ?? "You have no word");
   return (
     <View style={styles.container}>
       <Text accessibilityRole="header">Your secret</Text>

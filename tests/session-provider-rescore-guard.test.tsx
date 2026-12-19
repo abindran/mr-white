@@ -1,4 +1,7 @@
-import { fireEvent, render, waitFor } from "@testing-library/react-native";
+import { render, screen, fireEvent, waitFor } from "@testing-library/react-native";
+
+
+
 import type { ReactElement } from "react";
 import { Pressable, Text } from "react-native";
 
@@ -11,13 +14,44 @@ import {
   useSession,
 } from "../src/session/SessionProvider.tsx";
 
+
+function stageText(): string {
+  const node = screen.getByTestId("stage") as {
+    props: { children?: unknown };
+  };
+  const value = node.props.children;
+  if (typeof value === "string") {
+    return value;
+  }
+  if (typeof value === "number") {
+    return value.toString();
+  }
+  if (Array.isArray(value)) {
+    return value
+      .map((part) => {
+        if (typeof part === "string") {
+          return part;
+        }
+        if (typeof part === "number") {
+          return part.toString();
+        }
+        return "";
+      })
+      .join("");
+  }
+  return "";
+}
+
 const mockReduceSession = jest.fn(
-  (state: SessionState, _action: SessionAction): SessionState => state,
+  (state: SessionState, ..._args: [SessionAction]): SessionState => {
+  void _args;
+  return state;
+},
 );
 const mockWriteScoreboard = jest.fn();
 
 jest.mock("@react-native-async-storage/async-storage", () =>
-  require("@react-native-async-storage/async-storage/jest/async-storage-mock"),
+  jest.requireActual<typeof import("@react-native-async-storage/async-storage")>("@react-native-async-storage/async-storage/jest/async-storage-mock"),
 );
 
 jest.mock("expo-crypto", () => ({
@@ -28,9 +62,9 @@ jest.mock("expo-crypto", () => ({
 }));
 
 jest.mock("../src/engine/index.ts", () => {
-  const actual = jest.requireActual(
-    "../src/engine/index.ts",
-  ) as typeof import("../src/engine/index.ts");
+  const actual = jest.requireActual<typeof import("../src/engine/index.ts")>(
+    "../src/engine/index.ts"
+  );
   return {
     ...actual,
     reduceSession: (
@@ -41,15 +75,17 @@ jest.mock("../src/engine/index.ts", () => {
 });
 
 jest.mock("../src/persistence/scoreboard.ts", () => {
-  const actual = jest.requireActual(
-    "../src/persistence/scoreboard.ts",
-  ) as typeof import("../src/persistence/scoreboard.ts");
+  const actual = jest.requireActual<typeof import("../src/persistence/scoreboard.ts")>(
+    "../src/persistence/scoreboard.ts"
+  );
   return {
     ...actual,
     writeScoreboard: (
       ...args: Parameters<typeof actual.writeScoreboard>
     ): ReturnType<typeof actual.writeScoreboard> =>
-      mockWriteScoreboard(...args),
+      mockWriteScoreboard(...args) as ReturnType<
+        typeof actual.writeScoreboard
+      >,
   };
 });
 
@@ -92,42 +128,43 @@ function Probe(): ReactElement {
   );
 }
 
-beforeEach(async () => {
+async function resetTestState(): Promise<void> {
   await AsyncStorage.clear();
-  const actualEngine = jest.requireActual(
-    "../src/engine/index.ts",
-  ) as typeof import("../src/engine/index.ts");
-  const actualScores = jest.requireActual(
-    "../src/persistence/scoreboard.ts",
-  ) as typeof import("../src/persistence/scoreboard.ts");
+  const actualEngine = jest.requireActual<typeof import("../src/engine/index.ts")>(
+    "../src/engine/index.ts"
+  );
+  const actualScores = jest.requireActual<typeof import("../src/persistence/scoreboard.ts")>(
+    "../src/persistence/scoreboard.ts"
+  );
   mockReduceSession.mockReset();
   mockReduceSession.mockImplementation(actualEngine.reduceSession);
   mockWriteScoreboard.mockReset();
   mockWriteScoreboard.mockImplementation(actualScores.writeScoreboard);
-});
+}
 
 test("[REQ-SCR-001] SessionProvider awards Summary scores only once per key", async () => {
+  await resetTestState();
   mockReduceSession.mockImplementation((state) => ({
     ...state,
     stage: "Summary",
     winningTeam: "Civilians",
     mrWhiteCorrectGuess: false,
   }));
-  const view = await render(
+  await render(
     <SessionProvider>
       <Probe />
     </SessionProvider>,
   );
-  fireEvent.press(view.getByTestId("start"));
+  void fireEvent.press(screen.getByTestId("start"));
   await waitFor(() => {
-    expect(view.getByTestId("stage").props.children).toBe("HandOffReveal");
+    expect(stageText()).toBe("HandOffReveal");
   });
-  fireEvent.press(view.getByTestId("to-summary"));
+  void fireEvent.press(screen.getByTestId("to-summary"));
   await waitFor(() => {
-    expect(view.getByTestId("stage").props.children).toBe("Summary");
+    expect(stageText()).toBe("Summary");
   });
   await waitFor(() => {
-    expect(mockWriteScoreboard.mock.calls.length).toBe(1);
+    expect(mockWriteScoreboard).toHaveBeenCalledTimes(1);
   });
   mockReduceSession.mockImplementation((state) => ({
     ...state,
@@ -135,10 +172,9 @@ test("[REQ-SCR-001] SessionProvider awards Summary scores only once per key", as
     winningTeam: "Civilians",
     mrWhiteCorrectGuess: false,
   }));
-  fireEvent.press(view.getByTestId("noop-dispatch"));
+  void fireEvent.press(screen.getByTestId("noop-dispatch"));
   await waitFor(() => {
-    expect(view.getByTestId("stage").props.children).toBe("Summary");
-    expect(mockWriteScoreboard.mock.calls.length).toBe(1);
+    expect(stageText()).toBe("Summary");
+    expect(mockWriteScoreboard).toHaveBeenCalledTimes(1);
   });
-  view.unmount();
 });

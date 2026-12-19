@@ -1,4 +1,4 @@
-import { render } from "@testing-library/react-native";
+import { render, screen } from "@testing-library/react-native";
 
 import type { SessionState } from "../src/engine/types.ts";
 import { RevealScreen } from "../src/screens/RevealScreen.tsx";
@@ -29,7 +29,6 @@ jest.mock("../src/session/SessionProvider.tsx", () => ({
 }));
 
 test("[REQ-UI-003] Reveal shows No word when holder is missing", async () => {
-  const view = await render(<RevealScreen />);
-  expect(view.getByText("No word")).toBeTruthy();
-  view.unmount();
+  await render(<RevealScreen />);
+  expect(screen.getByText("No word")).toBeTruthy();
 });

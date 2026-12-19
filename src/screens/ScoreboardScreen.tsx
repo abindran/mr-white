@@ -19,10 +19,11 @@ export function ScoreboardScreen(): ReactElement {
   const [resetFailed, setResetFailed] = useState(false);
 
   const onReset = (): void => {
-    void confirmResetScoreboard().then((ok) => {
+    void (async (): Promise<void> => {
+      const ok = await confirmResetScoreboard();
       setConfirming(false);
       setResetFailed(!ok);
-    });
+    })();
   };
 
   return (
@@ -40,17 +41,16 @@ export function ScoreboardScreen(): ReactElement {
           </Text>
         ))
       )}
-      {resetFailed ||
-      (persistenceError !== null && persistenceError.startsWith("reset:")) ? (
+      {resetFailed || persistenceError?.startsWith("reset:") ? (
         <Text accessibilityRole="alert">Reset failed. Scores unchanged.</Text>
       ) : null}
-      {!resetFailed &&
-      persistenceError !== null &&
-      !persistenceError.startsWith("reset:") ? (
+      {resetFailed ||
+      persistenceError == null ||
+      persistenceError.startsWith("reset:") ? null : (
         <Text accessibilityRole="alert">
           Could not save on this device. Scores shown may be in memory only.
         </Text>
-      ) : null}
+      )}
       {confirming ? (
         <View style={styles.row}>
           <Pressable

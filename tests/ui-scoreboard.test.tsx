@@ -1,10 +1,10 @@
-import { fireEvent, render, waitFor } from "@testing-library/react-native";
+import { render, screen, fireEvent, waitFor } from "@testing-library/react-native";
 
 import { ScoreboardScreen } from "../src/screens/ScoreboardScreen.tsx";
 
 const mockGoLanding = jest.fn();
 const mockGoSetup = jest.fn();
-const mockConfirmReset = jest.fn(async () => true);
+const mockConfirmReset = jest.fn((): Promise<boolean> => Promise.resolve(true));
 
 jest.mock("../src/session/SessionProvider.tsx", () => ({
   useSession: (): {
@@ -26,23 +26,22 @@ jest.mock("../src/session/SessionProvider.tsx", () => ({
 }));
 
 test("[REQ-SCR-002] Scoreboard lists rows reset and navigation", async () => {
-  const view = await render(<ScoreboardScreen />);
-  expect(view.getByText("Ada: 2")).toBeTruthy();
-  fireEvent.press(view.getByRole("button", { name: "Reset scoreboard" }));
+  await render(<ScoreboardScreen />);
+  expect(screen.getByText("Ada: 2")).toBeTruthy();
+  void fireEvent.press(screen.getByRole("button", { name: "Reset scoreboard" }));
   await waitFor(() => {
     expect(
-      view.getByRole("button", { name: "Confirm reset scoreboard" }),
+      screen.getByRole("button", { name: "Confirm reset scoreboard" }),
     ).toBeTruthy();
   });
-  fireEvent.press(
-    view.getByRole("button", { name: "Confirm reset scoreboard" }),
+  void fireEvent.press(
+    screen.getByRole("button", { name: "Confirm reset scoreboard" }),
   );
   await waitFor(() => {
-    expect(mockConfirmReset).toHaveBeenCalled();
+    expect(mockConfirmReset).toHaveBeenCalledWith();
   });
-  fireEvent.press(view.getByRole("button", { name: "Back to home" }));
-  expect(mockGoLanding).toHaveBeenCalled();
-  fireEvent.press(view.getByRole("button", { name: "New setup" }));
-  expect(mockGoSetup).toHaveBeenCalled();
-  view.unmount();
+  void fireEvent.press(screen.getByRole("button", { name: "Back to home" }));
+  expect(mockGoLanding).toHaveBeenCalledWith(expect.anything());
+  void fireEvent.press(screen.getByRole("button", { name: "New setup" }));
+  expect(mockGoSetup).toHaveBeenCalledWith(expect.anything());
 });

@@ -7,7 +7,7 @@ import { StyleSheet, Text, View } from "react-native";
  * @returns Banner element or null.
  */
 export function PersistenceErrorBanner(props: {
-  message: string | null;
+  readonly message: string | null;
 }): ReactElement | null {
   if (props.message === null) {
     return null;

@@ -1,12 +1,12 @@
-import { render } from "@testing-library/react-native";
+import { render, screen } from "@testing-library/react-native";
 
 import type { SessionState } from "../src/engine/types.ts";
 import { VoteScreen } from "../src/screens/VoteScreen.tsx";
 
 jest.mock("../src/engine/index.ts", () => {
-  const actual = jest.requireActual(
-    "../src/engine/index.ts",
-  ) as typeof import("../src/engine/index.ts");
+  const actual = jest.requireActual<typeof import("../src/engine/index.ts")>(
+    "../src/engine/index.ts"
+  );
   return {
     ...actual,
     currentHolder: (): string | null => null,
@@ -40,7 +40,6 @@ jest.mock("../src/session/SessionProvider.tsx", () => ({
 }));
 
 test("[REQ-UI-005] Vote falls back to empty voter label", async () => {
-  const view = await render(<VoteScreen />);
-  expect(view.getByLabelText("Voter ")).toBeTruthy();
-  view.unmount();
+  await render(<VoteScreen />);
+  expect(screen.getByLabelText("Voter ")).toBeTruthy();
 });

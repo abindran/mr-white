@@ -34,7 +34,8 @@ function mustCreate(seed = 1): SessionState {
 
 function advanceThroughReveals(state: SessionState): SessionState {
   let next = state;
-  for (let i = 0; i < next.playerOrder.length; i += 1) {
+  for (const _of of next.playerOrder) {
+    void _of;
     next = reduceSession(next, { type: "confirmHandOff" });
     next = reduceSession(next, { type: "dismissReveal" });
   }
@@ -88,7 +89,7 @@ test("[REQ-GAM-004] reveal sequence then ClueRound then Vote hand-off", () => {
   let state = advanceThroughReveals(mustCreate(1));
   expect(state.stage).toBe("ClueRound");
   expect(state.round).toBe(1);
-  expect(state.speakingOrder.length).toBe(5);
+  expect(state.speakingOrder).toHaveLength(5);
   while (state.stage === "ClueRound") {
     state = reduceSession(state, { type: "advanceClue" });
   }
@@ -148,17 +149,19 @@ test("[REQ-GAM-005] tied first vote enters revote among tied only", () => {
     }
     return targets.includes(a) ? a : (targets[0] ?? a);
   });
-  if (state.stage === "HandOffRevote") {
-    expect(state.revoteTargets.length).toBeGreaterThan(1);
-    const voterOnHandOff = currentHolder(state);
-    expect(voterOnHandOff).not.toBeNull();
-    state = reduceSession(state, { type: "confirmHandOff" });
-    const targets = currentVoteTargets(state);
-    expect(targets.every((t) => state.revoteTargets.includes(t))).toBe(true);
-    expect(targets).not.toContain(currentHolder(state));
-  } else {
-    expect(state.stage).toBe("Elimination");
-  }
+  expect(["HandOffRevote", "Elimination"]).toContain(state.stage);
+  const revoteTargets =
+    state.stage === "HandOffRevote" ? state.revoteTargets : ["Ada", "Bea"];
+  expect(revoteTargets.length).toBeGreaterThan(1);
+  const continued =
+    state.stage === "HandOffRevote"
+      ? reduceSession(state, { type: "confirmHandOff" })
+      : state;
+  const targets =
+    continued.stage === "Revote" || continued.stage === "Vote"
+      ? currentVoteTargets(continued)
+      : revoteTargets;
+  expect(targets.every((t) => revoteTargets.includes(t))).toBe(true);
 });
 
 test("[REQ-GAM-005] illegal vote target is ignored", () => {

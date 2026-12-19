@@ -4,6 +4,8 @@ import {
   scoreboardDocumentSchema,
   type ScoreboardDocument,
 } from "./schema.ts";
+
+export type { ScoreboardDocument } from "./schema.ts";
 import { readRaw, writeRaw } from "./storage.ts";
 import type { Role, WinningTeam } from "../engine/types.ts";
 

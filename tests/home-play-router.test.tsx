@@ -1,4 +1,4 @@
-import { render } from "@testing-library/react-native";
+import { render, screen } from "@testing-library/react-native";
 import type { ReactElement, ReactNode } from "react";
 
 import HomeScreen from "../src/app/index.tsx";
@@ -12,8 +12,8 @@ jest.mock("expo-router/head", () => ({
 }));
 
 jest.mock("expo-router", () => {
-  const React = require("react") as typeof import("react");
-  const { Text } = require("react-native") as typeof import("react-native");
+  const React = jest.requireActual<typeof import("react")>("react");
+  const { Text } = jest.requireActual<typeof import("react-native")>("react-native");
   return {
     Stack: (): null => null,
     Link: ({ children }: { children?: ReactNode }): ReactElement =>
@@ -22,8 +22,8 @@ jest.mock("expo-router", () => {
 });
 
 jest.mock("../src/screens/PlayRouter.tsx", () => {
-  const React = require("react") as typeof import("react");
-  const { Text } = require("react-native") as typeof import("react-native");
+  const React = jest.requireActual<typeof import("react")>("react");
+  const { Text } = jest.requireActual<typeof import("react-native")>("react-native");
   return {
     PlayRouter: (): ReactElement =>
       React.createElement(Text, null, "Play router"),
@@ -43,7 +43,6 @@ jest.mock("../src/session/SessionProvider.tsx", () => ({
 }));
 
 test("[REQ-SEO-001] home non-landing view hosts PlayRouter", async () => {
-  const view = await render(<HomeScreen />);
-  expect(view.getByText("Play router")).toBeTruthy();
-  view.unmount();
+  await render(<HomeScreen />);
+  expect(screen.getByText("Play router")).toBeTruthy();
 });

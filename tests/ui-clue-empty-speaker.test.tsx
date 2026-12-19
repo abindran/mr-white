@@ -1,4 +1,4 @@
-import { fireEvent, render } from "@testing-library/react-native";
+import { render, screen, fireEvent } from "@testing-library/react-native";
 
 import type { SessionState } from "../src/engine/types.ts";
 import { ClueRoundScreen } from "../src/screens/ClueRoundScreen.tsx";
@@ -31,9 +31,8 @@ jest.mock("../src/session/SessionProvider.tsx", () => ({
 }));
 
 test("[REQ-UI-004] ClueRound empty speaker still advances", async () => {
-  const view = await render(<ClueRoundScreen />);
-  expect(view.getByLabelText("Current speaker ")).toBeTruthy();
-  fireEvent.press(view.getByRole("button", { name: "Next speaker" }));
+  await render(<ClueRoundScreen />);
+  expect(screen.getByLabelText("Current speaker ")).toBeTruthy();
+  void fireEvent.press(screen.getByRole("button", { name: "Next speaker" }));
   expect(mockDispatch).toHaveBeenCalledWith({ type: "advanceClue" });
-  view.unmount();
 });

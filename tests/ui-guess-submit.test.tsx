@@ -1,4 +1,4 @@
-import { fireEvent, render } from "@testing-library/react-native";
+import { render, screen, fireEvent } from "@testing-library/react-native";
 
 import type { SessionState } from "../src/engine/types.ts";
 import { GuessScreen } from "../src/screens/GuessScreen.tsx";
@@ -35,11 +35,10 @@ jest.mock("../src/session/SessionProvider.tsx", () => ({
 }));
 
 test("[REQ-UI-006] Guess submit dispatches guess action", async () => {
-  const view = await render(<GuessScreen />);
-  fireEvent.press(view.getByRole("button", { name: "Submit guess" }));
+  await render(<GuessScreen />);
+  void fireEvent.press(screen.getByRole("button", { name: "Submit guess" }));
   expect(mockDispatch).toHaveBeenCalledWith({
     type: "submitGuess",
     guess: "",
   });
-  view.unmount();
 });

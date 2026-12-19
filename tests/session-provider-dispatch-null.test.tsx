@@ -1,4 +1,7 @@
-import { fireEvent, render, waitFor } from "@testing-library/react-native";
+import { render, screen, fireEvent, waitFor } from "@testing-library/react-native";
+
+
+
 import type { ReactElement } from "react";
 import { Pressable, Text } from "react-native";
 
@@ -9,8 +12,36 @@ import {
   useSession,
 } from "../src/session/SessionProvider.tsx";
 
+
+function stageText(): string {
+  const node = screen.getByTestId("stage") as {
+    props: { children?: unknown };
+  };
+  const value = node.props.children;
+  if (typeof value === "string") {
+    return value;
+  }
+  if (typeof value === "number") {
+    return value.toString();
+  }
+  if (Array.isArray(value)) {
+    return value
+      .map((part) => {
+        if (typeof part === "string") {
+          return part;
+        }
+        if (typeof part === "number") {
+          return part.toString();
+        }
+        return "";
+      })
+      .join("");
+  }
+  return "";
+}
+
 jest.mock("@react-native-async-storage/async-storage", () =>
-  require("@react-native-async-storage/async-storage/jest/async-storage-mock"),
+  jest.requireActual<typeof import("@react-native-async-storage/async-storage")>("@react-native-async-storage/async-storage/jest/async-storage-mock"),
 );
 
 jest.mock("expo-crypto", () => ({
@@ -37,24 +68,24 @@ function Probe(): ReactElement {
   );
 }
 
-beforeEach(async () => {
+async function resetTestState(): Promise<void> {
   await AsyncStorage.clear();
-});
+}
 
 test("[REQ-UI-008] dispatch with null session returns current unchanged", async () => {
-  const view = await render(
+  await resetTestState();
+  await render(
     <SessionProvider>
       <Probe />
     </SessionProvider>,
   );
-  expect(view.getByTestId("stage").props.children).toBe("none");
-  fireEvent.press(view.getByTestId("dispatch-null"));
+  expect(stageText()).toBe("none");
+  void fireEvent.press(screen.getByTestId("dispatch-null"));
   await waitFor(() => {
-    expect(view.getByTestId("stage").props.children).toBe("none");
+    expect(stageText()).toBe("none");
   });
-  fireEvent.press(view.getByTestId("dispatch-null"));
+  void fireEvent.press(screen.getByTestId("dispatch-null"));
   await waitFor(() => {
-    expect(view.getByTestId("stage").props.children).toBe("none");
+    expect(stageText()).toBe("none");
   });
-  view.unmount();
 });

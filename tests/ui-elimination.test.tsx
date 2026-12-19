@@ -1,4 +1,4 @@
-import { fireEvent, render } from "@testing-library/react-native";
+import { render, screen, fireEvent } from "@testing-library/react-native";
 
 import type { SessionState } from "../src/engine/types.ts";
 import { EliminationScreen } from "../src/screens/EliminationScreen.tsx";
@@ -35,11 +35,10 @@ jest.mock("../src/session/SessionProvider.tsx", () => ({
 }));
 
 test("[REQ-UI-006] Elimination shows public role label", async () => {
-  const view = await render(<EliminationScreen />);
-  expect(view.getByText("Bea was Undercover")).toBeTruthy();
-  fireEvent.press(
-    view.getByRole("button", { name: "Continue after elimination" }),
+  await render(<EliminationScreen />);
+  expect(screen.getByText("Bea was Undercover")).toBeTruthy();
+  void fireEvent.press(
+    screen.getByRole("button", { name: "Continue after elimination" }),
   );
   expect(mockDispatch).toHaveBeenCalledWith({ type: "continueElimination" });
-  view.unmount();
 });

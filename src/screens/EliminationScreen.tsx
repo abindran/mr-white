@@ -10,7 +10,7 @@ import { useSession } from "../session/SessionProvider.tsx";
  */
 export function EliminationScreen(): ReactElement {
   const { session, dispatch } = useSession();
-  if (session === null || session.eliminatedName === null || session.eliminatedRole === null) {
+  if (session?.eliminatedName == null || session.eliminatedRole == null) {
     return <View />;
   }
   const roleLabel = roleDisplayLabel(session.eliminatedRole);

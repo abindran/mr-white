@@ -1,18 +1,17 @@
-import { fireEvent, render } from "@testing-library/react-native";
+import { render, screen, fireEvent } from "@testing-library/react-native";
 
 import { SetupScreen } from "../src/screens/SetupScreen.tsx";
 
 jest.mock("../src/session/SessionProvider.tsx", () => ({
   useSession: () => ({
-    startSetup: jest.fn(async () => undefined),
+    startSetup: jest.fn((): Promise<void> => Promise.resolve()),
     validationError: null,
     goLanding: jest.fn(),
   }),
 }));
 
 test("[REQ-UI-001] Setup accepts integer player count", async () => {
-  const view = await render(<SetupScreen />);
-  fireEvent.changeText(view.getByLabelText("Player count"), "5");
-  expect(view.getByLabelText("Player count")).toBeTruthy();
-  view.unmount();
+  await render(<SetupScreen />);
+  void fireEvent.changeText(screen.getByLabelText("Player count"), "5");
+  expect(screen.getByLabelText("Player count")).toBeTruthy();
 });

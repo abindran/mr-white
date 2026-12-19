@@ -1,4 +1,4 @@
-import { fireEvent, render } from "@testing-library/react-native";
+import { render, screen, fireEvent } from "@testing-library/react-native";
 
 import type { SessionState } from "../src/engine/types.ts";
 import { RevealScreen } from "../src/screens/RevealScreen.tsx";
@@ -34,8 +34,7 @@ jest.mock("../src/session/SessionProvider.tsx", () => ({
 }));
 
 test("[REQ-UI-003] Reveal dismiss dispatches hide secret", async () => {
-  const view = await render(<RevealScreen />);
-  fireEvent.press(view.getByRole("button", { name: "Hide secret" }));
+  await render(<RevealScreen />);
+  void fireEvent.press(screen.getByRole("button", { name: "Hide secret" }));
   expect(mockDispatch).toHaveBeenCalledWith({ type: "dismissReveal" });
-  view.unmount();
 });

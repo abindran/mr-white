@@ -1,4 +1,4 @@
-import { render } from "@testing-library/react-native";
+import { render, screen } from "@testing-library/react-native";
 
 import type { SessionState } from "../src/engine/types.ts";
 import { RevealScreen } from "../src/screens/RevealScreen.tsx";
@@ -33,10 +33,9 @@ jest.mock("../src/session/SessionProvider.tsx", () => ({
 }));
 
 test("[REQ-UI-003] Reveal shows undercover word without role labels", async () => {
-  const view = await render(<RevealScreen />);
-  expect(view.getByText("Moon")).toBeTruthy();
-  expect(view.queryByText("Sun")).toBeNull();
-  expect(view.queryByText(/^Undercover$/u)).toBeNull();
-  expect(view.queryByText(/^Civilian$/u)).toBeNull();
-  view.unmount();
+  await render(<RevealScreen />);
+  expect(screen.getByText("Moon")).toBeTruthy();
+  expect(screen.queryByText("Sun")).toBeNull();
+  expect(screen.queryByText(/^Undercover$/u)).toBeNull();
+  expect(screen.queryByText(/^Civilian$/u)).toBeNull();
 });

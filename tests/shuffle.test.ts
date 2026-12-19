@@ -1,7 +1,8 @@
 import { fisherYatesShuffle, pickIndex } from "../src/engine/index.ts";
 
+const emptyNext = (): number => 0;
+
 test("[REQ-GAM-001] fisherYatesShuffle leaves length-0 and length-1 arrays unchanged", () => {
-  const emptyNext = (): number => 0;
   expect(fisherYatesShuffle([], emptyNext)).toEqual([]);
   expect(fisherYatesShuffle(["only"], emptyNext)).toEqual(["only"]);
 });

@@ -4,15 +4,16 @@ jest.mock("expo-crypto", () => ({
   getRandomValues: jest.fn((values: Uint32Array) => values),
 }));
 
+function MockedUint32Array(): { 0: undefined; length: number } {
+  return { 0: undefined, length: 1 };
+}
+
 test("[REQ-UI-001] readSessionSeed throws when buffer slot missing", () => {
-  const Original = globalThis.Uint32Array;
-  // @ts-expect-error test double
-  globalThis.Uint32Array = function Mocked() {
-    return { 0: undefined, length: 1 };
-  };
+  const Original = Uint32Array;
+  Reflect.set(globalThis, "Uint32Array", MockedUint32Array);
   try {
     expect(() => readSessionSeed()).toThrow("entropy read failed");
   } finally {
-    globalThis.Uint32Array = Original;
+    Reflect.set(globalThis, "Uint32Array", Original);
   }
 });

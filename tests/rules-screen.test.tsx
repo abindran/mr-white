@@ -1,4 +1,4 @@
-import { render } from "@testing-library/react-native";
+import { render, screen } from "@testing-library/react-native";
 import type { ReactElement, ReactNode } from "react";
 
 import RulesScreen from "../src/app/rules/index.tsx";
@@ -12,8 +12,8 @@ jest.mock("expo-router/head", () => ({
 }));
 
 jest.mock("expo-router", () => {
-  const React = require("react") as typeof import("react");
-  const { Text } = require("react-native") as typeof import("react-native");
+  const React = jest.requireActual<typeof import("react")>("react");
+  const { Text } = jest.requireActual<typeof import("react-native")>("react-native");
   return {
     Link: ({ children }: { children?: ReactNode }): ReactElement =>
       React.createElement(Text, null, children),
@@ -21,10 +21,9 @@ jest.mock("expo-router", () => {
 });
 
 test("[REQ-SEO-002] rules screen renders how-to-play content", async () => {
-  const view = await render(<RulesScreen />);
-  expect(view.getByRole("header", { name: "How to play" })).toBeTruthy();
-  expect(view.getByText(/Civilians share one civilian word/u)).toBeTruthy();
-  expect(view.getByText(/Mr\. White has no word/u)).toBeTruthy();
-  expect(view.getByText(/Win conditions/u)).toBeTruthy();
-  view.unmount();
+  await render(<RulesScreen />);
+  expect(screen.getByRole("header", { name: "How to play" })).toBeTruthy();
+  expect(screen.getByText(/Civilians share one civilian word/u)).toBeTruthy();
+  expect(screen.getByText(/Mr\. White has no word/u)).toBeTruthy();
+  expect(screen.getByText(/Win conditions/u)).toBeTruthy();
 });

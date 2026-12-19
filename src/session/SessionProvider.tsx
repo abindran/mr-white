@@ -1,7 +1,7 @@
 import {
   createContext,
+  use,
   useCallback,
-  useContext,
   useEffect,
   useMemo,
   useRef,
@@ -62,7 +62,7 @@ const SessionContext = createContext<SessionContextValue | null>(null);
  * @returns Provider element.
  */
 export function SessionProvider(props: {
-  children: ReactNode;
+  readonly children: ReactNode;
 }): ReactElement {
   const [view, setView] = useState<AppView>("landing");
   const [session, setSession] = useState<SessionState | null>(null);
@@ -80,20 +80,30 @@ export function SessionProvider(props: {
   const scoreboardRef = useRef(scoreboard);
   const dirtyScoresRef = useRef(dirtyScores);
   const writePendingRef = useRef(writePending);
-  scoreboardRef.current = scoreboard;
-  dirtyScoresRef.current = dirtyScores;
-  writePendingRef.current = writePending;
+
+  useEffect(() => {
+    scoreboardRef.current = scoreboard;
+  }, [scoreboard]);
+
+  useEffect(() => {
+    dirtyScoresRef.current = dirtyScores;
+  }, [dirtyScores]);
+
+  useEffect(() => {
+    writePendingRef.current = writePending;
+  }, [writePending]);
 
   useEffect(() => {
     let cancelled = false;
-    void readScoreboard().then((document) => {
+    void (async (): Promise<void> => {
+      const document = await readScoreboard();
       if (cancelled) {
         return;
       }
       setScoreboard(document);
       setScoreboardReady(true);
       setDirtyScores(false);
-    });
+    })();
     return () => {
       cancelled = true;
     };
@@ -118,14 +128,15 @@ export function SessionProvider(props: {
       setView("scoreboard");
       return;
     }
-    void readScoreboard().then((document) => {
+    void (async (): Promise<void> => {
+      const document = await readScoreboard();
       if (dirtyScoresRef.current || writePendingRef.current) {
         setView("scoreboard");
         return;
       }
       setScoreboard(document);
       setView("scoreboard");
-    });
+    })();
   }, [dirtyScores, writePending]);
 
   const persistScores = useCallback(
@@ -156,15 +167,13 @@ export function SessionProvider(props: {
   }, []);
 
   useEffect(() => {
-    if (
-      !scoreboardReady ||
-      session === null ||
-      session.stage !== "Summary" ||
-      session.winningTeam === null
-    ) {
+    if (session?.stage !== "Summary" || session.winningTeam === null) {
       return;
     }
-    const key = `${session.seed}:${session.winningTeam}:${session.players.map((player) => player.name).join(",")}`;
+    if (!scoreboardReady) {
+      return;
+    }
+    const key = `${String(session.seed)}:${session.winningTeam}:${session.players.map((player) => player.name).join(",")}`;
     if (scoredKeyRef.current === key) {
       return;
     }
@@ -265,11 +274,7 @@ export function SessionProvider(props: {
     ],
   );
 
-  return (
-    <SessionContext.Provider value={value}>
-      {props.children}
-    </SessionContext.Provider>
-  );
+  return <SessionContext value={value}>{props.children}</SessionContext>;
 }
 
 /**
@@ -277,7 +282,7 @@ export function SessionProvider(props: {
  * @returns Session context value.
  */
 export function useSession(): SessionContextValue {
-  const value = useContext(SessionContext);
+  const value = use(SessionContext);
   if (value === null) {
     throw new Error("useSession requires SessionProvider");
   }

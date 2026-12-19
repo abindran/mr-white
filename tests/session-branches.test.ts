@@ -34,9 +34,72 @@ function mustCreate(seed = 11): SessionState {
 
 function throughReveals(state: SessionState): SessionState {
   let next = state;
-  for (let i = 0; i < next.playerOrder.length; i += 1) {
+  for (const _of of next.playerOrder) {
+    void _of;
     next = reduceSession(next, { type: "confirmHandOff" });
     next = reduceSession(next, { type: "dismissReveal" });
+  }
+  return next;
+}
+
+function requireName(value: string | undefined): string {
+  expect(value).toBeDefined();
+  if (value === undefined) {
+    throw new Error("missing name");
+  }
+  return value;
+}
+
+function requireHolder(state: SessionState): string {
+  const voter = currentHolder(state);
+  expect(voter).not.toBeNull();
+  if (voter === null) {
+    throw new Error("missing holder");
+  }
+  return voter;
+}
+
+function castAlternatingVotes(
+  state: SessionState,
+  a: string,
+  b: string,
+): SessionState {
+  let next = state;
+  while (next.stage === "HandOffVote" || next.stage === "Vote") {
+    if (next.stage === "HandOffVote") {
+      next = reduceSession(next, { type: "confirmHandOff" });
+    }
+    const voter = requireHolder(next);
+    const targets = currentVoteTargets(next);
+    const fallback = requireName(targets[0]);
+    const target =
+      voter === a ? b : voter === b || targets.includes(a) ? a : fallback;
+    next = reduceSession(next, { type: "castVote", target });
+  }
+  return next;
+}
+
+function castRevoteAlternating(
+  state: SessionState,
+  a: string,
+  b: string,
+): SessionState {
+  let next = state;
+  while (next.stage === "HandOffRevote" || next.stage === "Revote") {
+    if (next.stage === "HandOffRevote") {
+      next = reduceSession(next, { type: "confirmHandOff" });
+    }
+    const voter = requireHolder(next);
+    const targets = currentVoteTargets(next);
+    const fallback = requireName(targets[0]);
+    const target = targets.find((t) => t !== voter) ?? fallback;
+    const pick =
+      voter === a && targets.includes(b)
+        ? b
+        : voter === b && targets.includes(a)
+          ? a
+          : target;
+    next = reduceSession(next, { type: "castVote", target: pick });
   }
   return next;
 }
@@ -67,37 +130,14 @@ test("[REQ-GAM-005] revote that remains tied uses tie-break", () => {
     state = reduceSession(state, { type: "advanceClue" });
   }
   const alive = state.players.filter((p) => p.alive).map((p) => p.name);
-  const a = alive[0]!;
-  const b = alive[1]!;
-  while (state.stage === "HandOffVote" || state.stage === "Vote") {
-    if (state.stage === "HandOffVote") {
-      state = reduceSession(state, { type: "confirmHandOff" });
-    }
-    const voter = currentHolder(state)!;
-    const targets = currentVoteTargets(state);
-    const target =
-      voter === a ? b : voter === b ? a : targets.includes(a) ? a : targets[0]!;
-    state = reduceSession(state, { type: "castVote", target });
-  }
+  const a = requireName(alive[0]);
+  const b = requireName(alive[1]);
+  state = castAlternatingVotes(state, a, b);
+  expect(["HandOffRevote", "Elimination"]).toContain(state.stage);
   if (state.stage === "HandOffRevote") {
-    while (state.stage === "HandOffRevote" || state.stage === "Revote") {
-      if (state.stage === "HandOffRevote") {
-        state = reduceSession(state, { type: "confirmHandOff" });
-      }
-      const voter = currentHolder(state)!;
-      const targets = currentVoteTargets(state);
-      const target =
-        targets.find((t) => t !== voter) ?? targets[0]!;
-      const pick =
-        voter === a && targets.includes(b)
-          ? b
-          : voter === b && targets.includes(a)
-            ? a
-            : target;
-      state = reduceSession(state, { type: "castVote", target: pick });
-    }
+    state = castRevoteAlternating(state, a, b);
   }
-  expect(["Elimination", "HandOffRevote", "Revote", "Summary"]).toContain(
+  expect(["Elimination", "Summary", "HandOffRevote", "Revote"]).toContain(
     state.stage,
   );
 });
@@ -127,7 +167,11 @@ test("[REQ-GAM-004] castVote with null holder is ignored", () => {
 
 test("[REQ-GAM-007] afterWinCheck enters Summary when evaluateWin returns", () => {
   let state = mustCreate(1);
-  const undercover = state.players.find((p) => p.role === "Undercover")!;
+  const undercover = state.players.find((p) => p.role === "Undercover");
+  expect(undercover).toBeDefined();
+  if (undercover === undefined) {
+    throw new Error("missing undercover");
+  }
   state = {
     ...state,
     stage: "Elimination",

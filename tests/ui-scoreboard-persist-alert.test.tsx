@@ -1,4 +1,4 @@
-import { render } from "@testing-library/react-native";
+import { render, screen } from "@testing-library/react-native";
 
 import { ScoreboardScreen } from "../src/screens/ScoreboardScreen.tsx";
 
@@ -13,18 +13,17 @@ jest.mock("../src/session/SessionProvider.tsx", () => ({
     scoreRows: [{ name: "Ada", score: 2 }],
     goLanding: jest.fn(),
     goSetup: jest.fn(),
-    confirmResetScoreboard: jest.fn(async () => true),
+    confirmResetScoreboard: jest.fn((): Promise<boolean> => Promise.resolve(true)),
     persistenceError: "score-write-failed",
   }),
 }));
 
 test("[REQ-SCR-002] Scoreboard shows persistence alert without claiming reset failed", async () => {
-  const view = await render(<ScoreboardScreen />);
+  await render(<ScoreboardScreen />);
   expect(
-    view.getByText(
+    screen.getByText(
       "Could not save on this device. Scores shown may be in memory only.",
     ),
   ).toBeTruthy();
-  expect(view.queryByText("Reset failed. Scores unchanged.")).toBeNull();
-  view.unmount();
+  expect(screen.queryByText("Reset failed. Scores unchanged.")).toBeNull();
 });

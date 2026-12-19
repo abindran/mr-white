@@ -60,10 +60,9 @@ export function PlayRouter(): ReactElement {
       }
     }
   }
-  const bannerMessage =
-    persistenceError !== null && persistenceError.startsWith("reset:")
-      ? null
-      : persistenceError;
+  const bannerMessage = persistenceError?.startsWith("reset:")
+    ? null
+    : persistenceError;
   return (
     <View style={{ flex: 1 }}>
       <PersistenceErrorBanner message={bannerMessage} />

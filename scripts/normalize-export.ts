@@ -49,11 +49,6 @@ export function stabilizeAssetPath(relativePath: string): string {
   return `assets/${relativePath.slice(index)}`;
 }
 
-/**
- * Orders web JS bundles so Metro runtime defines `__d` before other chunks.
- * @param file - Relative path under `dist/`.
- * @returns Sort rank, lower first.
- */
 function webJsRank(file: string): number {
   const base = file.split("/").pop() ?? file;
   if (base.startsWith("__expo-metro-runtime")) {

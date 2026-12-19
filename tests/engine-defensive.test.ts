@@ -4,8 +4,9 @@ import * as shuffleMod from "../src/engine/shuffle.ts";
 import { tieBreak } from "../src/engine/vote.ts";
 
 test("[REQ-GAM-001] fisherYatesShuffle throws when sparse copy yields undefined", () => {
-  const items = ["a", "b", "c"];
-  delete items[0];
+  const items: string[] = [];
+  items[1] = "b";
+  items[2] = "c";
   expect(() => fisherYatesShuffle(items, () => 0)).toThrow(
     "shuffle index out of range",
   );

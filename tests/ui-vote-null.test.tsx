@@ -1,4 +1,4 @@
-import { render } from "@testing-library/react-native";
+import { render, screen } from "@testing-library/react-native";
 
 import { VoteScreen } from "../src/screens/VoteScreen.tsx";
 
@@ -10,7 +10,6 @@ jest.mock("../src/session/SessionProvider.tsx", () => ({
 }));
 
 test("[REQ-UI-005] Vote null session returns empty view", async () => {
-  const view = await render(<VoteScreen />);
-  expect(view.queryByRole("header")).toBeNull();
-  view.unmount();
+  await render(<VoteScreen />);
+  expect(screen.queryByRole("header")).toBeNull();
 });

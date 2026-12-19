@@ -43,24 +43,26 @@ test("[REQ-GAM-005] tie-break seed 3 round 1 tied Bea Ada picks Bea", () => {
 });
 
 test("[REQ-GAM-005] property tally max set is non-empty for non-empty alive", () => {
-  fc.assert(
-    fc.property(
-      fc.uniqueArray(fc.string({ minLength: 1, maxLength: 5 }), {
-        minLength: 2,
-        maxLength: 5,
-      }),
-      (names) => {
-        const votes: Record<string, string> = {};
-        for (const voter of names) {
-          const target = names.find((n) => n !== voter);
-          if (target !== undefined) {
-            votes[voter] = target;
+  expect(() => {
+    fc.assert(
+      fc.property(
+        fc.uniqueArray(fc.string({ minLength: 1, maxLength: 5 }), {
+          minLength: 2,
+          maxLength: 5,
+        }),
+        (names) => {
+          const votes: Record<string, string> = {};
+          for (const voter of names) {
+            const target = names.find((n) => n !== voter);
+            if (target !== undefined) {
+              votes[voter] = target;
+            }
           }
-        }
-        const tied = highestTied(tallyVotes(votes, names));
-        return tied.length >= 1 && tied.every((n) => names.includes(n));
-      },
-    ),
-    { numRuns: 40 },
-  );
+          const tied = highestTied(tallyVotes(votes, names));
+          return tied.length > 0 && tied.every((n) => names.includes(n));
+        },
+      ),
+      { numRuns: 40 },
+    );
+  }).not.toThrow();
 });

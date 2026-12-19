@@ -12,7 +12,7 @@ const MAX_NAME_LENGTH = 20;
  */
 export function validateSetup(input: SetupInput): ValidationError | null {
   if (
-    !Number.isInteger(input.playerCount) ||
+    !Number.isSafeInteger(input.playerCount) ||
     input.playerCount < MIN_PLAYERS ||
     input.playerCount > MAX_PLAYERS
   ) {
@@ -51,9 +51,9 @@ export function validateSetup(input: SetupInput): ValidationError | null {
     seen.add(key);
   }
   if (
-    !Number.isInteger(input.civilians) ||
-    !Number.isInteger(input.undercovers) ||
-    !Number.isInteger(input.mrWhites)
+    !Number.isSafeInteger(input.civilians) ||
+    !Number.isSafeInteger(input.undercovers) ||
+    !Number.isSafeInteger(input.mrWhites)
   ) {
     return {
       code: "rolesInteger",
@@ -98,7 +98,7 @@ export function validateSetup(input: SetupInput): ValidationError | null {
     };
   }
   if (
-    !Number.isInteger(input.seed) ||
+    !Number.isSafeInteger(input.seed) ||
     input.seed < 0 ||
     input.seed > MAX_SEED
   ) {

@@ -25,7 +25,7 @@ export function fnv1a32(input: string): number {
  * @returns Canonical mix string.
  */
 export function mixFields(...fields: string[]): string {
-  return fields.join("\u0000");
+  return fields.join("\0");
 }
 
 /**
@@ -53,9 +53,9 @@ export function deriveSeed(
 export function mulberry32(initial: number): () => number {
   let a = initial >>> 0;
   return (): number => {
-    a = (a + 0x6d2b79f5) >>> 0;
+    a = (a + 0x6D2B79F5) >>> 0;
     let t = Math.imul(a ^ (a >>> 15), 1 | a);
-    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+    t ^= t + Math.imul(t ^ (t >>> 7), 61 | t);
     return (t ^ (t >>> 14)) >>> 0;
   };
 }

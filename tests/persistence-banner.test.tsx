@@ -3,8 +3,8 @@ import { render, screen } from "@testing-library/react-native";
 import { PersistenceErrorBanner } from "../src/components/PersistenceErrorBanner.tsx";
 
 test("[REQ-SCR-001] PersistenceErrorBanner hides when message is null", async () => {
-  const view = await render(<PersistenceErrorBanner message={null} />);
-  expect(view.toJSON()).toBeNull();
+  const { toJSON } = await render(<PersistenceErrorBanner message={null} />);
+  expect(toJSON()).toBeNull();
 });
 
 test("[REQ-SCR-001] PersistenceErrorBanner shows non-blocking retry copy", async () => {

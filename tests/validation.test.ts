@@ -40,7 +40,7 @@ test("[REQ-GAM-002] rejects empty or overlong trimmed names", () => {
   expect(
     validateSetup({
       ...validBase(),
-      names: ["Ada", "   ", "Cal", "Deb"],
+      names: ["Ada", ' '.repeat(3), "Cal", "Deb"],
     }).code,
   ).toBe("name");
   expect(
@@ -151,30 +151,35 @@ test("[REQ-GAM-002] rejects seed outside Uint32 range", () => {
 });
 
 test("[REQ-GAM-002] property valid edge setups are accepted", () => {
-  fc.assert(
-    fc.property(
-      fc.integer({ min: 3, max: 10 }),
-      fc.integer({ min: 0, max: 4294967295 }),
-      (playerCount, seed) => {
-        const undercovers = 1;
-        const mrWhites = 0;
-        const civilians = playerCount - undercovers - mrWhites;
-        if (civilians <= undercovers + mrWhites) {
-          return true;
-        }
-        const names = Array.from({ length: playerCount }, (_, i) => `P${i}`);
-        return (
-          validateSetup({
-            playerCount,
-            names,
-            civilians,
-            undercovers,
-            mrWhites,
-            seed,
-          }) === null
-        );
-      },
-    ),
-    { numRuns: 40 },
-  );
+  expect(() => {
+    fc.assert(
+      fc.property(
+        fc.integer({ min: 3, max: 10 }),
+        fc.integer({ min: 0, max: 4294967295 }),
+        (playerCount, seed) => {
+          const undercovers = 1;
+          const mrWhites = 0;
+          const civilians = playerCount - undercovers - mrWhites;
+          if (civilians <= undercovers + mrWhites) {
+            return true;
+          }
+          const names = Array.from(
+            { length: playerCount },
+            (_, i) => `P${String(i)}`,
+          );
+          return (
+            validateSetup({
+              playerCount,
+              names,
+              civilians,
+              undercovers,
+              mrWhites,
+              seed,
+            }) === null
+          );
+        },
+      ),
+      { numRuns: 40 },
+    );
+  }).not.toThrow();
 });

@@ -109,10 +109,10 @@ test("[REQ-GAM-004] createSession fails when assignment yields empty order", () 
     .mockReturnValueOnce([]);
   try {
     const created = createSession(input(1), PAIRS, null);
-    expect(created.ok).toBe(false);
-    if (!created.ok) {
-      expect(created.error.code).toBe("players");
+    if (created.ok) {
+      throw new Error("expected createSession failure");
     }
+    expect(created.error.code).toBe("players");
   } finally {
     spy.mockRestore();
   }
@@ -140,5 +140,5 @@ test("[REQ-GAM-004] currentVoteTargets empty for Guess with holder", () => {
 
 test("[REQ-GAM-003] assignSession still returns players for defensive create path", () => {
   const result = assignMod.assignSession(input(1), PAIRS, null);
-  expect(result.playerOrder.length).toBe(5);
+  expect(result.playerOrder).toHaveLength(5);
 });

@@ -42,13 +42,13 @@ test("[REQ-GAM-003] assignSession trims names and assigns words by role", () => 
   expect(roles.filter((r) => r === "Undercover")).toHaveLength(1);
   expect(roles.filter((r) => r === "MrWhite")).toHaveLength(1);
   for (const player of result.players) {
-    if (player.role === "Civilian") {
-      expect(player.word).toBe(result.wordPair.civilianWord);
-    } else if (player.role === "Undercover") {
-      expect(player.word).toBe(result.wordPair.undercoverWord);
-    } else {
-      expect(player.word).toBeNull();
-    }
+    const expectedWord =
+      player.role === "Civilian"
+        ? result.wordPair.civilianWord
+        : player.role === "Undercover"
+          ? result.wordPair.undercoverWord
+          : null;
+    expect(player.word).toBe(expectedWord);
   }
 });
 
@@ -90,25 +90,27 @@ test("[REQ-WDL-002] selectWordPair trims pair identity for exclusion match", () 
 });
 
 test("[REQ-GAM-003] property assignment preserves role counts", () => {
-  fc.assert(
-    fc.property(fc.integer({ min: 0, max: 200 }), (seed) => {
-      const input: SetupInput = {
-        playerCount: 5,
-        names: ["Ada", "Bea", "Cal", "Deb", "Eve"],
-        civilians: 3,
-        undercovers: 1,
-        mrWhites: 1,
-        seed,
-      };
-      const result = assignSession(input, WORD_LIST, null);
-      const roles = result.players.map((p) => p.role);
-      return (
-        roles.filter((r) => r === "Civilian").length === 3 &&
-        roles.filter((r) => r === "Undercover").length === 1 &&
-        roles.filter((r) => r === "MrWhite").length === 1 &&
-        result.playerOrder.length === 5
-      );
-    }),
-    { numRuns: 30 },
-  );
+  expect(() => {
+    fc.assert(
+      fc.property(fc.integer({ min: 0, max: 200 }), (seed) => {
+        const input: SetupInput = {
+          playerCount: 5,
+          names: ["Ada", "Bea", "Cal", "Deb", "Eve"],
+          civilians: 3,
+          undercovers: 1,
+          mrWhites: 1,
+          seed,
+        };
+        const result = assignSession(input, WORD_LIST, null);
+        const roles = result.players.map((p) => p.role);
+        return (
+          roles.filter((r) => r === "Civilian").length === 3 &&
+          roles.filter((r) => r === "Undercover").length === 1 &&
+          roles.filter((r) => r === "MrWhite").length === 1 &&
+          result.playerOrder.length === 5
+        );
+      }),
+      { numRuns: 30 },
+    );
+  }).not.toThrow();
 });

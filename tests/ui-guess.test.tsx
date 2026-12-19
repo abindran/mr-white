@@ -1,4 +1,4 @@
-import { render } from "@testing-library/react-native";
+import { render, screen } from "@testing-library/react-native";
 
 import type { SessionState } from "../src/engine/types.ts";
 import { GuessScreen } from "../src/screens/GuessScreen.tsx";
@@ -33,9 +33,8 @@ jest.mock("../src/session/SessionProvider.tsx", () => ({
 }));
 
 test("[REQ-UI-006] Guess never shows the civilian word", async () => {
-  const view = await render(<GuessScreen />);
-  expect(view.getByRole("header", { name: "Mr. White guess" })).toBeTruthy();
-  expect(view.queryByText("Sun")).toBeNull();
-  expect(view.queryByText("Moon")).toBeNull();
-  view.unmount();
+  await render(<GuessScreen />);
+  expect(screen.getByRole("header", { name: "Mr. White guess" })).toBeTruthy();
+  expect(screen.queryByText("Sun")).toBeNull();
+  expect(screen.queryByText("Moon")).toBeNull();
 });

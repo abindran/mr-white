@@ -12,7 +12,9 @@ jest.mock("expo-status-bar", () => ({
 }));
 
 jest.mock("@react-native-async-storage/async-storage", () =>
-  require("@react-native-async-storage/async-storage/jest/async-storage-mock"),
+  jest.requireActual<typeof import("@react-native-async-storage/async-storage")>(
+    "@react-native-async-storage/async-storage/jest/async-storage-mock",
+  ),
 );
 
 jest.mock("../src/session/SessionProvider.tsx", () => ({
@@ -20,7 +22,6 @@ jest.mock("../src/session/SessionProvider.tsx", () => ({
 }));
 
 test("[REQ-HRN-001] root layout function body executes", async () => {
-  const view = await render(<RootLayout />);
-  expect(view).toBeDefined();
-  view.unmount();
+  await render(<RootLayout />);
+  expect(RootLayout).toBeTruthy();
 });

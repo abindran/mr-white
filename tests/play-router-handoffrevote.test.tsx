@@ -1,4 +1,4 @@
-import { render } from "@testing-library/react-native";
+import { render, screen } from "@testing-library/react-native";
 import type { SessionState } from "../src/engine/types.ts";
 import { PlayRouter } from "../src/screens/PlayRouter.tsx";
 const stage = "HandOffRevote" as SessionState["stage"];
@@ -23,25 +23,25 @@ jest.mock("../src/session/SessionProvider.tsx", () => ({
       voterIndex: 0,
       votes: {},
       revoteTargets: [],
-      eliminatedName: 0 ? "Cal" : null,
-      eliminatedRole: 0 ? "MrWhite" : null,
-      winningTeam: stage === "Summary" ? "Civilians" : null,
+      eliminatedName: null,
+      eliminatedRole: null,
+      winningTeam: null,
       mrWhiteCorrectGuess: false,
     },
     persistenceError: null,
     dispatch: jest.fn(),
-    startSetup: jest.fn(async () => undefined),
+    startSetup: jest.fn((): Promise<void> => Promise.resolve()),
     validationError: null,
     goLanding: jest.fn(),
     goSetup: jest.fn(),
     goScoreboard: jest.fn(),
     continueAfterSummary: jest.fn(),
-    confirmResetScoreboard: jest.fn(async () => true),
+    confirmResetScoreboard: jest.fn((): Promise<boolean> => Promise.resolve(true)),
     scoreRows: [],
   }),
 }));
+
 test("[REQ-UI-008] PlayRouter maps HandOffRevote stage", async () => {
-  const view = await render(<PlayRouter />);
-  expect(view.getByRole("header", { name: "Pass the device" })).toBeTruthy();
-  view.unmount();
+  await render(<PlayRouter />);
+  expect(screen.getByRole("header", { name: "Pass the device" })).toBeTruthy();
 });

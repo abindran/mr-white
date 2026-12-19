@@ -1,4 +1,4 @@
-import { render } from "@testing-library/react-native";
+import { render, screen } from "@testing-library/react-native";
 
 import { PlayRouter } from "../src/screens/PlayRouter.tsx";
 
@@ -8,22 +8,21 @@ jest.mock("../src/session/SessionProvider.tsx", () => ({
     session: null,
     persistenceError: "write failed",
     dispatch: jest.fn(),
-    startSetup: jest.fn(async () => undefined),
+    startSetup: jest.fn((): Promise<void> => Promise.resolve()),
     validationError: null,
     goLanding: jest.fn(),
     goSetup: jest.fn(),
     goScoreboard: jest.fn(),
     continueAfterSummary: jest.fn(),
-    confirmResetScoreboard: jest.fn(async () => true),
+    confirmResetScoreboard: jest.fn((): Promise<boolean> => Promise.resolve(true)),
     scoreRows: [],
   }),
 }));
 
 test("[REQ-UI-008] PlayRouter shows Setup with persistence banner", async () => {
-  const view = await render(<PlayRouter />);
-  expect(view.getByRole("header", { name: "Setup" })).toBeTruthy();
+  await render(<PlayRouter />);
+  expect(screen.getByRole("header", { name: "Setup" })).toBeTruthy();
   expect(
-    view.getByText("Could not save on this device. Will retry."),
+    screen.getByText("Could not save on this device. Will retry."),
   ).toBeTruthy();
-  view.unmount();
 });

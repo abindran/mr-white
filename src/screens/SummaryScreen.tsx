@@ -17,7 +17,7 @@ function winningTeamLabel(team: WinningTeam): string {
  */
 export function SummaryScreen(): ReactElement {
   const { session, continueAfterSummary, goScoreboard } = useSession();
-  if (session === null || session.winningTeam === null) {
+  if (session?.winningTeam == null) {
     return <View />;
   }
   const winner = winningTeamLabel(session.winningTeam);

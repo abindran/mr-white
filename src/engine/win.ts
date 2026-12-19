@@ -23,7 +23,7 @@ export function evaluateWin(
     return "MrWhite";
   }
   if (
-    aliveUndercovers.length >= 1 &&
+    aliveUndercovers.length > 0 &&
     aliveUndercovers.length >= aliveCivilians.length
   ) {
     return "Undercovers";

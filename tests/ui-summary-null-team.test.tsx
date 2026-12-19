@@ -1,4 +1,4 @@
-import { render } from "@testing-library/react-native";
+import { render, screen } from "@testing-library/react-native";
 
 import type { SessionState } from "../src/engine/types.ts";
 import { SummaryScreen } from "../src/screens/SummaryScreen.tsx";
@@ -34,7 +34,6 @@ jest.mock("../src/session/SessionProvider.tsx", () => ({
 }));
 
 test("[REQ-UI-007] Summary empty when winning team missing", async () => {
-  const view = await render(<SummaryScreen />);
-  expect(view.queryByRole("header")).toBeNull();
-  view.unmount();
+  await render(<SummaryScreen />);
+  expect(screen.queryByRole("header")).toBeNull();
 });

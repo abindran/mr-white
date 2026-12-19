@@ -1,4 +1,4 @@
-import { render } from "@testing-library/react-native";
+import { render, screen } from "@testing-library/react-native";
 
 import type { SessionState } from "../src/engine/types.ts";
 import { VoteScreen } from "../src/screens/VoteScreen.tsx";
@@ -33,9 +33,8 @@ jest.mock("../src/session/SessionProvider.tsx", () => ({
 }));
 
 test("[REQ-UI-005] Revote lists tied targets only", async () => {
-  const view = await render(<VoteScreen />);
-  expect(view.getByRole("header", { name: "Revote" })).toBeTruthy();
-  expect(view.getByRole("button", { name: "Vote for Ada" })).toBeTruthy();
-  expect(view.getByRole("button", { name: "Vote for Bea" })).toBeTruthy();
-  view.unmount();
+  await render(<VoteScreen />);
+  expect(screen.getByRole("header", { name: "Revote" })).toBeTruthy();
+  expect(screen.getByRole("button", { name: "Vote for Ada" })).toBeTruthy();
+  expect(screen.getByRole("button", { name: "Vote for Bea" })).toBeTruthy();
 });

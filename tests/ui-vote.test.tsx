@@ -1,4 +1,4 @@
-import { fireEvent, render } from "@testing-library/react-native";
+import { render, screen, fireEvent } from "@testing-library/react-native";
 
 import type { SessionState } from "../src/engine/types.ts";
 import { VoteScreen } from "../src/screens/VoteScreen.tsx";
@@ -35,19 +35,18 @@ jest.mock("../src/session/SessionProvider.tsx", () => ({
 }));
 
 test("[REQ-UI-005] Vote lists legal targets and no secrets", async () => {
-  const view = await render(<VoteScreen />);
-  expect(view.getByRole("header", { name: "Vote" })).toBeTruthy();
-  expect(view.getByRole("button", { name: "Vote for Bea" })).toBeTruthy();
-  expect(view.queryByRole("button", { name: "Vote for Ada" })).toBeNull();
-  expect(view.queryByText("Sun")).toBeNull();
-  expect(view.queryByText("Moon")).toBeNull();
-  expect(view.queryByText(/^Civilian$/u)).toBeNull();
-  expect(view.queryByText(/^Undercover$/u)).toBeNull();
-  expect(view.queryByText(/^Mr\. White$/u)).toBeNull();
-  fireEvent.press(view.getByRole("button", { name: "Vote for Bea" }));
+  await render(<VoteScreen />);
+  expect(screen.getByRole("header", { name: "Vote" })).toBeTruthy();
+  expect(screen.getByRole("button", { name: "Vote for Bea" })).toBeTruthy();
+  expect(screen.queryByRole("button", { name: "Vote for Ada" })).toBeNull();
+  expect(screen.queryByText("Sun")).toBeNull();
+  expect(screen.queryByText("Moon")).toBeNull();
+  expect(screen.queryByText(/^Civilian$/u)).toBeNull();
+  expect(screen.queryByText(/^Undercover$/u)).toBeNull();
+  expect(screen.queryByText(/^Mr\. White$/u)).toBeNull();
+  void fireEvent.press(screen.getByRole("button", { name: "Vote for Bea" }));
   expect(mockDispatch).toHaveBeenCalledWith({
     type: "castVote",
     target: "Bea",
   });
-  view.unmount();
 });
