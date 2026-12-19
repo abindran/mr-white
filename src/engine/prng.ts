@@ -51,7 +51,7 @@ export function deriveSeed(
 export function mulberry32(initial: number): () => number {
   let a = initial >>> 0;
   return (): number => {
-    a = (a + 0x6d2b79f5) >>> 0;
+    a = (a + 1831566677) >>> 0;
     let t = Math.imul(a ^ (a >>> 15), 1 | a);
     t ^= t + Math.imul(t ^ (t >>> 7), 61 | t);
     return (t ^ (t >>> 14)) >>> 0;
