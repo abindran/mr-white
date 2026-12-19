@@ -13,11 +13,11 @@ PRD: [prd](../../prd/002-mr-white-game/prd.md).
 
 ## Phase
 
-Current phase: `Review the plan` (Gates 5 and 6 complete; Plan draft
-and two fresh-context Plan review rounds done on 2026-12-19; Plan
-document front matter stays `Draft`; Spec document front matter stays
-`Ready`; feature `status` remains `Approved`; awaiting owner Plan
-approval)
+Current phase: `Tasks` (Gates 5 and 6 complete; Plan and both
+dependency pins approved on 2026-12-19; Plan document front matter is
+`Approved`; Spec document front matter stays `Ready`; feature
+`status` remains `Approved`; Gate 7 Tasks starts after PR #8 is
+squash-merged into `main`)
 
 ## Inputs
 
@@ -30,14 +30,25 @@ Owner decisions that are not gate approvals. Quotes only.
 | 2026-12-18 | PRD approval                    | Approved 002 PRD                                                                                                                                                         |
 | 2026-12-18 | Constitution carve-out approval | Approved constitution carve-out: allow revealing the eliminated player's role on vote-out and showing all roles and both words on the end-of-session summary.            |
 | 2026-12-19 | Spec approval                   | Approved 002 spec                                                                                                                                                        |
+| 2026-12-19 | Plan approval                   | Approved 002 Plan                                                                                                                                                        |
+| 2026-12-19 | Dependency pin approval         | Approved @react-native-async-storage/async-storage 2.2.0                                                                                                                 |
+| 2026-12-19 | Dependency pin approval         | Approved expo-crypto 58.0.9                                                                                                                                              |
 
 ## Approvals
 
-| Date       | Gate                   | Owner's words                                                                                                                                                 |
-| ---------- | ---------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| 2026-12-18 | PRD                    | Approved 002 PRD                                                                                                                                              |
-| 2026-12-18 | Constitution carve-out | Approved constitution carve-out: allow revealing the eliminated player's role on vote-out and showing all roles and both words on the end-of-session summary. |
-| 2026-12-19 | Spec                   | Approved 002 spec                                                                                                                                             |
+| Date       | Gate                                                           | Owner's words                                                                                                                                                 |
+| ---------- | -------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 2026-12-18 | PRD                                                            | Approved 002 PRD                                                                                                                                              |
+| 2026-12-18 | Constitution carve-out                                         | Approved constitution carve-out: allow revealing the eliminated player's role on vote-out and showing all roles and both words on the end-of-session summary. |
+| 2026-12-19 | Spec                                                           | Approved 002 spec                                                                                                                                             |
+| 2026-12-19 | Plan                                                           | Approved 002 Plan                                                                                                                                             |
+| 2026-12-19 | Dependency (`@react-native-async-storage/async-storage` 2.2.0) | Approved @react-native-async-storage/async-storage 2.2.0                                                                                                      |
+| 2026-12-19 | Dependency (`expo-crypto` 58.0.9)                              | Approved expo-crypto 58.0.9                                                                                                                                   |
+
+The Plan row and both Dependency rows were recorded from the owner's
+reply
+`Approved 002 Plan, Approved @react-native-async-storage/async-storage 2.2.0, Approved expo-crypto 58.0.9`
+on 2026-12-19.
 
 ## Findings
 
@@ -253,10 +264,12 @@ Round-1 focus items (expo-crypto pin, UI depth, GAM-005 revote
 targets, different-seeds properties, per-REQ E2E case ids, FNV
 encoding/join) were confirmed resolved by the round-2 reviewer.
 
-Plan document front matter stays `Draft` (awaiting owner approval).
-Feature `status` stays `Approved` to match the PRD. Gates 5 and 6
-are complete. Owner Plan approval is required before Tasks. The two
-dependency pins remain uninstalled until the owner approves each.
+Plan document front matter is `Approved`. Feature `status` stays
+`Approved` to match the PRD. Spec document front matter stays
+`Ready`. Gates 5 and 6 are complete with owner Plan approval and both
+dependency pin approvals logged above. The pins are listed in the
+tech stack and remain uninstalled in `package.json` until Tasks /
+Implement. Gate 7 Tasks starts after PR #8 is squash-merged.
 
 ## Validation
 

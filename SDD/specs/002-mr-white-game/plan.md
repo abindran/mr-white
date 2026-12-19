@@ -1,5 +1,5 @@
 ---
-status: Draft
+status: Approved
 ---
 
 # Plan: Mr. White game (Full v1)
@@ -11,22 +11,24 @@ PRD: [prd](../../prd/002-mr-white-game/prd.md).
 
 The Spec is approved. The approval row is in the status Approvals
 table, from the owner's reply `Approved 002 spec` on 2026-12-19.
+The Plan is approved. The approval row is in the status Approvals
+table, from the owner's reply `Approved 002 Plan` on 2026-12-19.
 Tools and versions live in [tech stack](../../project/tech-stack.md).
 This plan names a path, a command, or a setting when the Spec says a
 test reads it. It does not copy existing version pins into a second
 list.
 
 This change is documents only. It does not add production code, a
-manifest, a lockfile, or a config file. Implementation waits until
-the owner approves this plan. The two new direct dependencies named
-below are PENDING OWNER APPROVAL and MUST NOT be installed, and
-MUST NOT be written into `package.json`, `pnpm-lock.yaml`, or the
-tech stack, until the owner approves each pin.
+manifest, or a lockfile. The two new direct dependencies named below
+were approved on 2026-12-19 and are listed in the tech stack. They
+MUST NOT be installed into `package.json` or `pnpm-lock.yaml` in this
+docs gate. Tasks and Implement install them after this plan is
+squash-merged.
 
 Feature `status` stays `Approved` in the PRD and in [status](status.md)
 to match [`REQ-HRN-011`](../001-harness-and-ci/spec.md#req-hrn-011-required-files-and-status-agreement).
-This plan's front matter `status` is `Draft` until the owner
-approves the plan. Spec document front matter stays `Ready`.
+This plan's front matter `status` is `Approved`. Spec document front
+matter stays `Ready`.
 
 ## Approach
 
@@ -60,24 +62,23 @@ serves web, Android, and iOS.
 Checked on 2026-12-19 against Expo 58.1.1
 `bundledNativeModules.json` (via `unpkg.com/expo@58.1.1`):
 
-| Field                      | Value                                        |
-| -------------------------- | -------------------------------------------- |
-| Package                    | `@react-native-async-storage/async-storage`  |
-| Expo 58.1.1 bundled pin    | `2.2.0` (exact string, not a `~` range)      |
-| Proposed exact install pin | `2.2.0`                                      |
-| Peer `react-native`        | `^0.0.0-0 \|\| >=0.65 <1.0` (accepts 0.88.1) |
-| Web backend                | `window.localStorage` (package web entry)    |
-| Android / iOS backend      | Native AsyncStorage module                   |
+| Field                   | Value                                        |
+| ----------------------- | -------------------------------------------- |
+| Package                 | `@react-native-async-storage/async-storage`  |
+| Expo 58.1.1 bundled pin | `2.2.0` (exact string, not a `~` range)      |
+| Exact install pin       | `2.2.0`                                      |
+| Peer `react-native`     | `^0.0.0-0 \|\| >=0.65 <1.0` (accepts 0.88.1) |
+| Web backend             | `window.localStorage` (package web entry)    |
+| Android / iOS backend   | Native AsyncStorage module                   |
 
-Proposal for owner approval (do not install yet):
+Owner approved on 2026-12-19 with the words
+`Approved @react-native-async-storage/async-storage 2.2.0`. The pin
+is in [tech stack](../../project/tech-stack.md). Tasks and Implement
+add it to `package.json` and refresh the lockfile. Do not install it
+in this docs gate.
 
 - Exact dependency:
   `@react-native-async-storage/async-storage` at `2.2.0`.
-- After approval, add that exact pin to
-  [tech stack](../../project/tech-stack.md) and to `package.json`,
-  then refresh the lockfile with a frozen-install-compatible
-  resolve. The exact owner words to log are
-  `Approved @react-native-async-storage/async-storage 2.2.0`.
 - Storage keys (logical, not SEO routes):
   - Scoreboard document: `@mrwhite/scoreboard`
   - Last-pair document: `@mrwhite/lastPair`
@@ -90,8 +91,8 @@ Proposal for owner approval (do not install yet):
   write of `{ "version": 1, "scores": {} }`.
 
 `2.2.1` exists on npm. Expo 58.1.1 pins `2.2.0` exactly, so this plan
-does not propose `2.2.1`. Major `3.x` is out of the Expo 58.1.1
-bundled pin and is not proposed.
+does not use `2.2.1`. Major `3.x` is out of the Expo 58.1.1 bundled
+pin and is not used.
 
 #### 1b. Setup entropy package
 
@@ -103,21 +104,22 @@ not guaranteed on React Native Android/iOS without a package.
 Checked on 2026-12-19 against Expo 58.1.1
 `bundledNativeModules.json`:
 
-| Field                      | Value                     |
-| -------------------------- | ------------------------- |
-| Package                    | `expo-crypto`             |
-| Expo 58.1.1 bundled range  | `~58.0.9`                 |
-| Newest in that range       | `58.0.9`                  |
-| Proposed exact install pin | `58.0.9`                  |
-| Peer `expo`                | `*` (accepts Expo 58.1.1) |
-| Targets                    | web, Android, and iOS     |
+| Field                     | Value                     |
+| ------------------------- | ------------------------- |
+| Package                   | `expo-crypto`             |
+| Expo 58.1.1 bundled range | `~58.0.9`                 |
+| Newest in that range      | `58.0.9`                  |
+| Exact install pin         | `58.0.9`                  |
+| Peer `expo`               | `*` (accepts Expo 58.1.1) |
+| Targets                   | web, Android, and iOS     |
 
-Proposal for owner approval (do not install yet):
+Owner approved on 2026-12-19 with the words
+`Approved expo-crypto 58.0.9`. The pin is in
+[tech stack](../../project/tech-stack.md). Tasks and Implement add it
+to `package.json` and refresh the lockfile. Do not install it in this
+docs gate.
 
 - Exact dependency: `expo-crypto` at `58.0.9`.
-- After approval, add that exact pin to the tech stack and to
-  `package.json`, then refresh the lockfile. The exact owner words
-  to log are `Approved expo-crypto 58.0.9`.
 - Setup calls `expo-crypto`'s `getRandomValues` on a
   `Uint32Array(1)` once per session start, uses that `Uint32` as the
   session seed (already in range), and passes it into the pure
@@ -544,15 +546,16 @@ gate.
 
 ## Risks
 
-Two pins are PENDING OWNER APPROVAL:
+Both dependency pins were approved on 2026-12-19 and are listed in
+the tech stack:
 
 1. `@react-native-async-storage/async-storage` `2.2.0` — owner words
    `Approved @react-native-async-storage/async-storage 2.2.0`.
 2. `expo-crypto` `58.0.9` — owner words `Approved expo-crypto 58.0.9`.
 
-Tasks and Implement MUST NOT install either package or edit the tech
-stack until the owner approves that pin. If the owner rejects a pin,
-revise this plan before Tasks.
+This docs gate MUST NOT install either package into `package.json` or
+`pnpm-lock.yaml`. Tasks and Implement install them after this plan is
+squash-merged.
 
 Private Reveal must not leak role labels `Civilian` / `Undercover`.
 Guess must not show the civilian word. Component and E2E tests assert
@@ -562,10 +565,10 @@ Static export must keep play-entry and rules copy in HTML with JS
 off. Interactive session screens after Setup may be client-only; SEO
 cases only require the Spec's JS-off content on `/` and `/rules`.
 
-No new ADR is warranted at Plan time. Both new packages are
-tech-stack pin approvals (same pattern as expo-build-properties in
-Feature `001`). PRNG choice is locked here with golden tests. If
-Implement finds an export or native storage constraint that cannot
-meet the Spec, stop for an ADR and the owner.
+No new ADR is warranted at Plan time. Both new packages follow the
+same tech-stack pin pattern as expo-build-properties in Feature
+`001`. PRNG choice is locked here with golden tests. If Implement
+finds an export or native storage constraint that cannot meet the
+Spec, stop for an ADR and the owner.
 
 `status` values and transitions: [workflow](../../_shared/workflow.md).
