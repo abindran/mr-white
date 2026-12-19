@@ -339,21 +339,24 @@ Round-1 focus items were confirmed resolved by the round-2 reviewer.
 
 Each check is one of `local`, `CI`, `unavailable`, or `not applicable`.
 
-| Check                              | Record  |
-| ---------------------------------- | ------- |
-| PRD review round 1, fresh context  | `local` |
-| PRD review round 2, fresh context  | `local` |
-| Spec review round 1, fresh context | `local` |
-| Spec review round 2, fresh context | `local` |
-| Plan review round 1, fresh context | `local` |
-| Plan review round 2, fresh context | `local` |
-| `pnpm install --frozen-lockfile`   | `local` |
-| `pnpm check`                       | `local` |
-| Lint (markdownlint, prettier)      | `local` |
-| Traceability check                 | `local` |
-| Type check                         | `local` |
-| Unit tests                         | `local` |
-| End-to-end tests                   | `local` |
-| CI                                 | `CI`    |
+| Check                              | Record            |
+| ---------------------------------- | ----------------- |
+| PRD review round 1, fresh context  | `local`           |
+| PRD review round 2, fresh context  | `local`           |
+| Spec review round 1, fresh context | `local`           |
+| Spec review round 2, fresh context | `local`           |
+| Plan review round 1, fresh context | `local`           |
+| Plan review round 2, fresh context | `local`           |
+| Code review round 1, fresh context | `local`           |
+| Code review round 2, fresh context | `local`           |
+| `pnpm install --frozen-lockfile`   | `local`           |
+| `pnpm check`                       | `local`           |
+| Lint (markdownlint, prettier)      | `local`           |
+| Traceability check                 | `local`           |
+| Type check                         | `local`           |
+| Unit tests                         | `local`           |
+| End-to-end tests                   | `local`           |
+| SEO tests                          | `local`           |
+| CI                                 | `unavailable` yet |
 
 NEVER record a check as passed that did not run.
