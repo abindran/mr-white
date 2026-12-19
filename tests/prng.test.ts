@@ -28,9 +28,9 @@ test("[REQ-GAM-001] FNV role-bag seed 1 derives 0xa56d1d05", () => {
 });
 
 test("[REQ-GAM-001] mulberry32 first draw for player-order seed 42 is 0x6d83a6f7", () => {
-  expect(deriveSeed("player-order", 42)).toBe(2821475821);
+  expect(deriveSeed("player-order", 42)).toBe(2821500397);
   const next = streamFor("player-order", 42);
-  expect(next()).toBe(1837393655);
+  expect(next()).toBe(1837344503);
 });
 
 test("[REQ-GAM-001] Fisher-Yates Ada Bea Cal Deb player-order seed 1 is Deb Bea Cal Ada", () => {
@@ -68,8 +68,8 @@ test("[REQ-GAM-001] mixFields joins with U+0000 and no trailing separator", () =
 });
 
 test("[REQ-GAM-001] mulberry32 is a pure stream from initial state", () => {
-  const a = mulberry32(2821475821);
-  const b = mulberry32(2821475821);
+  const a = mulberry32(2821500397);
+  const b = mulberry32(2821500397);
   expect(a()).toBe(b());
   expect(a()).toBe(b());
 });

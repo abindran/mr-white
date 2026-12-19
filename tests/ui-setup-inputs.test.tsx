@@ -1,8 +1,16 @@
 import { render, screen, fireEvent } from "@testing-library/react-native";
 
+import type { SetupInput } from "../src/engine/types.ts";
 import { SetupScreen } from "../src/screens/SetupScreen.tsx";
 
-const mockStartSetup = jest.fn((): Promise<void> => Promise.resolve());
+type StartSetupInput = Omit<SetupInput, "seed">;
+
+const mockStartSetup = jest.fn(
+  (input: StartSetupInput): Promise<void> => {
+    void input;
+    return Promise.resolve();
+  },
+);
 
 jest.mock("../src/session/SessionProvider.tsx", () => ({
   useSession: () => ({
@@ -27,12 +35,11 @@ test("[REQ-UI-001] Setup integer inputs ignore non-integers and accept integers"
       mrWhites: 1,
     }),
   );
-  const args = mockStartSetup.mock.calls[0]?.[0] as {
-    playerCount: number;
-    civilians: number;
-    undercovers: number;
-    mrWhites: number;
-  };
+  const firstCall = mockStartSetup.mock.calls[0];
+  if (firstCall === undefined) {
+    throw new Error("missing startSetup call");
+  }
+  const args = firstCall[0];
   expect(args.playerCount).toBe(4);
   expect(args.civilians).toBe(2);
   expect(args.undercovers).toBe(1);

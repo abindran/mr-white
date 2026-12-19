@@ -83,9 +83,9 @@ test("[REQ-SCR-001] writeScoreboard persists and awardPoints increments winners"
     [{ name: "Bea", role: "Undercover" }],
     "Undercovers",
   );
-  expect(under.scores.Bea).toBe(1);
+  expect(under.scores["Bea"]).toBe(1);
   const mr = awardPoints(under, [{ name: "Cal", role: "MrWhite" }], "MrWhite");
-  expect(mr.scores.Cal).toBe(1);
+  expect(mr.scores["Cal"]).toBe(1);
   const written = await writeScoreboard(mr);
   expect(written.ok).toBe(true);
   await expect(readScoreboard()).resolves.toEqual(mr);

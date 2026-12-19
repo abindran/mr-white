@@ -43,10 +43,19 @@ function stageText(): string {
 }
 
 type ScoreboardDoc = { version: 1; scores: Record<string, number> };
+type ResolveRead = (doc: ScoreboardDoc) => void;
 
 const readGate: {
-  resolve: ((value: ScoreboardDoc) => void) | null;
+  resolve: ResolveRead | null;
 } = { resolve: null };
+
+function takeResolveRead(): ResolveRead {
+  const resolve = readGate.resolve;
+  if (resolve === null) {
+    throw new Error("missing resolve");
+  }
+  return resolve;
+}
 
 const mockReduceSession = jest.fn(
   (state: SessionState, ..._args: [SessionAction]): SessionState => {
@@ -136,12 +145,7 @@ test("[REQ-SCR-001] SessionProvider ignores scoreboard read after unmount", asyn
     expect(readGate.resolve).not.toBeNull();
   });
   await Promise.resolve(unmount());
-  const resolveRead = readGate.resolve;
-  expect(resolveRead).not.toBeNull();
-  if (resolveRead === null) {
-    throw new Error("missing resolve");
-  }
-  resolveRead({ version: 1, scores: {} });
+  takeResolveRead()({ version: 1, scores: {} });
   await Promise.resolve();
   await Promise.resolve();
 });
@@ -177,12 +181,7 @@ test("[REQ-SCR-001] Summary award waits until scoreboard is ready", async () => 
     expect(stageText()).toBe("Summary");
   });
   expect(readyText()).toBe("false");
-  const resolveRead = readGate.resolve;
-  expect(resolveRead).not.toBeNull();
-  if (resolveRead === null) {
-    throw new Error("missing resolve");
-  }
-  resolveRead({ version: 1, scores: {} });
+  takeResolveRead()({ version: 1, scores: {} });
   await waitFor(() => {
     expect(readyText()).toBe("true");
   });

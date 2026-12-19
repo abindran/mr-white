@@ -19,21 +19,21 @@ test("[REQ-GAM-002] accepts a valid setup", () => {
 });
 
 test("[REQ-GAM-002] rejects player count outside 3 through 10", () => {
-  expect(validateSetup({ ...validBase(), playerCount: 2 }).code).toBe(
-    "playerCount",
-  );
-  expect(validateSetup({ ...validBase(), playerCount: 11 }).code).toBe(
-    "playerCount",
-  );
-  expect(validateSetup({ ...validBase(), playerCount: 3.5 }).code).toBe(
-    "playerCount",
-  );
+  expect(validateSetup({ ...validBase(), playerCount: 2 })).toMatchObject({
+    code: "playerCount",
+  });
+  expect(validateSetup({ ...validBase(), playerCount: 11 })).toMatchObject({
+    code: "playerCount",
+  });
+  expect(validateSetup({ ...validBase(), playerCount: 3.5 })).toMatchObject({
+    code: "playerCount",
+  });
 });
 
 test("[REQ-GAM-002] rejects names length mismatch", () => {
   expect(
-    validateSetup({ ...validBase(), names: ["Ada", "Bea", "Cal"] }).code,
-  ).toBe("namesLength");
+    validateSetup({ ...validBase(), names: ["Ada", "Bea", "Cal"] }),
+  ).toMatchObject({ code: "namesLength" });
 });
 
 test("[REQ-GAM-002] rejects empty or overlong trimmed names", () => {
@@ -41,14 +41,14 @@ test("[REQ-GAM-002] rejects empty or overlong trimmed names", () => {
     validateSetup({
       ...validBase(),
       names: ["Ada", " ".repeat(3), "Cal", "Deb"],
-    }).code,
-  ).toBe("name");
+    }),
+  ).toMatchObject({ code: "name" });
   expect(
     validateSetup({
       ...validBase(),
       names: ["Ada", "Bea", "Cal", "x".repeat(21)],
-    }).code,
-  ).toBe("name");
+    }),
+  ).toMatchObject({ code: "name" });
 });
 
 test("[REQ-GAM-002] rejects case-insensitive duplicate trimmed names", () => {
@@ -56,14 +56,14 @@ test("[REQ-GAM-002] rejects case-insensitive duplicate trimmed names", () => {
     validateSetup({
       ...validBase(),
       names: ["Ada", "ada", "Cal", "Deb"],
-    }).code,
-  ).toBe("duplicateName");
+    }),
+  ).toMatchObject({ code: "duplicateName" });
 });
 
 test("[REQ-GAM-002] rejects non-integer role counts", () => {
-  expect(validateSetup({ ...validBase(), civilians: 2.5 }).code).toBe(
-    "rolesInteger",
-  );
+  expect(validateSetup({ ...validBase(), civilians: 2.5 })).toMatchObject({
+    code: "rolesInteger",
+  });
 });
 
 test("[REQ-GAM-002] rejects role sum mismatch", () => {
@@ -73,8 +73,8 @@ test("[REQ-GAM-002] rejects role sum mismatch", () => {
       civilians: 3,
       undercovers: 1,
       mrWhites: 1,
-    }).code,
-  ).toBe("rolesSum");
+    }),
+  ).toMatchObject({ code: "rolesSum" });
 });
 
 test("[REQ-GAM-002] rejects fewer than one civilian", () => {
@@ -86,8 +86,8 @@ test("[REQ-GAM-002] rejects fewer than one civilian", () => {
       undercovers: 2,
       mrWhites: 1,
       seed: 1,
-    }).code,
-  ).toBe("civilians");
+    }),
+  ).toMatchObject({ code: "civilians" });
 });
 
 test("[REQ-GAM-002] rejects mrWhites outside 0 or 1", () => {
@@ -99,8 +99,8 @@ test("[REQ-GAM-002] rejects mrWhites outside 0 or 1", () => {
       undercovers: 0,
       mrWhites: 2,
       seed: 1,
-    }).code,
-  ).toBe("mrWhites");
+    }),
+  ).toMatchObject({ code: "mrWhites" });
 });
 
 test("[REQ-GAM-002] rejects negative undercovers", () => {
@@ -112,8 +112,8 @@ test("[REQ-GAM-002] rejects negative undercovers", () => {
       undercovers: -1,
       mrWhites: 1,
       seed: 1,
-    }).code,
-  ).toBe("undercovers");
+    }),
+  ).toMatchObject({ code: "undercovers" });
 });
 
 test("[REQ-GAM-002] rejects zero opposing roles", () => {
@@ -125,8 +125,8 @@ test("[REQ-GAM-002] rejects zero opposing roles", () => {
       undercovers: 0,
       mrWhites: 0,
       seed: 1,
-    }).code,
-  ).toBe("opposingRoles");
+    }),
+  ).toMatchObject({ code: "opposingRoles" });
 });
 
 test("[REQ-GAM-002] rejects civilians not strictly greater than opposing roles", () => {
@@ -138,14 +138,20 @@ test("[REQ-GAM-002] rejects civilians not strictly greater than opposing roles",
       undercovers: 2,
       mrWhites: 0,
       seed: 1,
-    }).code,
-  ).toBe("civilianMajority");
+    }),
+  ).toMatchObject({ code: "civilianMajority" });
 });
 
 test("[REQ-GAM-002] rejects seed outside Uint32 range", () => {
-  expect(validateSetup({ ...validBase(), seed: -1 }).code).toBe("seed");
-  expect(validateSetup({ ...validBase(), seed: 4294967296 }).code).toBe("seed");
-  expect(validateSetup({ ...validBase(), seed: 1.5 }).code).toBe("seed");
+  expect(validateSetup({ ...validBase(), seed: -1 })).toMatchObject({
+    code: "seed",
+  });
+  expect(validateSetup({ ...validBase(), seed: 4294967296 })).toMatchObject({
+    code: "seed",
+  });
+  expect(validateSetup({ ...validBase(), seed: 1.5 })).toMatchObject({
+    code: "seed",
+  });
 });
 
 test("[REQ-GAM-002] property valid edge setups are accepted", () => {
