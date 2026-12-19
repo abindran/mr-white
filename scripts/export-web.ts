@@ -9,7 +9,10 @@ import {
 import { join } from "node:path";
 import { spawnSync } from "node:child_process";
 
-import { buildHomeHeadHtml } from "../src/seo/head-tags.ts";
+import {
+  buildHomeHeadHtml,
+  buildRulesHeadHtml,
+} from "../src/seo/head-tags.ts";
 import { normalizeExport } from "./normalize-export.ts";
 import { computeRouteList } from "./routes.ts";
 import { buildSitemapXml } from "./sitemap.ts";
@@ -70,6 +73,14 @@ export function exportWeb(root: string): void {
     buildHomeHeadHtml(),
   );
   writeFileSync(indexPath, injected, "utf8");
+  const rulesPath = join(dist, "rules", "index.html");
+  if (existsSync(rulesPath)) {
+    const rulesInjected = injectHeadTags(
+      readFileSync(rulesPath, "utf8"),
+      buildRulesHeadHtml(),
+    );
+    writeFileSync(rulesPath, rulesInjected, "utf8");
+  }
   const routes = computeRouteList(join(root, "src/app"));
   writeFileSync(join(dist, "sitemap.xml"), buildSitemapXml(routes), "utf8");
   const robotsSource = join(root, "public/robots.txt");
