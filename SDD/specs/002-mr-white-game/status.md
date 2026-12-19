@@ -13,8 +13,10 @@ PRD: [prd](../../prd/002-mr-white-game/prd.md).
 
 ## Phase
 
-Current phase: `Spec` (Spec document `Ready` after Gate 4; waiting
-for owner Spec approval; feature `status` remains `Approved`)
+Current phase: `Plan` (Gates 3 and 4 complete; Spec approved on
+2026-12-19; Spec document front matter stays `Ready`; feature
+`status` remains `Approved`; Gate 5 Plan starts after PR #7 is
+squash-merged into `main`)
 
 ## Inputs
 
@@ -26,6 +28,7 @@ Owner decisions that are not gate approvals. Quotes only.
 | 2026-12-18 | Feature scope for Feature `002` | Explicit non-goals: Online/network multiplayer, user accounts/auth, backend servers, paid features/ads, or unapproved third-party packages                               |
 | 2026-12-18 | PRD approval                    | Approved 002 PRD                                                                                                                                                         |
 | 2026-12-18 | Constitution carve-out approval | Approved constitution carve-out: allow revealing the eliminated player's role on vote-out and showing all roles and both words on the end-of-session summary.            |
+| 2026-12-19 | Spec approval                   | Approved 002 spec                                                                                                                                                        |
 
 ## Approvals
 
@@ -33,6 +36,7 @@ Owner decisions that are not gate approvals. Quotes only.
 | ---------- | ---------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | 2026-12-18 | PRD                    | Approved 002 PRD                                                                                                                                              |
 | 2026-12-18 | Constitution carve-out | Approved constitution carve-out: allow revealing the eliminated player's role on vote-out and showing all roles and both words on the end-of-session summary. |
+| 2026-12-19 | Spec                   | Approved 002 spec                                                                                                                                             |
 
 ## Findings
 
@@ -185,8 +189,10 @@ UI lock, last-pair shape, role-bag construction order, different-seeds
 caveat, reset write-failure GWT) were confirmed resolved by the
 round-2 reviewer.
 
-Spec document front matter is `Ready`. Feature `status` stays
-`Approved` until the owner approves the Spec.
+Spec document front matter stays `Ready` (never `Approved`). Feature
+`status` stays `Approved` to match the PRD. The owner approved the
+Spec on 2026-12-19 with the words `Approved 002 spec`. Gates 3 and 4
+are complete. Gate 5 Plan starts after PR #7 is squash-merged.
 
 ## Validation
 
