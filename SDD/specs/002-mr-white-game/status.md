@@ -13,10 +13,11 @@ PRD: [prd](../../prd/002-mr-white-game/prd.md).
 
 ## Phase
 
-Current phase: `Plan` (Gates 3 and 4 complete; Spec approved on
-2026-12-19; Spec document front matter stays `Ready`; feature
-`status` remains `Approved`; Gate 5 Plan starts after PR #7 is
-squash-merged into `main`)
+Current phase: `Review the plan` (Gates 5 and 6 complete; Plan draft
+and two fresh-context Plan review rounds done on 2026-12-19; Plan
+document front matter stays `Draft`; Spec document front matter stays
+`Ready`; feature `status` remains `Approved`; awaiting owner Plan
+approval)
 
 ## Inputs
 
@@ -192,25 +193,90 @@ round-2 reviewer.
 Spec document front matter stays `Ready` (never `Approved`). Feature
 `status` stays `Approved` to match the PRD. The owner approved the
 Spec on 2026-12-19 with the words `Approved 002 spec`. Gates 3 and 4
-are complete. Gate 5 Plan starts after PR #7 is squash-merged.
+are complete.
+
+### Plan reviews
+
+Artifact: `SDD/specs/002-mr-white-game/plan.md`.
+Source Spec: `SDD/specs/002-mr-white-game/spec.md`.
+Source PRD: `SDD/prd/002-mr-white-game/prd.md`.
+
+### 2026-12-19, Plan review 1
+
+Blockers: 1. Should-fix: 5. Nit: 2. Verdict: `Changes needed`.
+
+Blocker, fixed before round 2:
+
+- `plan.md` Setup entropy used global `crypto.getRandomValues`, which
+  is not guaranteed on React Native Android/iOS and is not an
+  approved tech-stack API. Fixed by proposing `expo-crypto` `58.0.9`
+  (Expo 58.1.1 bundled `~58.0.9`) as a second PENDING OWNER APPROVAL
+  pin, same pattern as AsyncStorage.
+
+Should-fix findings, all fixed before round 2:
+
+- Thin `REQ-UI-001`–`008` product rules. Expanded per-screen behavior.
+- `REQ-GAM-005` omitted tied-voter legal-target rule. Locked in plan.
+- Different-seeds `REQ-GAM-001` property coverage missing. Added.
+- UI E2E case ids collapsed into one row. Split into per-REQ cases.
+- FNV encoding and mix-string join rule ambiguous. Pinned
+  `TextEncoder` UTF-8 and `join("\u0000", fields)` with no trailing
+  separator.
+
+Nits, fixed before round 2:
+
+- Mix-string template implied a trailing `\u0000`. Clarified.
+- Screen secret invariants omitted Guess / Setup. Extended component
+  coverage list.
+
+### 2026-12-19, Plan review 2 (last round)
+
+The reviewer was a new fresh subagent and received file paths only.
+Blockers: 0. Should-fix: 1. Nit: 1. Verdict: `Pass`.
+No third round. The Should-fix and Nit below were fixed after this
+round and were not re-reviewed. There is no open Blocker. There is no
+leftover Should-fix or Nit.
+
+Should-fix, fixed after round 2:
+
+- `status.md` Findings lacked Plan review subsections. Added this
+  Plan reviews section with both rounds.
+
+Nit, fixed after round 2:
+
+- `plan.md` speaking-order Fisher-Yates input order was golden-locked
+  but not stated in prose next to the shuffle rule. Added explicit
+  pre-shuffle array-order sentences for speaking-order, tie-break,
+  player-order, and role-bag.
+
+Round-1 focus items (expo-crypto pin, UI depth, GAM-005 revote
+targets, different-seeds properties, per-REQ E2E case ids, FNV
+encoding/join) were confirmed resolved by the round-2 reviewer.
+
+Plan document front matter stays `Draft` (awaiting owner approval).
+Feature `status` stays `Approved` to match the PRD. Gates 5 and 6
+are complete. Owner Plan approval is required before Tasks. The two
+dependency pins remain uninstalled until the owner approves each.
 
 ## Validation
 
 Each check is one of `local`, `CI`, `unavailable`, or `not applicable`.
 
-| Check                              | Record  |
-| ---------------------------------- | ------- |
-| PRD review round 1, fresh context  | `local` |
-| PRD review round 2, fresh context  | `local` |
-| Spec review round 1, fresh context | `local` |
-| Spec review round 2, fresh context | `local` |
-| `pnpm install --frozen-lockfile`   | `local` |
-| `pnpm check`                       | `local` |
-| Lint (markdownlint, prettier)      | `local` |
-| Traceability check                 | `local` |
-| Type check                         | `local` |
-| Unit tests                         | `local` |
-| End-to-end tests                   | `local` |
-| CI                                 | `CI`    |
+| Check                              | Record        |
+| ---------------------------------- | ------------- |
+| PRD review round 1, fresh context  | `local`       |
+| PRD review round 2, fresh context  | `local`       |
+| Spec review round 1, fresh context | `local`       |
+| Spec review round 2, fresh context | `local`       |
+| Plan review round 1, fresh context | `local`       |
+| Plan review round 2, fresh context | `local`       |
+| `pnpm install --frozen-lockfile`   | `local`       |
+| `pnpm check`                       | `local`       |
+| Lint (markdownlint, prettier)      | `local`       |
+| Traceability check                 | `local`       |
+| Type check                         | `local`       |
+| Unit tests                         | `local`       |
+| End-to-end tests                   | `local`       |
+| CI                                 | `unavailable` |
 
 NEVER record a check as passed that did not run.
