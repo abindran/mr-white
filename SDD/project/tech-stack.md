@@ -4,11 +4,16 @@
 > the Zod 4.6.7 approval of 2026-12-18, and the
 > expo-build-properties 58.0.12 approval of 2026-12-18 are logged,
 > with the owner's exact words, in the Approvals table of the
-> feature `001` status file. Versions were read from the npm
-> registry, the Node.js release index, the Expo documentation, and
-> GitHub releases on 2026-12-03, and re-checked with their peer
-> ranges on 2026-12-18 at the Plan gate of feature `001`. A change
-> to this file needs the owner's approval.
+> feature `001` status file. The
+> `@react-native-async-storage/async-storage` 2.2.0 approval and the
+> expo-crypto 58.0.9 approval of 2026-12-19 are logged, with the
+> owner's exact words, in the Approvals table of the feature `002`
+> status file. Versions were read from the npm registry, the Node.js
+> release index, the Expo documentation, and GitHub releases on
+> 2026-12-03, re-checked with their peer ranges on 2026-12-18 at the
+> Plan gate of feature `001`, and extended for Feature `002`
+> persistence and Setup entropy on 2026-12-19. A change to this file
+> needs the owner's approval.
 
 ## Runtime
 
@@ -56,6 +61,25 @@
   feature `001` status file. Its peer range is `expo: *`, which
   accepts Expo 58.1.1. Expo 58.1.1 bundles it as `~58.0.12`, and
   58.0.12 is the newest version in that range.
+- MUST use `@react-native-async-storage/async-storage` 2.2.0. The
+  Plan gate check on 2026-12-19 for Feature `002` found that Expo
+  58.1.1 `bundledNativeModules.json` pins this package to exact
+  `2.2.0` (not a `~` range). The web entry uses
+  `window.localStorage`. Android and iOS use the native AsyncStorage
+  module. The owner approved this dependency on 2026-12-19. The
+  approval is the Dependency
+  (`@react-native-async-storage/async-storage` 2.2.0) row in the
+  Approvals table of the feature `002` status file. Its peer range
+  is `react-native: ^0.0.0-0 || >=0.65 <1.0`, which accepts React
+  Native 0.88.1.
+- MUST use expo-crypto 58.0.9. The Plan gate check on 2026-12-19 for
+  Feature `002` found that Expo 58.1.1 bundles `expo-crypto` as
+  `~58.0.9`. The newest version in that range is 58.0.9. Setup uses
+  its `getRandomValues` API to obtain the session seed on web,
+  Android, and iOS. The owner approved this dependency on
+  2026-12-19. The approval is the Dependency (expo-crypto 58.0.9)
+  row in the Approvals table of the feature `002` status file. Its
+  peer range is `expo: *`, which accepts Expo 58.1.1.
 - MUST NOT install an optional peer of Expo Router.
 - MUST NOT add a state library. Game state is React state and pure
   reducers.

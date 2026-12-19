@@ -13,9 +13,10 @@ PRD: [prd](../../prd/002-mr-white-game/prd.md).
 
 ## Phase
 
-Current phase: `Plan` (Gates 3 and 4 complete; Spec approved on
-2026-12-19; Spec document front matter stays `Ready`; feature
-`status` remains `Approved`; Gate 5 Plan starts after PR #7 is
+Current phase: `Tasks` (Gates 5 and 6 complete; Plan and both
+dependency pins approved on 2026-12-19; Plan document front matter is
+`Approved`; Spec document front matter stays `Ready`; feature
+`status` remains `Approved`; Gate 7 Tasks starts after PR #8 is
 squash-merged into `main`)
 
 ## Inputs
@@ -29,14 +30,25 @@ Owner decisions that are not gate approvals. Quotes only.
 | 2026-12-18 | PRD approval                    | Approved 002 PRD                                                                                                                                                         |
 | 2026-12-18 | Constitution carve-out approval | Approved constitution carve-out: allow revealing the eliminated player's role on vote-out and showing all roles and both words on the end-of-session summary.            |
 | 2026-12-19 | Spec approval                   | Approved 002 spec                                                                                                                                                        |
+| 2026-12-19 | Plan approval                   | Approved 002 Plan                                                                                                                                                        |
+| 2026-12-19 | Dependency pin approval         | Approved @react-native-async-storage/async-storage 2.2.0                                                                                                                 |
+| 2026-12-19 | Dependency pin approval         | Approved expo-crypto 58.0.9                                                                                                                                              |
 
 ## Approvals
 
-| Date       | Gate                   | Owner's words                                                                                                                                                 |
-| ---------- | ---------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| 2026-12-18 | PRD                    | Approved 002 PRD                                                                                                                                              |
-| 2026-12-18 | Constitution carve-out | Approved constitution carve-out: allow revealing the eliminated player's role on vote-out and showing all roles and both words on the end-of-session summary. |
-| 2026-12-19 | Spec                   | Approved 002 spec                                                                                                                                             |
+| Date       | Gate                                                           | Owner's words                                                                                                                                                 |
+| ---------- | -------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 2026-12-18 | PRD                                                            | Approved 002 PRD                                                                                                                                              |
+| 2026-12-18 | Constitution carve-out                                         | Approved constitution carve-out: allow revealing the eliminated player's role on vote-out and showing all roles and both words on the end-of-session summary. |
+| 2026-12-19 | Spec                                                           | Approved 002 spec                                                                                                                                             |
+| 2026-12-19 | Plan                                                           | Approved 002 Plan                                                                                                                                             |
+| 2026-12-19 | Dependency (`@react-native-async-storage/async-storage` 2.2.0) | Approved @react-native-async-storage/async-storage 2.2.0                                                                                                      |
+| 2026-12-19 | Dependency (`expo-crypto` 58.0.9)                              | Approved expo-crypto 58.0.9                                                                                                                                   |
+
+The Plan row and both Dependency rows were recorded from the owner's
+reply
+`Approved 002 Plan, Approved @react-native-async-storage/async-storage 2.2.0, Approved expo-crypto 58.0.9`
+on 2026-12-19.
 
 ## Findings
 
@@ -192,7 +204,72 @@ round-2 reviewer.
 Spec document front matter stays `Ready` (never `Approved`). Feature
 `status` stays `Approved` to match the PRD. The owner approved the
 Spec on 2026-12-19 with the words `Approved 002 spec`. Gates 3 and 4
-are complete. Gate 5 Plan starts after PR #7 is squash-merged.
+are complete.
+
+### Plan reviews
+
+Artifact: `SDD/specs/002-mr-white-game/plan.md`.
+Source Spec: `SDD/specs/002-mr-white-game/spec.md`.
+Source PRD: `SDD/prd/002-mr-white-game/prd.md`.
+
+### 2026-12-19, Plan review 1
+
+Blockers: 1. Should-fix: 5. Nit: 2. Verdict: `Changes needed`.
+
+Blocker, fixed before round 2:
+
+- `plan.md` Setup entropy used global `crypto.getRandomValues`, which
+  is not guaranteed on React Native Android/iOS and is not an
+  approved tech-stack API. Fixed by proposing `expo-crypto` `58.0.9`
+  (Expo 58.1.1 bundled `~58.0.9`) as a second PENDING OWNER APPROVAL
+  pin, same pattern as AsyncStorage.
+
+Should-fix findings, all fixed before round 2:
+
+- Thin `REQ-UI-001`–`008` product rules. Expanded per-screen behavior.
+- `REQ-GAM-005` omitted tied-voter legal-target rule. Locked in plan.
+- Different-seeds `REQ-GAM-001` property coverage missing. Added.
+- UI E2E case ids collapsed into one row. Split into per-REQ cases.
+- FNV encoding and mix-string join rule ambiguous. Pinned
+  `TextEncoder` UTF-8 and `join("\u0000", fields)` with no trailing
+  separator.
+
+Nits, fixed before round 2:
+
+- Mix-string template implied a trailing `\u0000`. Clarified.
+- Screen secret invariants omitted Guess / Setup. Extended component
+  coverage list.
+
+### 2026-12-19, Plan review 2 (last round)
+
+The reviewer was a new fresh subagent and received file paths only.
+Blockers: 0. Should-fix: 1. Nit: 1. Verdict: `Pass`.
+No third round. The Should-fix and Nit below were fixed after this
+round and were not re-reviewed. There is no open Blocker. There is no
+leftover Should-fix or Nit.
+
+Should-fix, fixed after round 2:
+
+- `status.md` Findings lacked Plan review subsections. Added this
+  Plan reviews section with both rounds.
+
+Nit, fixed after round 2:
+
+- `plan.md` speaking-order Fisher-Yates input order was golden-locked
+  but not stated in prose next to the shuffle rule. Added explicit
+  pre-shuffle array-order sentences for speaking-order, tie-break,
+  player-order, and role-bag.
+
+Round-1 focus items (expo-crypto pin, UI depth, GAM-005 revote
+targets, different-seeds properties, per-REQ E2E case ids, FNV
+encoding/join) were confirmed resolved by the round-2 reviewer.
+
+Plan document front matter is `Approved`. Feature `status` stays
+`Approved` to match the PRD. Spec document front matter stays
+`Ready`. Gates 5 and 6 are complete with owner Plan approval and both
+dependency pin approvals logged above. The pins are listed in the
+tech stack and remain uninstalled in `package.json` until Tasks /
+Implement. Gate 7 Tasks starts after PR #8 is squash-merged.
 
 ## Validation
 
@@ -204,6 +281,8 @@ Each check is one of `local`, `CI`, `unavailable`, or `not applicable`.
 | PRD review round 2, fresh context  | `local` |
 | Spec review round 1, fresh context | `local` |
 | Spec review round 2, fresh context | `local` |
+| Plan review round 1, fresh context | `local` |
+| Plan review round 2, fresh context | `local` |
 | `pnpm install --frozen-lockfile`   | `local` |
 | `pnpm check`                       | `local` |
 | Lint (markdownlint, prettier)      | `local` |
