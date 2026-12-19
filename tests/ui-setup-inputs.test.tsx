@@ -5,12 +5,10 @@ import { SetupScreen } from "../src/screens/SetupScreen.tsx";
 
 type StartSetupInput = Omit<SetupInput, "seed">;
 
-const mockStartSetup = jest.fn(
-  (input: StartSetupInput): Promise<void> => {
-    void input;
-    return Promise.resolve();
-  },
-);
+const mockStartSetup = jest.fn((input: StartSetupInput): Promise<void> => {
+  void input;
+  return Promise.resolve();
+});
 
 jest.mock("../src/session/SessionProvider.tsx", () => ({
   useSession: () => ({
