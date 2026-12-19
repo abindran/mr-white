@@ -192,19 +192,19 @@ Spec document front matter is `Ready`. Feature `status` stays
 
 Each check is one of `local`, `CI`, `unavailable`, or `not applicable`.
 
-| Check                              | Record           |
-| ---------------------------------- | ---------------- |
-| PRD review round 1, fresh context  | `local`          |
-| PRD review round 2, fresh context  | `local`          |
-| Spec review round 1, fresh context | `local`          |
-| Spec review round 2, fresh context | `local`          |
-| `pnpm install --frozen-lockfile`   | `local`          |
-| `pnpm check`                       | `local`          |
-| Lint (markdownlint, prettier)      | `local`          |
-| Traceability check                 | `local`          |
-| Type check                         | `local`          |
-| Unit tests                         | `local`          |
-| End-to-end tests                   | `local`          |
-| CI                                 | `not applicable` |
+| Check                              | Record  |
+| ---------------------------------- | ------- |
+| PRD review round 1, fresh context  | `local` |
+| PRD review round 2, fresh context  | `local` |
+| Spec review round 1, fresh context | `local` |
+| Spec review round 2, fresh context | `local` |
+| `pnpm install --frozen-lockfile`   | `local` |
+| `pnpm check`                       | `local` |
+| Lint (markdownlint, prettier)      | `local` |
+| Traceability check                 | `local` |
+| Type check                         | `local` |
+| Unit tests                         | `local` |
+| End-to-end tests                   | `local` |
+| CI                                 | `CI`    |
 
 NEVER record a check as passed that did not run.
