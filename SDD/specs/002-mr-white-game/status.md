@@ -13,8 +13,8 @@ PRD: [prd](../../prd/002-mr-white-game/prd.md).
 
 ## Phase
 
-Current phase: `Spec` (PRD approved; waiting for Gate 3 Spec after
-PR #6 is squash-merged into `main`)
+Current phase: `Spec` (Spec document `Ready` after Gate 4; waiting
+for owner Spec approval; feature `status` remains `Approved`)
 
 ## Inputs
 
@@ -107,21 +107,104 @@ Round-1 focus items (supersedes, changed HRN requirements, speaking
 order, opposing-role setup, revote self-vote, JS-off SEO scenarios)
 were confirmed resolved by the round-2 reviewer.
 
+### Spec reviews
+
+Artifact: `SDD/specs/002-mr-white-game/spec.md`.
+Source PRD: `SDD/prd/002-mr-white-game/prd.md`.
+Shipped precedent: `SDD/specs/001-harness-and-ci/spec.md`.
+
+### 2026-12-19, Spec review 1
+
+Blockers: 2. Should-fix: 5. Nit: 2. Verdict: `Changes needed`.
+
+Blockers:
+
+- `spec.md:195` / `spec.md:279` / `spec.md:65` Changed `REQ-HRN-018` is
+  claimed "specified in full" but route-file discovery and route-path
+  computation are only by reference to Feature `001` Spec. When this
+  feature is `Delivered`, Feature `001` Spec is dropped from the live
+  set; the algorithm must live in this Spec's `REQ-HRN-018` or Shared
+  contracts body now (Feature `001` precedent).
+- `spec.md:358` Speaking-order inputs use undefined `stable name
+order`, while `tie-break` already pins `ascending trimmed-name
+order`. Determinism contracts are ambiguous without a pinned
+  comparator (for example ascending `localeCompare(..., "en")` on
+  trimmed names).
+
+Should-fix:
+
+- `spec.md:691` Setup seed UI is left as `may be owner-hidden or
+advanced` with an entropy fallback; Spec must pick one testable
+  product behavior.
+- `spec.md:656` Excluded pair-identity persistence has no data shape
+  (versioned document or keys) comparable to the Scoreboard record
+  contract; write-failure "follow scoreboard rules" does not map
+  cleanly (scoreboard retries on next score change).
+- `spec.md:426` Role multiset construction order before `role-bag`
+  shuffle is not pinned (Civilian then Undercover then MrWhite vs any
+  other concatenation), so golden bytes for `role-bag` are underspecified.
+- `spec.md:366` Different-seeds acceptance criterion omits the Shared
+  contracts caveat that the setup and word list must allow more than
+  one distinct outcome (`spec.md:96`).
+- `spec.md:191` / `spec.md:902` Scoreboard reset write-failure behavior
+  is defined in Shared contracts but has no Given/When/Then under
+  `REQ-SCR-002`.
+
+Nits:
+
+- `spec.md:520` Impossible self-tied-only revote prose is explanatory
+  noise and hard to test as written.
+- `spec.md:124` Word-pair contract requires `English terms` with no
+  machine-checkable rule beyond non-empty trimmed distinct strings.
+
+All Blockers and Should-fix findings from round 1 were fixed before
+round 2. Round-1 Nits were also addressed before round 2.
+
+### 2026-12-19, Spec review 2 (last round)
+
+The reviewer was a new fresh subagent and received file paths only.
+Blockers: 0. Should-fix: 1. Nit: 1. Verdict: `Pass`.
+No third round. The Should-fix and Nit below were fixed after this
+round and were not re-reviewed. There is no open Blocker. There is no
+leftover Should-fix or Nit.
+
+Should-fix, fixed after round 2:
+
+- `spec.md:33` Spec document `status` omitted `Delivered`. Restored
+  `Draft` / `Ready` / `Delivered` (Deliver gate only); `Approved`
+  remains forbidden on this file.
+
+Nit, fixed after round 2:
+
+- `spec.md:302` `REQ-HRN-001` still said route list is computed "as
+  Feature `001` shipped". Pointed at Shared contracts Route files
+  instead.
+
+Round-1 focus items (inlined route algorithm, stable name order, seed
+UI lock, last-pair shape, role-bag construction order, different-seeds
+caveat, reset write-failure GWT) were confirmed resolved by the
+round-2 reviewer.
+
+Spec document front matter is `Ready`. Feature `status` stays
+`Approved` until the owner approves the Spec.
+
 ## Validation
 
 Each check is one of `local`, `CI`, `unavailable`, or `not applicable`.
 
-| Check                             | Record  |
-| --------------------------------- | ------- |
-| PRD review round 1, fresh context | `local` |
-| PRD review round 2, fresh context | `local` |
-| `pnpm install --frozen-lockfile`  | `local` |
-| `pnpm check`                      | `local` |
-| Lint (markdownlint, prettier)     | `local` |
-| Traceability check                | `local` |
-| Type check                        | `local` |
-| Unit tests                        | `local` |
-| End-to-end tests                  | `local` |
-| CI                                | `CI`    |
+| Check                              | Record           |
+| ---------------------------------- | ---------------- |
+| PRD review round 1, fresh context  | `local`          |
+| PRD review round 2, fresh context  | `local`          |
+| Spec review round 1, fresh context | `local`          |
+| Spec review round 2, fresh context | `local`          |
+| `pnpm install --frozen-lockfile`   | `local`          |
+| `pnpm check`                       | `local`          |
+| Lint (markdownlint, prettier)      | `local`          |
+| Traceability check                 | `local`          |
+| Type check                         | `local`          |
+| Unit tests                         | `local`          |
+| End-to-end tests                   | `local`          |
+| CI                                 | `not applicable` |
 
 NEVER record a check as passed that did not run.
