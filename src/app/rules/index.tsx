@@ -68,6 +68,9 @@ export default function RulesScreen(): ReactElement {
         <meta property="og:url" content={canonical} />
         <script type="application/ld+json">{JSON.stringify(jsonLd)}</script>
       </Head>
+      <Link href="/" accessibilityRole="link" style={styles.link}>
+        Back to Mr. White
+      </Link>
       <GameCard animateEnter>
         <Text accessibilityRole="header" style={[styles.title, inkTextStyle]}>
           How to play
@@ -88,9 +91,6 @@ export default function RulesScreen(): ReactElement {
           <Text style={inkTextStyle}>{section.body}</Text>
         </GameCard>
       ))}
-      <Link href="/" accessibilityRole="link" style={styles.link}>
-        Back to Mr. White
-      </Link>
     </ScreenShell>
   );
 }
