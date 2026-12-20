@@ -11,6 +11,7 @@ export default function createAppConfig({ config }: ConfigContext): ExpoConfig {
     name: "Mr. White",
     slug: "mr-white",
     scheme: "mrwhite",
+    owner: "uyilorg",
     version: "1.0.0",
     orientation: "portrait",
     userInterfaceStyle: "light",
@@ -33,12 +34,21 @@ export default function createAppConfig({ config }: ConfigContext): ExpoConfig {
         {
           android: {
             minSdkVersion: 24,
+            buildArchs: ["arm64-v8a"],
+            enableMinifyInReleaseBuilds: true,
+            enableShrinkResourcesInReleaseBuilds: true,
+            useLegacyPackaging: true,
           },
         },
       ],
     ],
     experiments: {
       typedRoutes: true,
+    },
+    extra: {
+      eas: {
+        projectId: "db773ffc-2651-4fc4-acb0-042264869b5a",
+      },
     },
   };
 }
