@@ -1,5 +1,5 @@
 ---
-status: Approved
+status: Delivered
 supersedes:
   - SDD/prd/001-harness-and-ci/prd.md
 ---

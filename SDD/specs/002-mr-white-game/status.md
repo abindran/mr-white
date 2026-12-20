@@ -1,5 +1,5 @@
 ---
-status: Approved
+status: Delivered
 ---
 
 # Status
@@ -13,11 +13,14 @@ PRD: [prd](../../prd/002-mr-white-game/prd.md).
 
 ## Phase
 
-Current phase: `Verify` (Gates 7 through 10 complete; Tasks,
-Implement, Tests, and code review done on branch
-`feature__002_mr_white_game`; Spec document front matter stays
-`Ready`; feature `status` remains `Approved`; Gate 12 Deliver is a
-separate PR after this change merges)
+Current phase: `Deliver`
+
+PR #9 (`feature__002_mr_white_game`) merged into `main` at
+`a12b381` on 2026-12-20. Gate 12 Deliver sets feature `status` to
+`Delivered` on the PRD and this file, sets Spec document front matter
+to `Delivered`, and re-lists kept Feature `001` requirement IDs under
+the Feature `002` Spec Requirements section so this Spec is the live
+source after superseding Feature `001`.
 
 ## Inputs
 
@@ -201,10 +204,11 @@ UI lock, last-pair shape, role-bag construction order, different-seeds
 caveat, reset write-failure GWT) were confirmed resolved by the
 round-2 reviewer.
 
-Spec document front matter stays `Ready` (never `Approved`). Feature
-`status` stays `Approved` to match the PRD. The owner approved the
-Spec on 2026-12-19 with the words `Approved 002 spec`. Gates 3 and 4
-are complete.
+Spec document front matter was `Ready` through Verify (never
+`Approved`). Feature `status` was `Approved` through Verify. The owner
+approved the Spec on 2026-12-19 with the words `Approved 002 spec`.
+Gates 3 and 4 are complete. Gate 12 Deliver sets Spec front matter and
+feature `status` to `Delivered`.
 
 ### Plan reviews
 
@@ -264,10 +268,10 @@ Round-1 focus items (expo-crypto pin, UI depth, GAM-005 revote
 targets, different-seeds properties, per-REQ E2E case ids, FNV
 encoding/join) were confirmed resolved by the round-2 reviewer.
 
-Plan document front matter is `Approved`. Feature `status` stays
-`Approved` to match the PRD. Spec document front matter stays
-`Ready`. Gates 5 and 6 are complete with owner Plan approval and both
-dependency pin approvals logged above.
+Plan document front matter is `Approved`. Gates 5 and 6 are complete
+with owner Plan approval and both dependency pin approvals logged
+above. Gate 12 Deliver sets feature `status` and Spec front matter to
+`Delivered`.
 
 ### Code reviews
 
@@ -339,24 +343,34 @@ Round-1 focus items were confirmed resolved by the round-2 reviewer.
 
 Each check is one of `local`, `CI`, `unavailable`, or `not applicable`.
 
-| Check                              | Record  |
-| ---------------------------------- | ------- |
-| PRD review round 1, fresh context  | `local` |
-| PRD review round 2, fresh context  | `local` |
-| Spec review round 1, fresh context | `local` |
-| Spec review round 2, fresh context | `local` |
-| Plan review round 1, fresh context | `local` |
-| Plan review round 2, fresh context | `local` |
-| Code review round 1, fresh context | `local` |
-| Code review round 2, fresh context | `local` |
-| `pnpm install --frozen-lockfile`   | `local` |
-| `pnpm check`                       | `local` |
-| Lint (markdownlint, prettier)      | `local` |
-| Traceability check                 | `local` |
-| Type check                         | `local` |
-| Unit tests                         | `local` |
-| End-to-end tests                   | `local` |
-| SEO tests                          | `local` |
-| CI                                 | `CI`    |
+| Check                                             | Record        |
+| ------------------------------------------------- | ------------- |
+| PRD review round 1, fresh context                 | `local`       |
+| PRD review round 2, fresh context                 | `local`       |
+| Spec review round 1, fresh context                | `local`       |
+| Spec review round 2, fresh context                | `local`       |
+| Plan review round 1, fresh context                | `local`       |
+| Plan review round 2, fresh context                | `local`       |
+| Code review round 1, fresh context                | `local`       |
+| Code review round 2, fresh context                | `local`       |
+| Relative link check of the Markdown files         | `local`       |
+| Frozen install (`pnpm install --frozen-lockfile`) | `local`       |
+| Install check (`pnpm install:check`)              | `local`       |
+| Lint (`pnpm lint`)                                | `local`       |
+| Format check (`pnpm format:check`)                | `local`       |
+| Type check (`pnpm typecheck`)                     | `local`       |
+| Unit tests (`pnpm test`)                          | `local`       |
+| Web export (`pnpm export:web`)                    | `local`       |
+| Determinism (`pnpm determinism`)                  | `local`       |
+| End-to-end tests (`pnpm test:e2e`)                | `local`       |
+| SEO tests (`pnpm test:seo`)                       | `local`       |
+| Traceability check (`pnpm traceability`)          | `local`       |
+| Docs (`pnpm run docs`)                            | `local`       |
+| All checks (`pnpm check`)                         | `local`       |
+| CI                                                | `CI`          |
+| `REQ-HRN-001` Android and iOS build scenario      | `unavailable` |
+| `REQ-UI-008` native launch scenario               | `unavailable` |
+| `REQ-HRN-015` production deploy scenario          | `unavailable` |
+| `REQ-HRN-016` native build scenarios              | `unavailable` |
 
 NEVER record a check as passed that did not run.
