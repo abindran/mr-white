@@ -29,7 +29,7 @@ export function SetupScreen(): ReactElement {
   return (
     <View style={styles.container}>
       <Text accessibilityRole="header">Setup</Text>
-      <Text>Player count</Text>
+      <Text accessible={false}>Players</Text>
       <TextInput
         accessibilityLabel="Player count"
         keyboardType="number-pad"
@@ -42,14 +42,14 @@ export function SetupScreen(): ReactElement {
         }}
         style={styles.input}
       />
-      <Text>Player names (comma separated)</Text>
+      <Text accessible={false}>Player names (comma separated)</Text>
       <TextInput
         accessibilityLabel="Player names"
         value={namesText}
         onChangeText={setNamesText}
         style={styles.input}
       />
-      <Text>Civilians</Text>
+      <Text accessible={false}>Civilians</Text>
       <TextInput
         accessibilityLabel="Civilian count"
         keyboardType="number-pad"
@@ -62,7 +62,7 @@ export function SetupScreen(): ReactElement {
         }}
         style={styles.input}
       />
-      <Text>Undercovers</Text>
+      <Text accessible={false}>Undercovers</Text>
       <TextInput
         accessibilityLabel="Undercover count"
         keyboardType="number-pad"
@@ -75,7 +75,7 @@ export function SetupScreen(): ReactElement {
         }}
         style={styles.input}
       />
-      <Text>Mr. White</Text>
+      <Text accessible={false}>Mr. White</Text>
       <TextInput
         accessibilityLabel="Mr White count"
         keyboardType="number-pad"
@@ -97,7 +97,7 @@ export function SetupScreen(): ReactElement {
         onPress={onStart}
         style={styles.button}
       >
-        <Text>Start session</Text>
+        <Text accessible={false}>Start session</Text>
       </Pressable>
       <Pressable
         accessibilityRole="button"
@@ -105,7 +105,7 @@ export function SetupScreen(): ReactElement {
         onPress={goLanding}
         style={styles.button}
       >
-        <Text>Back to home</Text>
+        <Text accessible={false}>Back to home</Text>
       </Pressable>
     </View>
   );

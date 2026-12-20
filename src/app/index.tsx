@@ -60,7 +60,7 @@ export default function HomeScreen(): ReactElement {
         onPress={goSetup}
         style={styles.button}
       >
-        <Text>Start setup</Text>
+        <Text accessible={false}>Start setup</Text>
       </Pressable>
       <Link href="/rules" accessibilityRole="link">
         How to play
@@ -71,7 +71,7 @@ export default function HomeScreen(): ReactElement {
         onPress={goScoreboard}
         style={styles.button}
       >
-        <Text>Scoreboard</Text>
+        <Text accessible={false}>Scoreboard</Text>
       </Pressable>
     </View>
   );

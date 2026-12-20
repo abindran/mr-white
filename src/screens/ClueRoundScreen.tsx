@@ -38,7 +38,7 @@ export function ClueRoundScreen(): ReactElement {
         }}
         style={styles.button}
       >
-        <Text>Next speaker</Text>
+        <Text accessible={false}>Next speaker</Text>
       </Pressable>
     </View>
   );

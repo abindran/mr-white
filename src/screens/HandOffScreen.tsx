@@ -28,7 +28,7 @@ export function HandOffScreen(): ReactElement {
         }}
         style={styles.button}
       >
-        <Text>{holder} is ready</Text>
+        <Text accessible={false}>{holder} is ready</Text>
       </Pressable>
     </View>
   );
