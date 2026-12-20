@@ -1,5 +1,5 @@
 ---
-status: Ready
+status: Approved
 ---
 
 # Status
@@ -13,7 +13,7 @@ PRD: [prd](../../prd/003-native-preview/prd.md).
 
 ## Phase
 
-Current phase: `PRD`
+Current phase: `Spec`
 
 ## Inputs
 
@@ -22,12 +22,16 @@ Owner decisions that are not gate approvals. Quotes only.
 | Date       | Source                         | Owner's words                                                                                                                                                                                                                                                                                                                                                                                                                            |
 | ---------- | ------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | 2026-12-20 | Cloud agent implementation ask | Add a starter native mobile preview and screenshot workflow for `abindran/mr-white` using Maestro and GitHub Actions so an LLM (or developer) can visually preview and smoke-test the native Android and iOS app on demand and on PRs. Shared Maestro YAML under `automation/maestro/`, opt-in `.github/workflows/native-preview.yml` on `workflow_dispatch` and PRs labeled `native-preview`, iOS Simulator job, local scripts, README. |
+| 2026-12-20 | PRD approval                   | Approved 003 PRD                                                                                                                                                                                                                                                                                                                                                                                                                         |
 
 ## Approvals
 
-| Date | Gate | Owner's words |
-| ---- | ---- | ------------- |
-|      |      |               |
+| Date       | Gate | Owner's words    |
+| ---------- | ---- | ---------------- |
+| 2026-12-20 | PRD  | Approved 003 PRD |
+
+The PRD row was recorded from the owner's reply `Approved 003 PRD`
+on 2026-12-20.
 
 ## Findings
 
@@ -87,9 +91,87 @@ Nit leftovers, fixed after round 2:
 - Unlabeled-PR runtime GWT replaced with a file-level comparison of
   `ci.yml` and `native-preview.yml`.
 
+### Spec reviews
+
+Artifact: `SDD/specs/003-native-preview/spec.md`.
+Source PRD: `SDD/prd/003-native-preview/prd.md`.
+
+### 2026-12-20, Spec review 1
+
+Blockers: 3. Should-fix: 4. Nit: 3. Verdict: `Changes needed`.
+
+Blockers, fixed before round 2:
+
+- Secret-reference pattern left the dot unescaped. Escaped it as in
+  shipped `REQ-HRN-013`.
+- Label opt-in was not mechanical: required `labeled` in
+  `pull_request.types` and a job `if` gate containing
+  `workflow_dispatch`, `native-preview`, and `pull_request`.
+- Simulator hardcode rule exempted `simctl` boots. A boot step is now
+  any `run` containing `simctl boot`, and it hardcodes when that
+  `run` contains `iPhone` or `iPad`.
+
+Should-fix findings, fixed before round 2:
+
+- `when:` no longer counts as a platform fork unless nested keys are
+  `platform`, `android`, or `ios`. `[REQ-NPV-003]` scans every Maestro
+  flow file.
+- Dropped the "store build" label; step `run` values use the
+  `REQ-HRN-016` mechanical test.
+- `[REQ-NPV-005]` now checks step order and 40-character lowercase hex
+  SHA pins with no tag or branch.
+- Shared contracts apply to every requirement. `[REQ-NPV-001]` now
+  asserts `Mr. White` and `Start setup`, and bans invented `testID`
+  selectors.
+
+Nits, fixed before round 2:
+
+- Removed unused "Output names a thing" boilerplate.
+- Open question 1 wait now covers `REQ-NPV-001` through `REQ-NPV-007`,
+  including layout items (c) through (e).
+- Normative sentences use `the system shall`. `[REQ-NPV-006]` also
+  asserts `scripts.check` omits `expo prebuild` and `xcodebuild`.
+
+### 2026-12-20, Spec review 2 (last round)
+
+Blockers: 0. Should-Fix: 9. Nit: 3. Verdict: `Pass`.
+No third round. Findings below were fixed after this round and were
+not re-reviewed. There is no open Blocker.
+
+Prior round items independently checked: secret regex escaped;
+`labeled` plus job `if` gate added; Simulator boot is no longer
+exempt; visibility-only `when:` is not a fork; `REQ-NPV-003` scans
+every flow file; `REQ-HRN-016` is the shipped `run`-value test; SHA
+pins are 40 lowercase hex; live UI strings match current `src/`;
+Open question 1 gates `REQ-NPV-001` through `REQ-NPV-007`.
+
+Should-Fix leftovers, fixed after round 2:
+
+- Label-gate is now an exact `if` expression, not a substring check.
+- Hardcoding is booting with an `iPhone`/`iPad` token on the
+  `simctl boot` line; listing available names is allowed.
+- Boot-step detection no longer matches `simctl bootstatus`.
+- Platform fork also includes `maestro.platform`.
+- `[REQ-NPV-005]` names checkout, pnpm setup, Node setup, frozen
+  install, prebuild, `xcodebuild`, `simctl list`, `simctl boot`,
+  `simctl install`, Maestro, and `upload-artifact`.
+- `[REQ-NPV-002]` checks screenshot order and setup values.
+- This feature shall leave `.github/workflows/ci.yml` unchanged.
+- `[REQ-NPV-001]` bans `testID` and YAML key `id:`.
+
+Nit leftovers, fixed after round 2:
+
+- GWT now uses the hardcode rule.
+- Home title is cited from `src/seo/constants.ts`.
+
+Nit leftover, not changed:
+
+- Secret matching follows shipped `REQ-HRN-013` and does not match
+  `secrets['NAME']` form.
+
 ### Pending
 
-None for the PRD review gate. Owner PRD approval is next.
+None for the Spec review gate. Owner Spec approval is next.
 
 ## Validation
 
@@ -99,7 +181,8 @@ Each check is one of `local`, `CI`, `unavailable`, or `not applicable`.
 | ------------------------------------------------- | ---------------- |
 | PRD review round 1, fresh context                 | `local`          |
 | PRD review round 2, fresh context                 | `local`          |
-| Spec review, fresh context                        | `not applicable` |
+| Spec review round 1, fresh context                | `local`          |
+| Spec review round 2, fresh context                | `local`          |
 | Plan review, fresh context                        | `not applicable` |
 | Code review, fresh context                        | `not applicable` |
 | Relative link check of the Markdown files         | `local`          |
