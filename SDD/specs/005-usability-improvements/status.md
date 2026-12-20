@@ -1,5 +1,5 @@
 ---
-status: Ready
+status: Approved
 ---
 
 # Status
@@ -8,26 +8,33 @@ File: `SDD/specs/005-usability-improvements/status.md`.
 
 Feature: `005` Pass-and-play usability improvements.
 PRD: [prd](../../prd/005-usability-improvements/prd.md).
+Spec: [spec](spec.md).
 
 `status` values and transitions: [workflow](../../_shared/workflow.md).
 
 ## Phase
 
-Current phase: `PRD`
+Current phase: `Spec`
 
 ## Inputs
 
 Owner decisions that are not gate approvals. Quotes only.
 
-| Date       | Source                   | Owner's words                                                                                                                                 |
-| ---------- | ------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------- |
-| 2026-12-20 | Cloud agent PRD gate ask | Draft Feature `005` PRD from the Feature `004` usability audit (R1–R18). PRD gate only. Stop for owner approval. Builds on `004` visual base. |
+| Date       | Source                | Owner's words                                                                                                                                                                                                                                                                                                                                                                                              |
+| ---------- | --------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 2026-12-20 | Cloud agent PRD ask   | Draft the SDD PRD for Feature `005` (`005-usability-improvements`) … STOP at the PRD gate for owner approval.                                                                                                                                                                                                                                                                                              |
+| 2026-12-20 | PRD approval defaults | Approved 005 PRD … with all proposed defaults (keep P0 R1–R10, P1 R11–R15, P2 R16–R18; Confirm vote; hold-to-reveal + accessible non-hold control; Setup steppers + one name field per player with synced Maestro/Playwright updates; 4-player default 3 Civ / 1 UC / 0 MW; Summary primary CTA = Play again with same players; web hold-to-reveal matching native with the accessible non-hold fallback). |
 
 ## Approvals
 
-| Date | Gate | Owner's words |
-| ---- | ---- | ------------- |
-|      |      |               |
+| Date       | Gate | Owner's words    |
+| ---------- | ---- | ---------------- |
+| 2026-12-20 | PRD  | Approved 005 PRD |
+|            |      |                  |
+
+The PRD row was recorded from the owner's reply `Approved 005 PRD` on
+2026-12-20, which approved the Feature `005` PRD and all proposed
+defaults listed under Inputs.
 
 ## Findings
 
@@ -42,66 +49,59 @@ Artifact: `SDD/prd/005-usability-improvements/prd.md`.
 
 Blockers: 1. Should-Fix: 5. Nit: 3. Verdict: `Changes needed`.
 
-Blocker and Should-Fix findings, fixed before round 2:
-
-- Listed Feature `002` `REQ-UI-001` / `REQ-UI-003` and Feature `004`
-  `REQ-VIS-005` as `changed` with carve-outs instead of a blanket
-  kept claim.
-- Aligned Summary CTA to single primary Play again with same players;
-  Open question 3 confirms or replaces that default.
-- Web safe-area top inset is `shall` when present, with an explicit
-  no-inset web carve-out.
-- Hold-to-reveal gained a required non-hold path (refined in round 2).
-- Setup keyboard GWT uses per-player name field wording.
-- Vote GWT gained a Revote confirm scenario.
-- Thumb-zone Decision row added.
-
-Nits from round 1 were accepted or addressed in Decisions.
-
 #### 2026-12-20, PRD review 2 (last round)
 
 Blockers: 1. Should-Fix: 4. Nit: 2. Verdict: `Changes needed`.
+No third round. Findings were fixed after this round. No open Blocker.
+
+### Spec reviews
+
+Artifact: `SDD/specs/005-usability-improvements/spec.md`.
+
+#### 2026-12-20, Spec review 1
+
+Blockers: 4. Should-Fix: 9. Nit: 5. Verdict: `Changes needed`.
+
+Blocker and Should-Fix findings, fixed before round 2:
+
+- Separated roster-length auto-suggest from role stepper clamping;
+  locked compensation-order steppers; locked fresh names
+  `Ada`/`Bea`/`Cal`/`Deb`.
+- Thumb-zone CTAs stay on `color.card`; Clue Round included.
+- Guess requires visible `Civilian word` label/placeholder.
+- Error/destructive contrast, Vote selected/disabled Confirm,
+  Reveal Show/Hide semantics, Rules footer a11y labels, VIS-007
+  automation updates, Clue Round amber/`Current speaker`,
+  remember-group tests, Elimination chips for all roles, Add/Remove
+  bounds.
+
+#### 2026-12-20, Spec review 2 (last round)
+
+Blockers: 1. Should-Fix: 3. Nit: 2. Verdict: `Changes needed`.
 No third round. Findings below were fixed after this round and were
 not re-reviewed. There is no open Blocker.
 
-Prior round topics checked independently: Changes amendments;
-Summary CTA naming; web safe-area shall-with-carve-out; keyboard GWT;
-Vote/Revote GWTs; hold non-hold path presence.
-
 Blocker leftover, fixed after round 2:
 
-- `REQ-UX-011` hold-only `shall` contradicted the alternate path;
-  hold rule now scopes to the hold control; visible on-screen
-  non-hold control is required; Changes/`REQ-UI-003` aligned.
+- Role stepper clamping used always-adjust-civilians (Civilian
+  steppers no-ops; `(3,0,1)` unreachable). Replaced with
+  compensation-order tries so `Increase Mr White` from `(3,1,0)`
+  reaches `(3,0,1)`.
 
 Should-Fix leftovers, fixed after round 2:
 
-- Non-hold path must be a visible on-screen control; accessibility
-  action may mirror it but cannot be the only path.
-- Reveal holder name cue stays visible while the secret is covered.
-- Done / Hide secret `shall` advance after either viewing path.
-- Decisions Supersedes cell names the `REQ-UI-*` / `REQ-VIS-005`
-  amendments.
+- `REQ-UX-011` press tests include pointer leave.
+- `REQ-UX-013` corrupt-storage GWT added.
+- `REQ-UX-007` asserts `Current speaker` label pin.
 
-Nit leftovers, fixed after round 2:
+Nit leftovers (optional; not re-reviewed):
 
-- Automation churn list uses Play again with same players.
-
-Nit leftover not re-reviewed (optional Spec polish):
-
-- Web safe-area GWT could add an explicit Feature `004` padding
-  fallback scenario when no inset is present.
+- Default names are Spec-locked; not restated in PRD Decisions.
+- Status Spec-review rows updated in this edit.
 
 ### Pending
 
-Owner PRD approval is next. Example words: `Approved 005 PRD`.
-
-Open questions for the owner (in the PRD):
-
-1. P2 deferrals for R16–R18.
-2. Default Mr. White count for four players.
-3. Confirm Summary primary CTA default.
-4. Hold-to-reveal behavior on web.
+Owner Spec approval is next. Example words: `Approved 005 Spec`.
 
 ## Validation
 
@@ -111,7 +111,8 @@ Each check is one of `local`, `CI`, `unavailable`, or `not applicable`.
 | ------------------------------------------------- | ---------------- |
 | PRD review round 1, fresh context                 | `local`          |
 | PRD review round 2, fresh context                 | `local`          |
-| Spec review, fresh context                        | `not applicable` |
+| Spec review round 1, fresh context                | `local`          |
+| Spec review round 2, fresh context                | `local`          |
 | Plan review, fresh context                        | `not applicable` |
 | Code review, fresh context                        | `not applicable` |
 | Relative link check of the Markdown files         | `local`          |
@@ -128,4 +129,4 @@ Each check is one of `local`, `CI`, `unavailable`, or `not applicable`.
 | Traceability check (`pnpm traceability`)          | `local`          |
 | Docs (`pnpm run docs`)                            | `local`          |
 | All checks (`pnpm check`)                         | `local`          |
-| CI                                                | `CI`             |
+| CI                                                | `unavailable`    |
