@@ -28,7 +28,7 @@ export default function createAppConfig({ config }: ConfigContext): ExpoConfig {
       bundler: "metro",
     },
     plugins: [
-      "expo-router",
+      ["expo-router", { origin: "https://mrwhite.uyil.org" }],
       [
         "expo-build-properties",
         {
