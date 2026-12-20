@@ -13,7 +13,7 @@ PRD: [prd](../../prd/003-native-preview/prd.md).
 
 ## Phase
 
-Current phase: `Plan`
+Current phase: `Implement`
 
 ## Inputs
 
@@ -24,6 +24,8 @@ Owner decisions that are not gate approvals. Quotes only.
 | 2026-12-20 | Cloud agent implementation ask | Add a starter native mobile preview and screenshot workflow for `abindran/mr-white` using Maestro and GitHub Actions so an LLM (or developer) can visually preview and smoke-test the native Android and iOS app on demand and on PRs. Shared Maestro YAML under `automation/maestro/`, opt-in `.github/workflows/native-preview.yml` on `workflow_dispatch` and PRs labeled `native-preview`, iOS Simulator job, local scripts, README. |
 | 2026-12-20 | PRD approval                   | Approved 003 PRD                                                                                                                                                                                                                                                                                                                                                                                                                         |
 | 2026-12-20 | Spec approval                  | Approved 003 spec                                                                                                                                                                                                                                                                                                                                                                                                                        |
+| 2026-12-20 | Plan approval                  | Approved 003 Plan                                                                                                                                                                                                                                                                                                                                                                                                                        |
+| 2026-12-20 | Tech-stack carve-out approval  | Maestro CLI `2.14.0`, `actions/upload-artifact` v7.0.2 SHA `cf430e030ddbb5b0abf93d22962f4752f3646cd9`, the opt-in `.github/workflows/native-preview.yml` unsigned iOS Simulator carve-out, and the `automation/maestro/` layout                                                                                                                                                                                                          |
 
 ## Approvals
 
@@ -31,10 +33,17 @@ Owner decisions that are not gate approvals. Quotes only.
 | ---------- | ---- | ----------------- |
 | 2026-12-20 | PRD  | Approved 003 PRD  |
 | 2026-12-20 | Spec | Approved 003 spec |
+| 2026-12-20 | Plan | Approved 003 Plan |
 
 The PRD row was recorded from the owner's reply `Approved 003 PRD`
 on 2026-12-20. The Spec row was recorded from the owner's reply
-`Approved 003 spec` on 2026-12-20.
+`Approved 003 spec` on 2026-12-20. The Plan row was recorded from
+the owner's reply `Approved 003 Plan` on 2026-12-20. The same reply
+approved the Plan-time tech-stack carve-out pins: Maestro CLI
+`2.14.0`, `actions/upload-artifact` v7.0.2 SHA
+`cf430e030ddbb5b0abf93d22962f4752f3646cd9`, the opt-in
+`.github/workflows/native-preview.yml` unsigned iOS Simulator
+carve-out, and the `automation/maestro/` layout.
 
 ## Findings
 
@@ -243,35 +252,79 @@ Nit leftover, not changed:
 - Optional `curl … | bash` still fetches an unpinned installer
   script; Plan prefers the direct pinned zip in CI.
 
+### Code reviews
+
+Artifacts: Maestro flows, native-preview workflow, package scripts,
+README, and tagged unit tests for `REQ-NPV-001` through
+`REQ-NPV-007`.
+
+### 2026-12-20, Code review 1
+
+Blockers: 2. Should-Fix: 4. Nit: 3. Verdict: `Changes needed`.
+
+Blockers, fixed before round 2:
+
+- Smoke selectors use Maestro regex wildcards for `is ready`,
+  `Clue round`, and `Current speaker`.
+- Xcode scheme selection prefers the app scheme and skips Pod
+  schemes.
+
+Should-Fix findings, fixed before round 2:
+
+- Maestro failure still copies debug/screenshots before exit.
+- Platform-fork `when:` detection walks parsed YAML.
+- Workflow tests require an Install Maestro CLI step and a real
+  Simulator boot step.
+- Tests avoid conditional `expect` and pass ESLint.
+
+### 2026-12-20, Code review 2
+
+Blockers: 0. Should-Fix: 2. Nit: 1. Verdict: `Pass`.
+No third round. Findings below were fixed after this round and were
+not re-reviewed. There is no open Blocker.
+
+Should-Fix leftovers, fixed after round 2:
+
+- Scheme selection fails closed when every scheme looks like a Pod.
+- `[REQ-NPV-002]` asserts the regex wildcard forms for partial
+  labels.
+
+Nit leftovers, fixed after round 2:
+
+- Spec Open questions 1–3 marked resolved.
+
 ### Pending
 
-None for the Plan review gate. Owner Plan approval is next.
+None for the Code review gate. Owner squash-merge of the Implement
+PR is next after CI is green.
 
 ## Validation
 
 Each check is one of `local`, `CI`, `unavailable`, or `not applicable`.
 
-| Check                                             | Record           |
-| ------------------------------------------------- | ---------------- |
-| PRD review round 1, fresh context                 | `local`          |
-| PRD review round 2, fresh context                 | `local`          |
-| Spec review round 1, fresh context                | `local`          |
-| Spec review round 2, fresh context                | `local`          |
-| Plan review round 1, fresh context                | `local`          |
-| Plan review round 2, fresh context                | `local`          |
-| Code review, fresh context                        | `not applicable` |
-| Relative link check of the Markdown files         | `local`          |
-| Frozen install (`pnpm install --frozen-lockfile`) | `local`          |
-| Install check (`pnpm install:check`)              | `local`          |
-| Lint (`pnpm lint`)                                | `local`          |
-| Format check (`pnpm format:check`)                | `local`          |
-| Type check (`pnpm typecheck`)                     | `local`          |
-| Unit tests (`pnpm test`)                          | `local`          |
-| Web export (`pnpm export:web`)                    | `local`          |
-| Determinism (`pnpm determinism`)                  | `local`          |
-| End-to-end tests (`pnpm test:e2e`)                | `local`          |
-| SEO tests (`pnpm test:seo`)                       | `local`          |
-| Traceability check (`pnpm traceability`)          | `local`          |
-| Docs (`pnpm run docs`)                            | `local`          |
-| All checks (`pnpm check`)                         | `local`          |
-| CI                                                | `CI`             |
+| Check                                             | Record        |
+| ------------------------------------------------- | ------------- |
+| PRD review round 1, fresh context                 | `local`       |
+| PRD review round 2, fresh context                 | `local`       |
+| Spec review round 1, fresh context                | `local`       |
+| Spec review round 2, fresh context                | `local`       |
+| Plan review round 1, fresh context                | `local`       |
+| Plan review round 2, fresh context                | `local`       |
+| Code review round 1, fresh context                | `local`       |
+| Code review round 2, fresh context                | `local`       |
+| Relative link check of the Markdown files         | `local`       |
+| Frozen install (`pnpm install --frozen-lockfile`) | `local`       |
+| Install check (`pnpm install:check`)              | `local`       |
+| Lint (`pnpm lint`)                                | `local`       |
+| Format check (`pnpm format:check`)                | `local`       |
+| Type check (`pnpm typecheck`)                     | `local`       |
+| Unit tests (`pnpm test`)                          | `local`       |
+| Web export (`pnpm export:web`)                    | `local`       |
+| Determinism (`pnpm determinism`)                  | `local`       |
+| End-to-end tests (`pnpm test:e2e`)                | `local`       |
+| SEO tests (`pnpm test:seo`)                       | `local`       |
+| Traceability check (`pnpm traceability`)          | `local`       |
+| Docs (`pnpm run docs`)                            | `local`       |
+| All checks (`pnpm check`)                         | `local`       |
+| Live Maestro Simulator run                        | `unavailable` |
+| CI                                                | `CI`          |

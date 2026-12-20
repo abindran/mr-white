@@ -1,0 +1,127 @@
+name: Native preview
+
+on:
+  workflow_dispatch:
+  pull_request:
+    types:
+      - opened
+      - synchronize
+      - reopened
+      - labeled
+
+jobs:
+  ios:
+    name: ios-simulator-maestro
+    runs-on: macos-latest
+    if: github.event_name == 'workflow_dispatch' || (github.event_name == 'pull_request' && contains(github.event.pull_request.labels.*.name, 'native-preview'))
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          fetch-depth: 0
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115
+
+      - name: Setup Node.js
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
+        with:
+          node-version-file: .node-version
+          cache: pnpm
+
+      - name: Frozen install
+        run: pnpm install --frozen-lockfile
+
+      - name: Expo prebuild iOS
+        run: pnpm exec expo prebuild --platform ios --non-interactive
+
+      - name: Build iOS Simulator app
+        run: |
+          set -euo pipefail
+          cd ios
+          WORKSPACE="$(ls -d *.xcworkspace | head -n 1)"
+          SCHEME="$(xcodebuild -list -workspace "$WORKSPACE" -json | python3 -c '
+          import json,sys
+          schemes=json.load(sys.stdin)["workspace"]["schemes"]
+          preferred=[s for s in schemes if s.lower() in {"mrwhite","mr.white","mr-white"}]
+          if preferred:
+              print(preferred[0])
+              raise SystemExit(0)
+          app=[s for s in schemes if "pod" not in s.lower()]
+          if not app:
+              raise SystemExit("no non-Pod Xcode scheme found")
+          print(app[0])
+          ')"
+          xcodebuild \
+            -workspace "$WORKSPACE" \
+            -scheme "$SCHEME" \
+            -configuration Release \
+            -sdk iphonesimulator \
+            -destination 'generic/platform=iOS Simulator' \
+            -derivedDataPath "$RUNNER_TEMP/DerivedData" \
+            CODE_SIGNING_ALLOWED=NO
+          APP_PATH="$(find "$RUNNER_TEMP/DerivedData" -type d -path '*/Release-iphonesimulator/*.app' | head -n 1)"
+          test -n "$APP_PATH"
+          echo "APP_PATH=$APP_PATH" >> "$GITHUB_ENV"
+
+      - name: Boot iOS Simulator
+        run: |
+          set -euo pipefail
+          xcrun simctl list devices available >/dev/null
+          UDID="$(xcrun simctl list devices available -j | python3 -c '
+          import json,sys
+          data=json.load(sys.stdin)
+          for runtime, devices in data.get("devices", {}).items():
+              if "iOS" not in runtime:
+                  continue
+              for device in devices:
+                  if device.get("isAvailable") and device.get("udid"):
+                      print(device["udid"])
+                      raise SystemExit(0)
+          raise SystemExit("no available iOS Simulator")
+          ')"
+          echo "SIM_UDID=$UDID" >> "$GITHUB_ENV"
+          xcrun simctl boot "$UDID" || true
+          xcrun simctl bootstatus "$UDID" -b
+
+      - name: Install app on Simulator
+        run: xcrun simctl install "$SIM_UDID" "$APP_PATH"
+
+      - name: Install Maestro CLI 2.14.0
+        run: |
+          set -euo pipefail
+          export MAESTRO_VERSION=2.14.0
+          curl --fail --location --silent --show-error \
+            "https://github.com/mobile-dev-inc/maestro/releases/download/cli-${MAESTRO_VERSION}/maestro.zip" \
+            -o /tmp/maestro.zip
+          rm -rf "$HOME/.maestro" /tmp/maestro-extract
+          unzip -q /tmp/maestro.zip -d /tmp/maestro-extract
+          mkdir -p "$HOME/.maestro"
+          mv /tmp/maestro-extract/maestro/* "$HOME/.maestro/"
+          echo "$HOME/.maestro/bin" >> "$GITHUB_PATH"
+          export PATH="$HOME/.maestro/bin:$PATH"
+          maestro --version
+
+      - name: Run Maestro smoke
+        run: |
+          set -euo pipefail
+          export PATH="$HOME/.maestro/bin:$PATH"
+          mkdir -p maestro-debug native-preview-artifacts
+          set +e
+          maestro test automation/maestro/smoke.yaml --debug-output maestro-debug
+          status=$?
+          set -e
+          cp -R maestro-debug native-preview-artifacts/maestro-debug 2>/dev/null || true
+          find "$HOME/.maestro/tests" -type f -name '*.png' -exec cp {} native-preview-artifacts/ \; 2>/dev/null || true
+          find maestro-debug -type f -name '*.png' -exec cp {} native-preview-artifacts/ \; 2>/dev/null || true
+          exit "$status"
+
+      - name: Upload Maestro artifacts
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: native-preview-ios
+          path: |
+            native-preview-artifacts/
+            maestro-debug/
+          if-no-files-found: warn
