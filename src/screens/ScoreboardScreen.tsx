@@ -2,6 +2,14 @@ import { useState, type ReactElement } from "react";
 import { Pressable, StyleSheet, Text, View } from "react-native";
 
 import { useSession } from "../session/SessionProvider.tsx";
+import {
+  inkTextStyle,
+  onPrimaryTextStyle,
+  primaryPillStyle,
+  secondaryPillStyle,
+} from "../ui/chrome.ts";
+import { GameCard } from "../ui/GameCard.tsx";
+import { primaryPressOpacity } from "../ui/motion.ts";
 
 /**
  * Scoreboard screen with sorted rows and confirm-to-reset.
@@ -27,27 +35,34 @@ export function ScoreboardScreen(): ReactElement {
   };
 
   return (
-    <View style={styles.container}>
-      <Text accessibilityRole="header">Scoreboard</Text>
+    <GameCard animateEnter>
+      <Text accessibilityRole="header" style={[styles.header, inkTextStyle]}>
+        Scoreboard
+      </Text>
       {scoreRows.length === 0 ? (
-        <Text accessibilityLabel="No scores yet">No scores yet</Text>
+        <Text accessibilityLabel="No scores yet" style={inkTextStyle}>
+          No scores yet
+        </Text>
       ) : (
         scoreRows.map((row) => (
           <Text
             key={row.name}
             accessibilityLabel={`${row.name} ${String(row.score)}`}
+            style={inkTextStyle}
           >
             {row.name}: {row.score}
           </Text>
         ))
       )}
       {resetFailed || persistenceError?.startsWith("reset:") ? (
-        <Text accessibilityRole="alert">Reset failed. Scores unchanged.</Text>
+        <Text accessibilityRole="alert" style={inkTextStyle}>
+          Reset failed. Scores unchanged.
+        </Text>
       ) : null}
       {resetFailed ||
       persistenceError == null ||
       persistenceError.startsWith("reset:") ? null : (
-        <Text accessibilityRole="alert">
+        <Text accessibilityRole="alert" style={inkTextStyle}>
           Could not save on this device. Scores shown may be in memory only.
         </Text>
       )}
@@ -57,9 +72,12 @@ export function ScoreboardScreen(): ReactElement {
             accessibilityRole="button"
             accessibilityLabel="Confirm reset scoreboard"
             onPress={onReset}
-            style={styles.button}
+            style={({ pressed }) => [
+              secondaryPillStyle,
+              { opacity: primaryPressOpacity(pressed) },
+            ]}
           >
-            <Text>Confirm reset</Text>
+            <Text style={inkTextStyle}>Confirm reset</Text>
           </Pressable>
           <Pressable
             accessibilityRole="button"
@@ -67,9 +85,12 @@ export function ScoreboardScreen(): ReactElement {
             onPress={() => {
               setConfirming(false);
             }}
-            style={styles.button}
+            style={({ pressed }) => [
+              secondaryPillStyle,
+              { opacity: primaryPressOpacity(pressed) },
+            ]}
           >
-            <Text>Cancel</Text>
+            <Text style={inkTextStyle}>Cancel</Text>
           </Pressable>
         </View>
       ) : (
@@ -80,43 +101,46 @@ export function ScoreboardScreen(): ReactElement {
             setConfirming(true);
             setResetFailed(false);
           }}
-          style={styles.button}
+          style={({ pressed }) => [
+            secondaryPillStyle,
+            { opacity: primaryPressOpacity(pressed) },
+          ]}
         >
-          <Text>Reset scoreboard</Text>
+          <Text style={inkTextStyle}>Reset scoreboard</Text>
         </Pressable>
       )}
       <Pressable
         accessibilityRole="button"
         accessibilityLabel="Back to home"
         onPress={goLanding}
-        style={styles.button}
+        style={({ pressed }) => [
+          secondaryPillStyle,
+          { opacity: primaryPressOpacity(pressed) },
+        ]}
       >
-        <Text>Back to home</Text>
+        <Text style={inkTextStyle}>Back to home</Text>
       </Pressable>
       <Pressable
         accessibilityRole="button"
         accessibilityLabel="New setup"
         onPress={goSetup}
-        style={styles.button}
+        style={({ pressed }) => [
+          primaryPillStyle,
+          { opacity: primaryPressOpacity(pressed) },
+        ]}
       >
-        <Text>New setup</Text>
+        <Text style={onPrimaryTextStyle}>New setup</Text>
       </Pressable>
-    </View>
+    </GameCard>
   );
 }
 
 const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    padding: 16,
-    gap: 8,
+  header: {
+    fontSize: 24,
+    fontWeight: "800",
   },
   row: {
     gap: 8,
-  },
-  button: {
-    padding: 12,
-    backgroundColor: "#ddd",
-    alignItems: "center",
   },
 });

@@ -1,5 +1,5 @@
 ---
-status: Ready
+status: Approved
 ---
 
 # Plan: Bright playful card UI
@@ -11,6 +11,8 @@ PRD: [prd](../../prd/004-playful-card-ui/prd.md).
 
 The Spec is approved. The approval row is in the status Approvals
 table, from the owner's reply `Approved 004 Spec` on 2026-12-20.
+The Plan is approved. The approval row is in the status Approvals
+table, from the owner's reply `Approved 004 Plan` on 2026-12-20.
 Tools and versions live in [tech stack](../../project/tech-stack.md).
 This plan names a path, a command, or a setting when the Spec says a
 test reads it. It does not copy existing version pins into a second
@@ -25,7 +27,7 @@ package is proposed.
 Feature `status` stays `Approved` in the PRD and in [status](status.md)
 to match
 [`REQ-HRN-011`](../002-mr-white-game/spec.md#req-hrn-011-required-files-and-status-agreement).
-This plan's front matter `status` is `Ready`. Spec document front
+This plan's front matter `status` is `Approved`. Spec document front
 matter stays `Ready`.
 
 ## Approach

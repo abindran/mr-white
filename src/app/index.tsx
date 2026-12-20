@@ -1,7 +1,7 @@
 import { Link } from "expo-router";
 import Head from "expo-router/head";
 import type { ReactElement } from "react";
-import { Pressable, StyleSheet, Text, View } from "react-native";
+import { Pressable, StyleSheet, Text } from "react-native";
 
 import { PlayRouter } from "../screens/PlayRouter.tsx";
 import { useSession } from "../session/SessionProvider.tsx";
@@ -12,6 +12,16 @@ import {
   buildHomeJsonLd,
   canonicalUrlFor,
 } from "../seo/constants.ts";
+import {
+  inkTextStyle,
+  onPrimaryTextStyle,
+  primaryPillStyle,
+  secondaryPillStyle,
+} from "../ui/chrome.ts";
+import { GameCard } from "../ui/GameCard.tsx";
+import { primaryPressOpacity } from "../ui/motion.ts";
+import { ScreenShell } from "../ui/ScreenShell.tsx";
+import { tokens } from "../ui/tokens.ts";
 
 /**
  * Play-entry landing and in-app session host for `/`.
@@ -24,7 +34,7 @@ export default function HomeScreen(): ReactElement {
 
   if (view !== "landing") {
     return (
-      <View style={styles.flex}>
+      <>
         <Head>
           <title>{HOME_TITLE}</title>
           <meta name="description" content={HOME_DESCRIPTION} />
@@ -36,12 +46,12 @@ export default function HomeScreen(): ReactElement {
           <script type="application/ld+json">{JSON.stringify(jsonLd)}</script>
         </Head>
         <PlayRouter />
-      </View>
+      </>
     );
   }
 
   return (
-    <View style={styles.container}>
+    <ScreenShell>
       <Head>
         <title>{HOME_TITLE}</title>
         <meta name="description" content={HOME_DESCRIPTION} />
@@ -52,44 +62,54 @@ export default function HomeScreen(): ReactElement {
         <meta property="og:url" content={canonical} />
         <script type="application/ld+json">{JSON.stringify(jsonLd)}</script>
       </Head>
-      <Text accessibilityRole="header">{HOME_TITLE}</Text>
-      <Text>{HOME_BODY}</Text>
-      <Pressable
-        accessibilityRole="button"
-        accessibilityLabel="Start setup"
-        onPress={goSetup}
-        style={styles.button}
-      >
-        <Text accessible={false}>Start setup</Text>
-      </Pressable>
-      <Link href="/rules" accessibilityRole="link">
-        How to play
-      </Link>
-      <Pressable
-        accessibilityRole="button"
-        accessibilityLabel="Open scoreboard"
-        onPress={goScoreboard}
-        style={styles.button}
-      >
-        <Text accessible={false}>Scoreboard</Text>
-      </Pressable>
-    </View>
+      <GameCard animateEnter>
+        <Text accessibilityRole="header" style={[styles.header, inkTextStyle]}>
+          {HOME_TITLE}
+        </Text>
+        <Text style={inkTextStyle}>{HOME_BODY}</Text>
+        <Pressable
+          accessibilityRole="button"
+          accessibilityLabel="Start setup"
+          onPress={goSetup}
+          style={({ pressed }) => [
+            primaryPillStyle,
+            { opacity: primaryPressOpacity(pressed) },
+          ]}
+        >
+          <Text accessible={false} style={onPrimaryTextStyle}>
+            Start setup
+          </Text>
+        </Pressable>
+        <Link href="/rules" accessibilityRole="link" style={styles.link}>
+          How to play
+        </Link>
+        <Pressable
+          accessibilityRole="button"
+          accessibilityLabel="Open scoreboard"
+          onPress={goScoreboard}
+          style={({ pressed }) => [
+            secondaryPillStyle,
+            { opacity: primaryPressOpacity(pressed) },
+          ]}
+        >
+          <Text accessible={false} style={inkTextStyle}>
+            Scoreboard
+          </Text>
+        </Pressable>
+      </GameCard>
+    </ScreenShell>
   );
 }
 
 const styles = StyleSheet.create({
-  flex: {
-    flex: 1,
+  header: {
+    fontSize: 28,
+    fontWeight: "800",
   },
-  container: {
-    flex: 1,
-    alignItems: "center",
-    justifyContent: "center",
-    gap: 12,
-    padding: 16,
-  },
-  button: {
-    padding: 12,
-    backgroundColor: "#ddd",
+  link: {
+    color: tokens.color.accentIndigo,
+    fontWeight: "700",
+    minHeight: tokens.size.tapMin,
+    paddingVertical: 10,
   },
 });

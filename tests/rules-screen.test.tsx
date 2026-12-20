@@ -26,5 +26,5 @@ test("[REQ-SEO-002] rules screen renders how-to-play content", async () => {
   expect(screen.getByRole("header", { name: "How to play" })).toBeTruthy();
   expect(screen.getByText(/Civilians share one civilian word/u)).toBeTruthy();
   expect(screen.getByText(/Mr\. White has no word/u)).toBeTruthy();
-  expect(screen.getByText(/Win conditions/u)).toBeTruthy();
+  expect(screen.getAllByText(/Win conditions/u).length).toBeGreaterThan(0);
 });

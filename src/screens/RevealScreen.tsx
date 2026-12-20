@@ -3,6 +3,9 @@ import { Pressable, StyleSheet, Text, View } from "react-native";
 
 import { currentHolder } from "../engine/index.ts";
 import { useSession } from "../session/SessionProvider.tsx";
+import { inkTextStyle, secondaryPillStyle } from "../ui/chrome.ts";
+import { GameCard } from "../ui/GameCard.tsx";
+import { primaryPressOpacity } from "../ui/motion.ts";
 
 /**
  * Private reveal screen for the device holder only.
@@ -18,33 +21,42 @@ export function RevealScreen(): ReactElement {
   const secret =
     player === undefined ? "No word" : (player.word ?? "You have no word");
   return (
-    <View style={styles.container}>
-      <Text accessibilityRole="header">Your secret</Text>
-      <Text accessibilityLabel={`Your secret is ${secret}`}>{secret}</Text>
+    <GameCard animateEnter>
+      <Text accessibilityRole="header" style={[styles.header, inkTextStyle]}>
+        Your secret
+      </Text>
+      <Text
+        accessibilityLabel={`Your secret is ${secret}`}
+        style={[styles.secret, inkTextStyle]}
+      >
+        {secret}
+      </Text>
       <Pressable
         accessibilityRole="button"
         accessibilityLabel="Hide secret"
         onPress={() => {
           dispatch({ type: "dismissReveal" });
         }}
-        style={styles.button}
+        style={({ pressed }) => [
+          secondaryPillStyle,
+          { opacity: primaryPressOpacity(pressed) },
+        ]}
       >
-        <Text accessible={false}>Hide secret</Text>
+        <Text accessible={false} style={inkTextStyle}>
+          Hide secret
+        </Text>
       </Pressable>
-    </View>
+    </GameCard>
   );
 }
 
 const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    padding: 16,
-    gap: 12,
-    alignItems: "center",
-    justifyContent: "center",
+  header: {
+    fontSize: 24,
+    fontWeight: "800",
   },
-  button: {
-    padding: 12,
-    backgroundColor: "#ddd",
+  secret: {
+    fontSize: 22,
+    fontWeight: "700",
   },
 });

@@ -3,6 +3,13 @@ import { Pressable, StyleSheet, Text, View } from "react-native";
 
 import { roleDisplayLabel } from "../engine/index.ts";
 import { useSession } from "../session/SessionProvider.tsx";
+import {
+  inkTextStyle,
+  onPrimaryTextStyle,
+  primaryPillStyle,
+} from "../ui/chrome.ts";
+import { GameCard } from "../ui/GameCard.tsx";
+import { primaryPressOpacity } from "../ui/motion.ts";
 
 /**
  * Public elimination screen naming the eliminated player and role.
@@ -15,9 +22,14 @@ export function EliminationScreen(): ReactElement {
   }
   const roleLabel = roleDisplayLabel(session.eliminatedRole);
   return (
-    <View style={styles.container}>
-      <Text accessibilityRole="header">Eliminated</Text>
-      <Text accessibilityLabel={`${session.eliminatedName} was ${roleLabel}`}>
+    <GameCard animateEnter>
+      <Text accessibilityRole="header" style={[styles.header, inkTextStyle]}>
+        Eliminated
+      </Text>
+      <Text
+        accessibilityLabel={`${session.eliminatedName} was ${roleLabel}`}
+        style={inkTextStyle}
+      >
         {session.eliminatedName} was {roleLabel}
       </Text>
       <Pressable
@@ -26,24 +38,20 @@ export function EliminationScreen(): ReactElement {
         onPress={() => {
           dispatch({ type: "continueElimination" });
         }}
-        style={styles.button}
+        style={({ pressed }) => [
+          primaryPillStyle,
+          { opacity: primaryPressOpacity(pressed) },
+        ]}
       >
-        <Text>Continue</Text>
+        <Text style={onPrimaryTextStyle}>Continue</Text>
       </Pressable>
-    </View>
+    </GameCard>
   );
 }
 
 const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    padding: 16,
-    gap: 12,
-    alignItems: "center",
-    justifyContent: "center",
-  },
-  button: {
-    padding: 12,
-    backgroundColor: "#ddd",
+  header: {
+    fontSize: 24,
+    fontWeight: "800",
   },
 });

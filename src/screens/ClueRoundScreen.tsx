@@ -2,6 +2,14 @@ import type { ReactElement } from "react";
 import { Pressable, StyleSheet, Text, View } from "react-native";
 
 import { useSession } from "../session/SessionProvider.tsx";
+import {
+  inkTextStyle,
+  onPrimaryTextStyle,
+  primaryPillStyle,
+} from "../ui/chrome.ts";
+import { GameCard } from "../ui/GameCard.tsx";
+import { primaryPressOpacity } from "../ui/motion.ts";
+import { tokens } from "../ui/tokens.ts";
 
 /**
  * Clue-round screen listing speaking order and current speaker.
@@ -14,17 +22,29 @@ export function ClueRoundScreen(): ReactElement {
   }
   const current = session.speakingOrder[session.speakerIndex] ?? "";
   return (
-    <View style={styles.container}>
-      <Text accessibilityRole="header">Clue round {session.round}</Text>
-      <Text accessibilityLabel={`Current speaker ${current}`}>
+    <GameCard animateEnter>
+      <Text accessibilityRole="header" style={[styles.header, inkTextStyle]}>
+        Clue round {session.round}
+      </Text>
+      <Text
+        accessibilityLabel={`Current speaker ${current}`}
+        style={inkTextStyle}
+      >
         Current speaker: {current}
       </Text>
-      <Text accessibilityLabel="Speaking order">Speaking order</Text>
+      <Text accessibilityLabel="Speaking order" style={inkTextStyle}>
+        Speaking order
+      </Text>
       {session.speakingOrder.map((name) => (
         <Text
           key={name}
           accessibilityLabel={
             name === current ? `${name} current speaker` : name
+          }
+          style={
+            name === current
+              ? [styles.current, { color: tokens.color.accentTeal }]
+              : inkTextStyle
           }
         >
           {name === current ? `→ ${name}` : name}
@@ -36,24 +56,25 @@ export function ClueRoundScreen(): ReactElement {
         onPress={() => {
           dispatch({ type: "advanceClue" });
         }}
-        style={styles.button}
+        style={({ pressed }) => [
+          primaryPillStyle,
+          { opacity: primaryPressOpacity(pressed) },
+        ]}
       >
-        <Text accessible={false}>Next speaker</Text>
+        <Text accessible={false} style={onPrimaryTextStyle}>
+          Next speaker
+        </Text>
       </Pressable>
-    </View>
+    </GameCard>
   );
 }
 
 const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    padding: 16,
-    gap: 8,
+  header: {
+    fontSize: 24,
+    fontWeight: "800",
   },
-  button: {
-    marginTop: 12,
-    padding: 12,
-    backgroundColor: "#ddd",
-    alignItems: "center",
+  current: {
+    fontWeight: "800",
   },
 });

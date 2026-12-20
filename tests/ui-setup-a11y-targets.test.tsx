@@ -54,9 +54,12 @@ test("[REQ-UI-001] Setup keeps Maestro field labels without inventing testID", (
   for (const label of FIELD_INPUT_LABELS) {
     expect(setupSource).toContain(`accessibilityLabel="${label}"`);
   }
+  const compactSource = setupSource.replaceAll(/\s+/gu, " ");
   const inaccessiblePrefix = "accessible={false}>";
   for (const label of FIELD_LABELS) {
-    expect(setupSource).toContain(`${inaccessiblePrefix}${label}</Text>`);
+    expect(compactSource).toContain(`${inaccessiblePrefix} ${label} </Text>`);
   }
-  expect(setupSource).toContain(`${inaccessiblePrefix}Start session</Text>`);
+  expect(compactSource).toContain(
+    `${inaccessiblePrefix} Start session </Text>`,
+  );
 });
