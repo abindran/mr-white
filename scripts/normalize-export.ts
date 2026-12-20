@@ -49,6 +49,32 @@ export function stabilizeAssetPath(relativePath: string): string {
   return `assets/${relativePath.slice(index)}`;
 }
 
+function webJsRank(file: string): number {
+  const base = file.split("/").pop() ?? file;
+  if (base.startsWith("__expo-metro-runtime")) {
+    return 0;
+  }
+  if (base.startsWith("__common")) {
+    return 1;
+  }
+  return 2;
+}
+
+/**
+ * Sorts web JS paths for deterministic, load-safe script tags.
+ * @param files - Relative JS paths under `dist/`.
+ * @returns Paths ordered runtime, then common, then the rest.
+ */
+export function sortWebJsFiles(files: readonly string[]): string[] {
+  return [...files].sort((left, right) => {
+    const rankDelta = webJsRank(left) - webJsRank(right);
+    if (rankDelta !== 0) {
+      return rankDelta;
+    }
+    return left.localeCompare(right);
+  });
+}
+
 /**
  * Rebuilds HTML script preload and body script tags from the JS bundle set.
  * @param html - HTML document.
@@ -56,9 +82,9 @@ export function stabilizeAssetPath(relativePath: string): string {
  * @returns HTML with deterministic script tags.
  */
 export function normalizeHtmlScripts(html: string, jsFiles: string[]): string {
-  const webJs = jsFiles
-    .filter((file) => file.startsWith("_expo/static/js/web/"))
-    .sort((a, b) => a.localeCompare(b));
+  const webJs = sortWebJsFiles(
+    jsFiles.filter((file) => file.startsWith("_expo/static/js/web/")),
+  );
   const preload = webJs
     .map((file) => `<link rel="preload" href="/${file}" as="script"/>`)
     .join("");

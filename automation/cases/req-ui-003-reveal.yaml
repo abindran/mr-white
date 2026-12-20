@@ -1,0 +1,33 @@
+id: REQ-UI-003
+name: reveal secret without role labels
+page: play
+steps:
+  - name: open
+    data:
+      path: /
+  - name: clickStartSetup
+  - name: fillSetup
+    data:
+      playerCount: "3"
+      names: "Ada, Bea, Cal"
+      civilians: "2"
+      undercovers: "0"
+      mrWhites: "1"
+  - name: clickStartSession
+  - name: confirmHandOff
+  - name: expectHeading
+    data:
+      name: Your secret
+  - name: expectTextAbsent
+    data:
+      text: Civilian
+  - name: expectTextAbsent
+    data:
+      text: Undercover
+checks:
+  - name: heading
+    expected:
+      name: Your secret
+  - name: buttonVisible
+    expected:
+      name: Hide secret

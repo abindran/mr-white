@@ -5,7 +5,7 @@ import { expect } from "@playwright/test";
  * Page object for the Mr. White shell screen.
  */
 export class ShellPage {
-  private readonly page: Page;
+  protected readonly page: Page;
 
   public constructor(page: Page) {
     this.page = page;
@@ -98,5 +98,55 @@ export class ShellPage {
     expect(body).toContain("Allow: /");
     expect(body).toContain(`Sitemap: ${expected.sitemap}`);
     expect(body.includes("Disallow")).toBe(false);
+  }
+
+  public async buttonVisible(expected: { name: string }): Promise<void> {
+    await expect(
+      this.page.getByRole("button", { name: expected.name }),
+    ).toBeVisible();
+  }
+
+  public async linkVisible(expected: { name: string }): Promise<void> {
+    await expect(
+      this.page.getByRole("link", { name: expected.name }),
+    ).toBeVisible();
+  }
+
+  public async textVisible(expected: { text: string }): Promise<void> {
+    await expect(this.page.getByText(expected.text).first()).toBeVisible();
+  }
+
+  public async textAbsent(expected: { text: string }): Promise<void> {
+    await expect(
+      this.page.getByText(expected.text, { exact: true }),
+    ).toHaveCount(0);
+  }
+
+  public async alertContains(expected: { text: string }): Promise<void> {
+    await expect(this.page.getByRole("alert")).toContainText(expected.text);
+  }
+
+  public async assertRouteSeo(data: {
+    path: string;
+    title: string;
+    description: string;
+    canonical: string;
+    ogType: string;
+    jsonLdType: string;
+  }): Promise<void> {
+    await this.open({ path: data.path });
+    await this.title({ text: data.title });
+    await this.meta({ name: "description", content: data.description });
+    await this.canonical({ href: data.canonical });
+    await this.openGraph({
+      title: data.title,
+      description: data.description,
+      type: data.ogType,
+      url: data.canonical,
+    });
+    await this.jsonLd({
+      context: "https://schema.org",
+      type: data.jsonLdType,
+    });
   }
 }

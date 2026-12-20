@@ -1,0 +1,29 @@
+id: REQ-SCR-001
+name: score persists across reload
+page: play
+steps:
+  - name: open
+    data:
+      path: /
+  - name: clickStartSetup
+  - name: fillSetup
+    data:
+      playerCount: "3"
+      names: "Ada, Bea, Cal"
+      civilians: "2"
+      undercovers: "0"
+      mrWhites: "1"
+  - name: clickStartSession
+  - name: completeRevealPhase
+  - name: advanceClueRoundToVote
+  - name: voteOutTrackedCivilian
+  - name: continueAfterElimination
+  - name: clickSummaryScoreboard
+  - name: rememberScoreboard
+  - name: reload
+  - name: clickOpenScoreboard
+  - name: expectScoreboardRemembered
+checks:
+  - name: heading
+    expected:
+      name: Scoreboard

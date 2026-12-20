@@ -16,8 +16,18 @@ test("[REQ-HRN-018] routePathFromRelative maps (site)/about to /about", () => {
   expect(routePathFromRelative("(site)/about")).toBe("/about");
 });
 
-test("[REQ-HRN-018] computeRouteList for src/app returns only /", () => {
-  expect(computeRouteList(join(process.cwd(), "src/app"))).toEqual(["/"]);
+test("[REQ-HRN-018] computeRouteList for src/app returns / and /rules", () => {
+  expect(computeRouteList(join(process.cwd(), "src/app"))).toEqual([
+    "/",
+    "/rules",
+  ]);
+});
+
+test("[REQ-SEO-003] src/app route list includes both indexable SEO routes", () => {
+  expect(computeRouteList(join(process.cwd(), "src/app"))).toEqual([
+    "/",
+    "/rules",
+  ]);
 });
 
 test("[REQ-HRN-018] computeRouteList skips underscore layout files", () => {

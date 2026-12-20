@@ -1,0 +1,23 @@
+id: REQ-HRN-001
+name: play entry brand and controls
+page: home
+steps:
+  - name: open
+    data:
+      path: /
+checks:
+  - name: heading
+    expected:
+      name: Mr. White
+  - name: textVisible
+    expected:
+      text: Pass one device around the table
+  - name: buttonVisible
+    expected:
+      name: Start setup
+  - name: linkVisible
+    expected:
+      name: How to play
+  - name: buttonVisible
+    expected:
+      name: Open scoreboard

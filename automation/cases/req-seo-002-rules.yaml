@@ -1,0 +1,42 @@
+id: REQ-SEO-002
+name: rules js-off content and seo tags
+page: rules
+tags:
+  - seo
+steps:
+  - name: open
+    data:
+      path: /rules
+checks:
+  - name: heading
+    expected:
+      name: How to play
+  - name: textVisible
+    expected:
+      text: Civilian
+  - name: textVisible
+    expected:
+      text: Undercover
+  - name: textVisible
+    expected:
+      text: Mr. White
+  - name: title
+    expected:
+      text: How to play | Mr. White
+  - name: meta
+    expected:
+      name: description
+      content: Setup, roles, clues, voting, and win conditions for Mr. White.
+  - name: canonical
+    expected:
+      href: https://mrwhite.uyil.org/rules
+  - name: openGraph
+    expected:
+      title: How to play | Mr. White
+      description: Setup, roles, clues, voting, and win conditions for Mr. White.
+      type: website
+      url: https://mrwhite.uyil.org/rules
+  - name: jsonLd
+    expected:
+      context: https://schema.org
+      type: WebPage

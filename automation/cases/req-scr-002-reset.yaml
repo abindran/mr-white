@@ -1,0 +1,41 @@
+id: REQ-SCR-002
+name: scoreboard view and confirm reset
+page: play
+steps:
+  - name: open
+    data:
+      path: /
+  - name: clickStartSetup
+  - name: fillSetup
+    data:
+      playerCount: "3"
+      names: "Ada, Bea, Cal"
+      civilians: "2"
+      undercovers: "0"
+      mrWhites: "1"
+  - name: clickStartSession
+  - name: completeRevealPhase
+  - name: advanceClueRoundToVote
+  - name: voteOutTrackedCivilian
+  - name: continueAfterElimination
+  - name: clickSummaryScoreboard
+  - name: expectHeading
+    data:
+      name: Scoreboard
+  - name: clickResetScoreboard
+  - name: clickCancelResetScoreboard
+  - name: expectTextAbsent
+    data:
+      text: No scores yet
+  - name: clickResetScoreboard
+  - name: clickConfirmResetScoreboard
+  - name: expectText
+    data:
+      text: No scores yet
+checks:
+  - name: heading
+    expected:
+      name: Scoreboard
+  - name: textVisible
+    expected:
+      text: No scores yet

@@ -1,0 +1,31 @@
+id: REQ-UI-001
+name: setup validation then hand-off
+page: play
+steps:
+  - name: open
+    data:
+      path: /
+  - name: clickStartSetup
+  - name: fillSetup
+    data:
+      playerCount: "3"
+      names: "Ada, Bea"
+      civilians: "2"
+      undercovers: "0"
+      mrWhites: "1"
+  - name: clickStartSession
+  - name: expectAlert
+    data:
+      text: The number of names must equal the player count.
+  - name: fillSetup
+    data:
+      playerCount: "3"
+      names: "Ada, Bea, Cal"
+      civilians: "2"
+      undercovers: "0"
+      mrWhites: "1"
+  - name: clickStartSession
+checks:
+  - name: heading
+    expected:
+      name: Pass the device

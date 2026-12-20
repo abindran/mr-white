@@ -1,0 +1,23 @@
+id: REQ-UI-005
+name: vote legal targets and revote tied-only
+page: play
+steps:
+  - name: open
+    data:
+      path: /
+  - name: clickStartSetup
+  - name: fillSetup
+    data:
+      playerCount: "4"
+      names: "Ada, Bea, Cal, Deb"
+      civilians: "3"
+      undercovers: "0"
+      mrWhites: "1"
+  - name: clickStartSession
+  - name: completeRevealPhase
+  - name: advanceClueRoundToVote
+  - name: voteForceTieThenRevote
+checks:
+  - name: heading
+    expected:
+      name: Eliminated

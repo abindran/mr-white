@@ -1,4 +1,4 @@
-import { buildHomeHeadHtml } from "../src/seo/head-tags.ts";
+import { buildHomeHeadHtml, buildRulesHeadHtml } from "../src/seo/head-tags.ts";
 import { injectHeadTags } from "../scripts/export-web.ts";
 
 describe("home head tags [REQ-HRN-018]", () => {
@@ -12,6 +12,17 @@ describe("home head tags [REQ-HRN-018]", () => {
     expect(html).toContain("application/ld+json");
     expect(html).toContain('"name":"Mr. White"');
     expect(html).toContain('"url":"https://mrwhite.uyil.org/"');
+  });
+
+  test("buildRulesHeadHtml includes rules SEO tags [REQ-SEO-002]", () => {
+    const html = buildRulesHeadHtml();
+    expect(html).toContain("<title>How to play | Mr. White</title>");
+    expect(html).toContain(
+      'content="Setup, roles, clues, voting, and win conditions for Mr. White."',
+    );
+    expect(html).toContain('href="https://mrwhite.uyil.org/rules"');
+    expect(html).toContain('"@type":"WebPage"');
+    expect(html).toContain('"url":"https://mrwhite.uyil.org/rules"');
   });
 
   test("injectHeadTags inserts markup before closing head [REQ-HRN-018]", () => {

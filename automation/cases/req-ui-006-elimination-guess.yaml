@@ -1,0 +1,27 @@
+id: REQ-UI-006
+name: elimination role and mr white guess without civilian word
+page: play
+steps:
+  - name: open
+    data:
+      path: /
+  - name: clickStartSetup
+  - name: fillSetup
+    data:
+      playerCount: "3"
+      names: "Ada, Bea, Cal"
+      civilians: "2"
+      undercovers: "0"
+      mrWhites: "1"
+  - name: clickStartSession
+  - name: completeRevealPhase
+  - name: advanceClueRoundToVote
+  - name: voteOutTrackedMrWhite
+  - name: openGuessWithoutCivilianWord
+  - name: submitGuess
+    data:
+      guess: not-the-word
+checks:
+  - name: heading
+    expected:
+      name: Session summary

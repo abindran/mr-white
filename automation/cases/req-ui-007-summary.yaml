@@ -1,0 +1,27 @@
+id: REQ-UI-007
+name: summary win roles words and play again
+page: play
+steps:
+  - name: open
+    data:
+      path: /
+  - name: clickStartSetup
+  - name: fillSetup
+    data:
+      playerCount: "3"
+      names: "Ada, Bea, Cal"
+      civilians: "2"
+      undercovers: "0"
+      mrWhites: "1"
+  - name: clickStartSession
+  - name: completeRevealPhase
+  - name: advanceClueRoundToVote
+  - name: voteOutTrackedCivilian
+  - name: expectEliminationRole
+  - name: continueAfterElimination
+  - name: expectSummaryComplete
+  - name: clickNewSetup
+checks:
+  - name: heading
+    expected:
+      name: Setup

@@ -1,0 +1,28 @@
+id: REQ-SEO-003
+name: sitemap and both routes seo tags
+page: shell
+tags:
+  - seo
+steps:
+  - name: assertRouteSeo
+    data:
+      path: /
+      title: Mr. White
+      description: A pass-and-play party game.
+      canonical: https://mrwhite.uyil.org/
+      ogType: website
+      jsonLdType: WebSite
+  - name: assertRouteSeo
+    data:
+      path: /rules
+      title: How to play | Mr. White
+      description: Setup, roles, clues, voting, and win conditions for Mr. White.
+      canonical: https://mrwhite.uyil.org/rules
+      ogType: website
+      jsonLdType: WebPage
+checks:
+  - name: sitemap
+    expected:
+      urls:
+        - https://mrwhite.uyil.org/
+        - https://mrwhite.uyil.org/rules

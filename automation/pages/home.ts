@@ -1,0 +1,14 @@
+import { ShellPage } from "./shell.ts";
+
+/**
+ * Page object for the play-entry landing on `/`.
+ */
+export class HomePage extends ShellPage {
+  public async clickStartSetup(): Promise<void> {
+    await this.page.getByRole("button", { name: "Start setup" }).click();
+  }
+
+  public async clickOpenScoreboard(): Promise<void> {
+    await this.page.getByRole("button", { name: "Open scoreboard" }).click();
+  }
+}
