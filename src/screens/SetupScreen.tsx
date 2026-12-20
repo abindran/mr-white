@@ -29,7 +29,7 @@ export function SetupScreen(): ReactElement {
   return (
     <View style={styles.container}>
       <Text accessibilityRole="header">Setup</Text>
-      <Text accessible={false}>Player count</Text>
+      <Text accessible={false}>Players</Text>
       <TextInput
         accessibilityLabel="Player count"
         keyboardType="number-pad"

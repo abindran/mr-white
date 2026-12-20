@@ -14,7 +14,7 @@ jest.mock("../src/session/SessionProvider.tsx", () => ({
 }));
 
 const FIELD_LABELS = [
-  "Player count",
+  "Players",
   "Player names (comma separated)",
   "Civilians",
   "Undercovers",
@@ -35,7 +35,14 @@ test("[REQ-UI-001] Setup field accessibility labels remain uniquely targetable",
     expect(screen.getAllByLabelText(label)).toHaveLength(1);
   }
   expect(screen.getByRole("button", { name: "Start session" })).toBeTruthy();
-  expect(screen.getByText("Player count")).toBeTruthy();
+  expect(screen.getByText("Players")).toBeTruthy();
+});
+
+test("[REQ-UI-001] Setup visible labels do not duplicate Maestro tap strings", async () => {
+  await render(<SetupScreen />);
+  for (const tapLabel of FIELD_INPUT_LABELS) {
+    expect(screen.queryByText(tapLabel)).toBeNull();
+  }
 });
 
 test("[REQ-UI-001] Setup keeps Maestro field labels without inventing testID", () => {

@@ -331,11 +331,14 @@ Nit leftover, not changed:
 
 ### Bugfix: Setup field a11y targeting for Maestro
 
-Artifacts: Setup and smoke-path screens with `accessible={false}` on
-visual labels that competed with input or button accessibility
-labels; `tests/ui-setup-a11y-targets.test.tsx`. Fixes iOS Maestro
-`tapOn: "Player count"` hitting the label instead of the input
-(run `50601010313`).
+Artifacts: Setup visible caption `Players` (was `Player count`) so
+`tapOn: "Player count"` uniquely matches the input; other Setup
+captions already differed from accessibility labels; smoke-path
+screens keep `accessible={false}` on Pressable child text;
+`tests/ui-setup-a11y-targets.test.tsx`. Run `50601010313` failed on
+the identical caption. Run `50603418737` showed `accessible={false}`
+alone did not stop iOS Maestro from matching the visible
+`Player count` caption.
 
 ### 2026-12-20, Setup a11y bugfix code review 1
 
@@ -366,6 +369,39 @@ Nit leftovers, not changed:
 - Second test title still mentions "without inventing testID"
   under `REQ-UI-001`; the Maestro `testID` ban remains covered by
   `[REQ-NPV-001]` in `tests/maestro-flows.test.ts`.
+
+### 2026-12-20, Setup Players caption bugfix code review 1
+
+Blockers: 0. Should-Fix: 2. Nit: 2. Verdict: `Changes needed`.
+
+Should-Fix, fixed before round 2:
+
+- Uniqueness test compared local constants; now queries the rendered
+  Setup screen with `queryByText` for every Maestro field tap string.
+- Status bugfix summary still attributed the fix to `accessible={false}`
+  alone; this entry now records the `Players` caption change.
+
+Nit leftover after round 1 (carried):
+
+- Source substring checks for `accessible={false}>…</Text>` are
+  format-brittle.
+- `accessible={false}` on `Player names (comma separated)` hides that
+  hint from native screen readers.
+
+### 2026-12-20, Setup Players caption bugfix code review 2 (last round)
+
+Blockers: 0. Should-Fix: 0. Nit: 3. Verdict: `Pass`.
+No third round. Leftover Nits listed in the pull request Summary.
+There is no open Blocker.
+
+Nit leftovers, not changed:
+
+- `queryByText` is exact; Maestro `tapOn` is documented as regex, and
+  `Player names (comma separated)` still contains `Player names`. The
+  failed native-preview run still updated names, so this is a test gap.
+- Source scrape for `accessible={false}` JSX shape is format-brittle.
+- Test title still mentions "without inventing testID" under
+  `REQ-UI-001`.
 
 ## Validation
 
