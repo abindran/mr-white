@@ -29,10 +29,11 @@ Spec document `status` values are `Draft`, `Ready`, and `Delivered`
 be `Approved`. This Spec is `Ready`.
 
 The owner approved this feature PRD on 2026-12-20 with the words
-`Approved 003 PRD`. Implementation of `REQ-NPV-001` through
-`REQ-NPV-007` waits for Spec approval, Plan approval, and the
-Plan-time tech-stack carve-out in Open question 1, including layout
-items (c) through (e). This Spec does not write that carve-out.
+`Approved 003 PRD`. The owner approved this Spec on 2026-12-20 with
+the words `Approved 003 spec`. Implementation of `REQ-NPV-001`
+through `REQ-NPV-007` waits for Plan approval and the Plan-time
+tech-stack carve-out in Open question 1, including layout items (c)
+through (e).
 
 ## Shared contracts
 
