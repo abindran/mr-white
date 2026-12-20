@@ -1,5 +1,5 @@
 ---
-status: Ready
+status: Approved
 supersedes: []
 ---
 
@@ -138,8 +138,8 @@ by the redesigned screens. The token set shall define:
 
 The default theme shall be bright and light. The redesign shall not
 ship dark mode as the default. Contrast between text and its
-immediate background shall meet the Spec-time thresholds named in
-Open question 4 once the owner answers that question.
+immediate background shall meet the Spec Shared contracts contrast
+thresholds (WCAG 2.2 AA).
 
 Tokens shall live in repository source under `src/` as plain TypeScript
 or `StyleSheet` values. IF Plan proposes a shared tokens module path,
@@ -251,9 +251,9 @@ on desktop web.
 WHEN the viewport is narrow, the system shall stack card content
 vertically and keep primary actions reachable without covering the
 secret or the pass instruction. Primary tap targets shall meet the
-Spec-time minimum named in Open question 4 once the owner answers
-that question. WHEN the viewport is wide, the system shall keep the
-same card language without turning the first viewport into a dense
+Spec Shared contracts minimum of 44 by 44 density-independent
+pixels. WHEN the viewport is wide, the system shall keep the same
+card language without turning the first viewport into a dense
 dashboard of unrelated panels.
 
 The redesign shall not add extra confirmation steps that slow
@@ -401,7 +401,7 @@ Inputs.
 | Topic               | Decision                                                                                                                                                                                           |
 | ------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Supersedes          | Empty. Feature `002` stays the live shipped game source. Feature `003` stays the native preview source. This feature only adds `REQ-VIS-*`.                                                        |
-| Visual direction    | Bright light mode: warm playful page surfaces, crisp white cards, lively non-purple accents, high-contrast text, pill primary actions.                                                             |
+| Visual direction    | Bright light mode: warm cream page surface, crisp white cards, coral-tangerine primary, indigo/teal/amber accents, dark slate ink, pill primary actions. Locked hex values live in the Spec.       |
 | Card role           | Cards are the shared content and interaction chrome for game screens. Rules may use lighter card sections without wrapping every paragraph.                                                        |
 | Privacy             | Hand-off and Clue Round stay secret-free. Private steps show only Feature `002` secrets.                                                                                                           |
 | Automation          | Prefer preserving Maestro and Playwright strings. Rename only with same-PR suite updates.                                                                                                          |
@@ -412,24 +412,19 @@ Inputs.
 
 ## Open questions
 
-Each has a recommendation. The owner decides. Answers are logged in
-the status file under Inputs.
+Answered at the Spec gate on 2026-12-20. Locked values live in
+[spec](../../specs/004-playful-card-ui/spec.md) Shared contracts.
+Owner words are logged in [status](../../specs/004-playful-card-ui/status.md)
+under Inputs.
 
-1. **Exact accent palette.** Recommendation: pick two lively accents at
-   Spec or Plan (for example a sunny coral primary and a sky secondary)
-   that avoid purple-on-white and cream-plus-terracotta defaults, and
-   lock hex values in the Spec so Implement is not inventing brand
-   colors.
-2. **Motion budget.** Recommendation: allow at most two or three light
-   built-in transitions (for example card enter opacity/translate and
-   primary-button press opacity) using React Native only; skip motion
-   if it risks secret flicker on hand-off or reveal.
-3. **Rules page card density.** Recommendation: one intro card plus
-   section cards for major how-to-play blocks, without turning `/rules`
-   into a marketing collage, and without removing SEO-visible copy.
-4. **Contrast and tap-target thresholds.** Recommendation: at Spec
-   time, lock a text-to-background contrast rule of at least WCAG 2.2
-   AA (4.5:1 for body text, 3:1 for large text) against the card and
-   page surfaces, and a minimum primary tap target of 44 by 44
-   density-independent pixels, so Implement is not inventing a11y
-   thresholds.
+1. **Exact accent palette.** Closed. Warm cream page `#FFF7ED`, white
+   cards, coral-tangerine primary `#FF5C3A`, indigo/teal/amber accents,
+   dark slate ink `#172033`, and control border `#6B7280`.
+2. **Motion budget.** Closed. At most three built-in motions (card
+   enter, primary press, reveal enter); reduced-motion skips enters;
+   no secret flicker on hand-off; no new packages.
+3. **Rules page card density.** Closed. One intro card plus one
+   section card per major how-to-play block, generous padding, SEO
+   copy preserved.
+4. **Contrast and tap-target thresholds.** Closed. WCAG 2.2 AA
+   (`4.5:1` normal, `3:1` large/UI) and `44` by `44` tap minimum.
