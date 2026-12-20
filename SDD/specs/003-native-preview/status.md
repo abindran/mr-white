@@ -298,6 +298,37 @@ Nit leftovers, fixed after round 2:
 None for the Code review gate. Owner squash-merge of the Implement
 PR is next after CI is green.
 
+### Bugfix: expo-router handoff origin
+
+Artifacts: `app.config.ts`, `tests/app-config.test.ts`. Restores clean
+iOS launch for `REQ-HRN-001` / Maestro smoke after run `50599002046`
+showed an Expo Head handoff-origin alert.
+
+### 2026-12-20, Bugfix code review 1
+
+Blockers: 0. Should-Fix: 1. Nit: 2. Verdict: `Pass`.
+
+Should-Fix, fixed before round 2:
+
+- `tests/app-config.test.ts` asserted a literal origin; now asserts
+  against `CANONICAL_ORIGIN`.
+
+Nits, fixed before round 2:
+
+- Test name now mentions expo-router origin.
+- Test tags include `[REQ-HRN-018]` with `[REQ-HRN-001]`.
+
+### 2026-12-20, Bugfix code review 2 (last round)
+
+Blockers: 0. Should-Fix: 0. Nit: 1. Verdict: `Pass`.
+No third round. Leftover Nit listed in the pull request Summary.
+There is no open Blocker.
+
+Nit leftover, not changed:
+
+- `app.config.ts` keeps the origin string literal rather than
+  importing `CANONICAL_ORIGIN`; the unit test locks them together.
+
 ## Validation
 
 Each check is one of `local`, `CI`, `unavailable`, or `not applicable`.
@@ -312,6 +343,8 @@ Each check is one of `local`, `CI`, `unavailable`, or `not applicable`.
 | Plan review round 2, fresh context                | `local`       |
 | Code review round 1, fresh context                | `local`       |
 | Code review round 2, fresh context                | `local`       |
+| Bugfix code review round 1, fresh context         | `local`       |
+| Bugfix code review round 2, fresh context         | `local`       |
 | Relative link check of the Markdown files         | `local`       |
 | Frozen install (`pnpm install --frozen-lockfile`) | `local`       |
 | Install check (`pnpm install:check`)              | `local`       |
