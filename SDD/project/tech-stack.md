@@ -8,12 +8,18 @@
 > `@react-native-async-storage/async-storage` 2.2.0 approval and the
 > expo-crypto 58.0.9 approval of 2026-12-19 are logged, with the
 > owner's exact words, in the Approvals table of the feature `002`
-> status file. Versions were read from the npm registry, the Node.js
-> release index, the Expo documentation, and GitHub releases on
-> 2026-12-03, re-checked with their peer ranges on 2026-12-18 at the
-> Plan gate of feature `001`, and extended for Feature `002`
-> persistence and Setup entropy on 2026-12-19. A change to this file
-> needs the owner's approval.
+> status file. The Feature `003` Plan carve-out (Maestro CLI
+> `2.14.0`, `actions/upload-artifact` v7.0.2 SHA
+> `cf430e030ddbb5b0abf93d22962f4752f3646cd9`, opt-in
+> `native-preview.yml` Simulator builds, and `automation/maestro/`
+> layout) was approved on 2026-12-20 and is logged in the Approvals
+> table of the feature `003` status file. Versions were read from the
+> npm registry, the Node.js release index, the Expo documentation,
+> and GitHub releases on 2026-12-03, re-checked with their peer
+> ranges on 2026-12-18 at the Plan gate of feature `001`, extended
+> for Feature `002` persistence and Setup entropy on 2026-12-19, and
+> extended for Feature `003` native preview on 2026-12-20. A change
+> to this file needs the owner's approval.
 
 ## Runtime
 
@@ -146,8 +152,12 @@
   [traceability](../_shared/traceability.md).
 - Every lint, type, format, and documentation check MUST run at its
   strictest setting, and a warning MUST be an error.
-- Android and iOS end-to-end tests are NOT in this stack. The owner
-  defers them until the UI is confirmed.
+- Starter Maestro smoke and screenshots under `automation/maestro/`
+  are the Feature `003` native preview path. Full native E2E remains
+  out of scope. Tagged unit tests under `tests/` assert committed
+  artifacts. Live Maestro runs are not part of `pnpm check`. MUST
+  use Maestro CLI `2.14.0` as a host CLI. MUST NOT add Maestro as a
+  `package.json` dependency.
 
 ## Repository layout
 
@@ -155,8 +165,8 @@
 - `tests/`: unit, property, and golden tests, including the unit tests
   for the automation schema, the registry, and the unknown-name
   failures.
-- `automation/`: all Playwright automation, with these folders and
-  file:
+- `automation/`: Playwright automation and Maestro native preview,
+  with these folders and file:
   - `cases/`: YAML cases.
   - `pages/`: page objects.
   - `components/`: component objects shared by pages.
@@ -167,6 +177,8 @@
     each case.
   - `fixtures/`: Playwright fixtures.
   - `playwright.config.ts`: the Playwright config.
+  - `maestro/`: Maestro flow YAML and `maestro/README.md`. Maestro
+    YAML is not a Playwright case directory.
 
 ## Automation
 
@@ -186,6 +198,10 @@
   strict. The owner approved this dependency on 2026-12-18. The
   approval is the Dependency (Zod 4.6.7) row in the Approvals table
   of the feature `001` status file.
+- Maestro flow YAML under `automation/maestro/` MAY use Maestro
+  commands and accessibility matchers. It MUST NOT invent `testID`
+  selectors the app does not expose. It MUST NOT use platform forks
+  as Feature `003` Spec defines them.
 
 ## Lint
 
@@ -244,8 +260,13 @@
 
 - MUST use eas-cli 27.11.0 for Android and iOS builds.
 - Native builds MUST run on demand, started by the owner, when the
-  owner wants to try the apps or release. CI MUST NOT run them and
-  MUST NOT hold a signing credential.
+  owner wants to try the apps or release. CI MUST NOT hold a store
+  signing credential. Keep the ban on `pnpm build:android`,
+  `pnpm build:ios`, and `eas build` in every workflow. The opt-in
+  `native-preview.yml` MAY build an unsigned iOS Simulator `.app`
+  with `expo prebuild` and `xcodebuild` on `macos-latest` when
+  dispatched or when a PR has the `native-preview` label. Default
+  `ci.yml` MUST NOT do that.
 - Store submission is not part of feature `001`.
 
 ## CI and host
@@ -255,10 +276,15 @@
   `tsc --noEmit`, unit tests with coverage, Playwright (including the
   SEO checks), the traceability check, TypeDoc, the web export, and
   the determinism check of the web export.
-- CI MUST NOT build Android or iOS binaries.
-- Each action MUST be pinned by full commit SHA. The actions
-  are `actions/checkout` v7.0.1, `actions/setup-node` v7.2.0, and
-  `pnpm/action-setup` v6.1.1.
+- Default `.github/workflows/ci.yml` MUST NOT build Android or iOS
+  binaries; the opt-in `.github/workflows/native-preview.yml` MAY
+  build an unsigned iOS Simulator `.app` only (no store signing
+  credential) as Feature `003` defines.
+- Each action MUST be pinned by full commit SHA. The actions for
+  default CI are `actions/checkout` v7.0.1, `actions/setup-node`
+  v7.2.0, and `pnpm/action-setup` v6.1.1. The native-preview
+  workflow MAY also use `actions/upload-artifact` v7.0.2 at SHA
+  `cf430e030ddbb5b0abf93d22962f4752f3646cd9`.
 - Host for the website: Cloudflare Pages at `mrwhite.uyil.org`. The
   owner's connection on that host MUST deploy `main` after merge.
 - The deploy path is the Cloudflare Pages build service,
@@ -283,8 +309,10 @@
 - Separate native codebases: three codebases for three targets.
 - Vitest: it needs extra transforms for React Native modules. Jest
   with jest-expo is the Expo-supported runner.
-- Detox and Maestro: native end-to-end runners that need a simulator
-  or an emulator. Deferred by the owner until the UI is confirmed.
+- Detox: native end-to-end runner that needs a simulator or an
+  emulator. Deferred by the owner. Maestro CLI `2.14.0` is the
+  Feature `003` starter native preview runner under
+  `automation/maestro/`.
 - Oxlint: typescript-eslint `strictTypeChecked` already covers the
   type-aware rules. A second linter adds a second config to keep in
   step.

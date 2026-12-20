@@ -453,20 +453,11 @@ runs, the system shall fail the test unless the README contains
 ## Open questions
 
 1. **Tech-stack carve-out for opt-in Simulator builds and Maestro.**
-   Still open. Today's tech stack says CI MUST NOT build Android or
-   iOS binaries, lists Maestro under "Considered and not proposed",
-   defines `automation/` as Playwright-only, forbids selectors in
-   Playwright case YAML, and states under Tests that Android and
-   iOS end-to-end tests are not in the stack. Plan must propose
-   exact tech-stack wording for items (a) through (e) in the PRD.
-   Implementation of Goals that need the carve-out MUST wait for
-   that approval.
-2. **Maestro CLI version pin.** Still open. Recommendation: pin an
-   exact Maestro CLI version in the Plan and in the workflow
-   install step.
-3. **Android debug APK helper for local Maestro.** Still open.
-   Recommendation: at Plan time, document a local unsigned debug
-   install path for Android Maestro runs, without putting an
-   Android emulator job in Actions.
+   Resolved on 2026-12-20 with Plan approval. Wording lives in
+   [tech stack](../../project/tech-stack.md) and [plan](plan.md).
+2. **Maestro CLI version pin.** Resolved: Maestro CLI `2.14.0`.
+3. **Android debug APK helper for local Maestro.** Resolved in
+   [plan](plan.md) and `automation/maestro/README.md` (local AVD /
+   GCP DDP path; no Android Actions job).
 
 `status` values and transitions: [workflow](../../_shared/workflow.md).
