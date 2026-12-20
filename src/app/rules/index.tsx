@@ -1,7 +1,7 @@
 import { Link } from "expo-router";
 import Head from "expo-router/head";
 import type { ReactElement } from "react";
-import { StyleSheet, Text } from "react-native";
+import { StyleSheet, Text, View } from "react-native";
 
 import {
   RULES_DESCRIPTION,
@@ -68,9 +68,11 @@ export default function RulesScreen(): ReactElement {
         <meta property="og:url" content={canonical} />
         <script type="application/ld+json">{JSON.stringify(jsonLd)}</script>
       </Head>
-      <Link href="/" accessibilityRole="link" style={styles.link}>
-        Back to Mr. White
-      </Link>
+      <View style={styles.backRow}>
+        <Link href="/" accessibilityRole="link" style={styles.link}>
+          Back to Mr. White
+        </Link>
+      </View>
       <GameCard animateEnter>
         <Text accessibilityRole="header" style={[styles.title, inkTextStyle]}>
           How to play
@@ -103,6 +105,10 @@ const styles = StyleSheet.create({
   section: {
     fontSize: 20,
     fontWeight: "700",
+  },
+  backRow: {
+    minHeight: tokens.size.tapMin,
+    justifyContent: "center",
   },
   link: {
     color: tokens.color.accentIndigo,
