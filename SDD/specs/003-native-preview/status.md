@@ -302,28 +302,29 @@ PR is next after CI is green.
 
 Each check is one of `local`, `CI`, `unavailable`, or `not applicable`.
 
-| Check                                             | Record  |
-| ------------------------------------------------- | ------- |
-| PRD review round 1, fresh context                 | `local` |
-| PRD review round 2, fresh context                 | `local` |
-| Spec review round 1, fresh context                | `local` |
-| Spec review round 2, fresh context                | `local` |
-| Plan review round 1, fresh context                | `local` |
-| Plan review round 2, fresh context                | `local` |
-| Code review round 1, fresh context                | `local` |
-| Code review round 2, fresh context                | `local` |
-| Relative link check of the Markdown files         | `local` |
-| Frozen install (`pnpm install --frozen-lockfile`) | `local` |
-| Install check (`pnpm install:check`)              | `local` |
-| Lint (`pnpm lint`)                                | `local` |
-| Format check (`pnpm format:check`)                | `local` |
-| Type check (`pnpm typecheck`)                     | `local` |
-| Unit tests (`pnpm test`)                          | `local` |
-| Web export (`pnpm export:web`)                    | `local` |
-| Determinism (`pnpm determinism`)                  | `local` |
-| End-to-end tests (`pnpm test:e2e`)                | `local` |
-| SEO tests (`pnpm test:seo`)                       | `local` |
-| Traceability check (`pnpm traceability`)          | `local` |
-| Docs (`pnpm run docs`)                            | `local` |
-| All checks (`pnpm check`)                         | `local` |
-| CI                                                | `CI`    |
+| Check                                             | Record        |
+| ------------------------------------------------- | ------------- |
+| PRD review round 1, fresh context                 | `local`       |
+| PRD review round 2, fresh context                 | `local`       |
+| Spec review round 1, fresh context                | `local`       |
+| Spec review round 2, fresh context                | `local`       |
+| Plan review round 1, fresh context                | `local`       |
+| Plan review round 2, fresh context                | `local`       |
+| Code review round 1, fresh context                | `local`       |
+| Code review round 2, fresh context                | `local`       |
+| Relative link check of the Markdown files         | `local`       |
+| Frozen install (`pnpm install --frozen-lockfile`) | `local`       |
+| Install check (`pnpm install:check`)              | `local`       |
+| Lint (`pnpm lint`)                                | `local`       |
+| Format check (`pnpm format:check`)                | `local`       |
+| Type check (`pnpm typecheck`)                     | `local`       |
+| Unit tests (`pnpm test`)                          | `local`       |
+| Web export (`pnpm export:web`)                    | `local`       |
+| Determinism (`pnpm determinism`)                  | `local`       |
+| End-to-end tests (`pnpm test:e2e`)                | `local`       |
+| SEO tests (`pnpm test:seo`)                       | `local`       |
+| Traceability check (`pnpm traceability`)          | `local`       |
+| Docs (`pnpm run docs`)                            | `local`       |
+| All checks (`pnpm check`)                         | `local`       |
+| Live Maestro Simulator run                        | `unavailable` |
+| CI                                                | `CI`          |
