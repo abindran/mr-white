@@ -1,6 +1,7 @@
 import createAppConfig from "../app.config.ts";
+import { CANONICAL_ORIGIN } from "../src/seo/constants.ts";
 
-test("[REQ-HRN-001] app.config sets name package bundleIdentifier deploymentTarget and minSdkVersion", () => {
+test("[REQ-HRN-001][REQ-HRN-018] app.config sets name package bundleIdentifier deploymentTarget minSdkVersion and expo-router origin", () => {
   const config = createAppConfig({
     config: {},
     projectRoot: process.cwd(),
@@ -17,7 +18,7 @@ test("[REQ-HRN-001] app.config sets name package bundleIdentifier deploymentTarg
     throw new Error("expected expo-router plugin tuple");
   }
   const routerOptions = routerPlugin[1] as { origin?: string };
-  expect(routerOptions.origin).toBe("https://mrwhite.uyil.org");
+  expect(routerOptions.origin).toBe(CANONICAL_ORIGIN);
   const plugin = config.plugins?.find(
     (entry) => Array.isArray(entry) && entry[0] === "expo-build-properties",
   );
