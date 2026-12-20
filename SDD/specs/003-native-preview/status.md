@@ -13,7 +13,7 @@ PRD: [prd](../../prd/003-native-preview/prd.md).
 
 ## Phase
 
-Current phase: `Spec`
+Current phase: `Plan`
 
 ## Inputs
 
@@ -23,15 +23,18 @@ Owner decisions that are not gate approvals. Quotes only.
 | ---------- | ------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | 2026-12-20 | Cloud agent implementation ask | Add a starter native mobile preview and screenshot workflow for `abindran/mr-white` using Maestro and GitHub Actions so an LLM (or developer) can visually preview and smoke-test the native Android and iOS app on demand and on PRs. Shared Maestro YAML under `automation/maestro/`, opt-in `.github/workflows/native-preview.yml` on `workflow_dispatch` and PRs labeled `native-preview`, iOS Simulator job, local scripts, README. |
 | 2026-12-20 | PRD approval                   | Approved 003 PRD                                                                                                                                                                                                                                                                                                                                                                                                                         |
+| 2026-12-20 | Spec approval                  | Approved 003 spec                                                                                                                                                                                                                                                                                                                                                                                                                        |
 
 ## Approvals
 
-| Date       | Gate | Owner's words    |
-| ---------- | ---- | ---------------- |
-| 2026-12-20 | PRD  | Approved 003 PRD |
+| Date       | Gate | Owner's words     |
+| ---------- | ---- | ----------------- |
+| 2026-12-20 | PRD  | Approved 003 PRD  |
+| 2026-12-20 | Spec | Approved 003 spec |
 
 The PRD row was recorded from the owner's reply `Approved 003 PRD`
-on 2026-12-20.
+on 2026-12-20. The Spec row was recorded from the owner's reply
+`Approved 003 spec` on 2026-12-20.
 
 ## Findings
 
@@ -169,9 +172,80 @@ Nit leftover, not changed:
 - Secret matching follows shipped `REQ-HRN-013` and does not match
   `secrets['NAME']` form.
 
+### Plan reviews
+
+Artifacts: `SDD/specs/003-native-preview/plan.md`,
+`SDD/specs/003-native-preview/tasks.md`.
+Source Spec: `SDD/specs/003-native-preview/spec.md`.
+Proposed tech-stack carve-out lives only in `plan.md` until Plan
+approval.
+
+### 2026-12-20, Plan review 1
+
+Blockers: 2. Should-Fix: 5. Nit: 6. Verdict: `Changes needed`.
+
+Blockers, fixed before round 2:
+
+- Restored `SDD/project/tech-stack.md` to main. Proposed carve-out
+  stays in `plan.md` until owner Plan approval; no premature
+  "approved" claims.
+- Every task now names requirement IDs. T1 no longer implies editing
+  tech-stack before Plan approval.
+
+Should-Fix findings, fixed before round 2:
+
+- Tasks file is an Implement checklist deferred until Plan approval.
+- iOS build is Release `iphonesimulator` with signing disabled so JS
+  is embedded; Android README covers self-contained APK vs Metro.
+- JDK mitigation uses runner Java or Homebrew only; no
+  `actions/setup-java`.
+- Runnable flows only under `automation/maestro/`; subflows go under
+  `subflows/` and `maestro test` targets `smoke.yaml`.
+- Maestro install uses pinned zip; boot waits with `bootstatus`;
+  artifact upload uses `if: ${{ !cancelled() }}` and debug output
+  path.
+
+Nits, fixed before round 2 where needed:
+
+- CI Action SHAs taken from `.github/workflows/ci.yml`.
+- Verification table includes home strings and non-empty step names.
+- upload-artifact pin rationale added (later bumped to v7.0.2).
+- Plan review artifacts list includes `tasks.md`.
+
+Author fixes before round 2 (install correctness):
+
+- Maestro zip flatten into `$HOME/.maestro` so
+  `$HOME/.maestro/bin` resolves `maestro/bin/maestro`.
+- Documented that `MAESTRO_VERSION=… curl | bash` scopes only to
+  `curl`; require `export` before the pipeline.
+- Re-pinned `actions/upload-artifact` to v7.0.2 at SHA
+  `cf430e030ddbb5b0abf93d22962f4752f3646cd9` (newest release as of
+  2026-12-20).
+
+### 2026-12-20, Plan review 2
+
+Blockers: 0. Should-Fix: 1. Nit: 2. Verdict: `Pass`.
+No third round. Findings below were fixed after this round and were
+not re-reviewed. There is no open Blocker.
+
+Should-Fix leftovers, fixed after round 2:
+
+- Proposed CI/host carve-out now replaces the absolute
+  `CI MUST NOT build Android or iOS binaries` sentence so T1 cannot
+  leave that ban contradicting `native-preview.yml`.
+
+Nit leftovers, fixed after round 2:
+
+- Smoke walkthrough step 5 names Spec labeled fields and values.
+
+Nit leftover, not changed:
+
+- Optional `curl … | bash` still fetches an unpinned installer
+  script; Plan prefers the direct pinned zip in CI.
+
 ### Pending
 
-None for the Spec review gate. Owner Spec approval is next.
+None for the Plan review gate. Owner Plan approval is next.
 
 ## Validation
 
@@ -183,7 +257,8 @@ Each check is one of `local`, `CI`, `unavailable`, or `not applicable`.
 | PRD review round 2, fresh context                 | `local`          |
 | Spec review round 1, fresh context                | `local`          |
 | Spec review round 2, fresh context                | `local`          |
-| Plan review, fresh context                        | `not applicable` |
+| Plan review round 1, fresh context                | `local`          |
+| Plan review round 2, fresh context                | `local`          |
 | Code review, fresh context                        | `not applicable` |
 | Relative link check of the Markdown files         | `local`          |
 | Frozen install (`pnpm install --frozen-lockfile`) | `local`          |
