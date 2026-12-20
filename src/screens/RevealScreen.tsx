@@ -29,7 +29,7 @@ export function RevealScreen(): ReactElement {
         }}
         style={styles.button}
       >
-        <Text>Hide secret</Text>
+        <Text accessible={false}>Hide secret</Text>
       </Pressable>
     </View>
   );

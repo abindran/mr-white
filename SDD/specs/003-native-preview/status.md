@@ -329,6 +329,44 @@ Nit leftover, not changed:
 - `app.config.ts` keeps the origin string literal rather than
   importing `CANONICAL_ORIGIN`; the unit test locks them together.
 
+### Bugfix: Setup field a11y targeting for Maestro
+
+Artifacts: Setup and smoke-path screens with `accessible={false}` on
+visual labels that competed with input or button accessibility
+labels; `tests/ui-setup-a11y-targets.test.tsx`. Fixes iOS Maestro
+`tapOn: "Player count"` hitting the label instead of the input
+(run `50601010313`).
+
+### 2026-12-20, Setup a11y bugfix code review 1
+
+Blockers: 0. Should-Fix: 1. Nit: 1. Verdict: `Changes needed`.
+
+Should-Fix, fixed before round 2:
+
+- Second test in `tests/ui-setup-a11y-targets.test.tsx` was tagged
+  `[REQ-NPV-001]` but did not enforce that REQ's Maestro WHEN
+  contract. Retagged to `[REQ-UI-001]`.
+
+Nit leftover after round 1 (carried):
+
+- Source substring checks for `accessible={false}>…</Text>` are
+  format-brittle.
+
+### 2026-12-20, Setup a11y bugfix code review 2 (last round)
+
+Blockers: 0. Should-Fix: 0. Nit: 2. Verdict: `Pass`.
+No third round. Leftover Nits listed in the pull request Summary.
+There is no open Blocker.
+
+Nit leftovers, not changed:
+
+- `tests/ui-setup-a11y-targets.test.tsx` source scrape for
+  `accessible={false}` JSX shape is format-brittle; runtime
+  uniqueness is already covered.
+- Second test title still mentions "without inventing testID"
+  under `REQ-UI-001`; the Maestro `testID` ban remains covered by
+  `[REQ-NPV-001]` in `tests/maestro-flows.test.ts`.
+
 ## Validation
 
 Each check is one of `local`, `CI`, `unavailable`, or `not applicable`.
@@ -345,6 +383,8 @@ Each check is one of `local`, `CI`, `unavailable`, or `not applicable`.
 | Code review round 2, fresh context                | `local`       |
 | Bugfix code review round 1, fresh context         | `local`       |
 | Bugfix code review round 2, fresh context         | `local`       |
+| Setup a11y bugfix code review round 1             | `local`       |
+| Setup a11y bugfix code review round 2             | `local`       |
 | Relative link check of the Markdown files         | `local`       |
 | Frozen install (`pnpm install --frozen-lockfile`) | `local`       |
 | Install check (`pnpm install:check`)              | `local`       |
