@@ -16,6 +16,18 @@ test("[REQ-HRN-001] app.config sets name package bundleIdentifier deploymentTarg
   if (!Array.isArray(plugin)) {
     throw new Error("expected expo-build-properties plugin tuple");
   }
-  const options = plugin[1] as { android?: { minSdkVersion?: number } };
+  const options = plugin[1] as {
+    android?: {
+      minSdkVersion?: number;
+      buildArchs?: string[];
+      enableMinifyInReleaseBuilds?: boolean;
+      enableShrinkResourcesInReleaseBuilds?: boolean;
+      useLegacyPackaging?: boolean;
+    };
+  };
   expect(options.android?.minSdkVersion).toBe(24);
+  expect(options.android?.buildArchs).toEqual(["arm64-v8a"]);
+  expect(options.android?.enableMinifyInReleaseBuilds).toBe(true);
+  expect(options.android?.enableShrinkResourcesInReleaseBuilds).toBe(true);
+  expect(options.android?.useLegacyPackaging).toBe(true);
 });

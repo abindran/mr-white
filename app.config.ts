@@ -34,6 +34,10 @@ export default function createAppConfig({ config }: ConfigContext): ExpoConfig {
         {
           android: {
             minSdkVersion: 24,
+            buildArchs: ["arm64-v8a"],
+            enableMinifyInReleaseBuilds: true,
+            enableShrinkResourcesInReleaseBuilds: true,
+            useLegacyPackaging: true,
           },
         },
       ],
