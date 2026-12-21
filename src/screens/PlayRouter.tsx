@@ -3,6 +3,8 @@ import { View } from "react-native";
 
 import { PersistenceErrorBanner } from "../components/PersistenceErrorBanner.tsx";
 import { useSession } from "../session/SessionProvider.tsx";
+import { ScreenShell } from "../ui/ScreenShell.tsx";
+import { tokens } from "../ui/tokens.ts";
 import { ClueRoundScreen } from "./ClueRoundScreen.tsx";
 import { EliminationScreen } from "./EliminationScreen.tsx";
 import { GuessScreen } from "./GuessScreen.tsx";
@@ -64,9 +66,11 @@ export function PlayRouter(): ReactElement {
     ? null
     : persistenceError;
   return (
-    <View style={{ flex: 1 }}>
-      <PersistenceErrorBanner message={bannerMessage} />
-      {screen}
-    </View>
+    <ScreenShell>
+      <View style={{ backgroundColor: tokens.color.page }}>
+        <PersistenceErrorBanner message={bannerMessage} />
+        {screen}
+      </View>
+    </ScreenShell>
   );
 }

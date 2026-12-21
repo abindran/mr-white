@@ -1,7 +1,16 @@
 import { useState, type ReactElement } from "react";
-import { Pressable, StyleSheet, Text, TextInput, View } from "react-native";
+import { Pressable, StyleSheet, Text, TextInput } from "react-native";
 
 import { useSession } from "../session/SessionProvider.tsx";
+import {
+  inkTextStyle,
+  inputStyle,
+  mutedTextStyle,
+  onPrimaryTextStyle,
+  primaryPillStyle,
+} from "../ui/chrome.ts";
+import { GameCard } from "../ui/GameCard.tsx";
+import { primaryPressOpacity } from "../ui/motion.ts";
 
 /**
  * Mr. White guess screen that never shows the civilian word.
@@ -11,14 +20,16 @@ export function GuessScreen(): ReactElement {
   const { dispatch } = useSession();
   const [guess, setGuess] = useState("");
   return (
-    <View style={styles.container}>
-      <Text accessibilityRole="header">Mr. White guess</Text>
-      <Text>Enter your guess for the civilian word</Text>
+    <GameCard animateEnter>
+      <Text accessibilityRole="header" style={[styles.header, inkTextStyle]}>
+        Mr. White guess
+      </Text>
+      <Text style={mutedTextStyle}>Enter your guess for the civilian word</Text>
       <TextInput
         accessibilityLabel="Civilian word guess"
         value={guess}
         onChangeText={setGuess}
-        style={styles.input}
+        style={inputStyle}
       />
       <Pressable
         accessibilityRole="button"
@@ -26,28 +37,20 @@ export function GuessScreen(): ReactElement {
         onPress={() => {
           dispatch({ type: "submitGuess", guess });
         }}
-        style={styles.button}
+        style={({ pressed }) => [
+          primaryPillStyle,
+          { opacity: primaryPressOpacity(pressed) },
+        ]}
       >
-        <Text>Submit guess</Text>
+        <Text style={onPrimaryTextStyle}>Submit guess</Text>
       </Pressable>
-    </View>
+    </GameCard>
   );
 }
 
 const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    padding: 16,
-    gap: 12,
-  },
-  input: {
-    borderWidth: 1,
-    borderColor: "#333",
-    padding: 8,
-  },
-  button: {
-    padding: 12,
-    backgroundColor: "#ddd",
-    alignItems: "center",
+  header: {
+    fontSize: 24,
+    fontWeight: "800",
   },
 });

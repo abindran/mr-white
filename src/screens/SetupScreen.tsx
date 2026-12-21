@@ -1,7 +1,17 @@
 import { useState, type ReactElement } from "react";
-import { Pressable, StyleSheet, Text, TextInput, View } from "react-native";
+import { Pressable, StyleSheet, Text, TextInput } from "react-native";
 
 import { useSession } from "../session/SessionProvider.tsx";
+import {
+  inkTextStyle,
+  inputStyle,
+  mutedTextStyle,
+  onPrimaryTextStyle,
+  primaryPillStyle,
+  secondaryPillStyle,
+} from "../ui/chrome.ts";
+import { GameCard } from "../ui/GameCard.tsx";
+import { primaryPressOpacity } from "../ui/motion.ts";
 
 /**
  * Setup screen for player count, names, and role distribution.
@@ -27,9 +37,13 @@ export function SetupScreen(): ReactElement {
   };
 
   return (
-    <View style={styles.container}>
-      <Text accessibilityRole="header">Setup</Text>
-      <Text accessible={false}>Players</Text>
+    <GameCard animateEnter>
+      <Text accessibilityRole="header" style={[styles.header, inkTextStyle]}>
+        Setup
+      </Text>
+      <Text style={mutedTextStyle} accessible={false}>
+        Players
+      </Text>
       <TextInput
         accessibilityLabel="Player count"
         keyboardType="number-pad"
@@ -40,16 +54,20 @@ export function SetupScreen(): ReactElement {
             setPlayerCount(next);
           }
         }}
-        style={styles.input}
+        style={inputStyle}
       />
-      <Text accessible={false}>Player names (comma separated)</Text>
+      <Text style={mutedTextStyle} accessible={false}>
+        Player names (comma separated)
+      </Text>
       <TextInput
         accessibilityLabel="Player names"
         value={namesText}
         onChangeText={setNamesText}
-        style={styles.input}
+        style={inputStyle}
       />
-      <Text accessible={false}>Civilians</Text>
+      <Text style={mutedTextStyle} accessible={false}>
+        Civilians
+      </Text>
       <TextInput
         accessibilityLabel="Civilian count"
         keyboardType="number-pad"
@@ -60,9 +78,11 @@ export function SetupScreen(): ReactElement {
             setCivilians(next);
           }
         }}
-        style={styles.input}
+        style={inputStyle}
       />
-      <Text accessible={false}>Undercovers</Text>
+      <Text style={mutedTextStyle} accessible={false}>
+        Undercovers
+      </Text>
       <TextInput
         accessibilityLabel="Undercover count"
         keyboardType="number-pad"
@@ -73,9 +93,11 @@ export function SetupScreen(): ReactElement {
             setUndercovers(next);
           }
         }}
-        style={styles.input}
+        style={inputStyle}
       />
-      <Text accessible={false}>Mr. White</Text>
+      <Text style={mutedTextStyle} accessible={false}>
+        Mr. White
+      </Text>
       <TextInput
         accessibilityLabel="Mr White count"
         keyboardType="number-pad"
@@ -86,45 +108,46 @@ export function SetupScreen(): ReactElement {
             setMrWhites(next);
           }
         }}
-        style={styles.input}
+        style={inputStyle}
       />
       {validationError === null ? null : (
-        <Text accessibilityRole="alert">{validationError}</Text>
+        <Text accessibilityRole="alert" style={inkTextStyle}>
+          {validationError}
+        </Text>
       )}
       <Pressable
         accessibilityRole="button"
         accessibilityLabel="Start session"
         onPress={onStart}
-        style={styles.button}
+        style={({ pressed }) => [
+          primaryPillStyle,
+          { opacity: primaryPressOpacity(pressed) },
+        ]}
       >
-        <Text accessible={false}>Start session</Text>
+        <Text style={onPrimaryTextStyle} accessible={false}>
+          Start session
+        </Text>
       </Pressable>
       <Pressable
         accessibilityRole="button"
         accessibilityLabel="Back to home"
         onPress={goLanding}
-        style={styles.button}
+        style={({ pressed }) => [
+          secondaryPillStyle,
+          { opacity: primaryPressOpacity(pressed) },
+        ]}
       >
-        <Text accessible={false}>Back to home</Text>
+        <Text accessible={false} style={inkTextStyle}>
+          Back to home
+        </Text>
       </Pressable>
-    </View>
+    </GameCard>
   );
 }
 
 const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    padding: 16,
-    gap: 8,
-  },
-  input: {
-    borderWidth: 1,
-    borderColor: "#333",
-    padding: 8,
-  },
-  button: {
-    padding: 12,
-    backgroundColor: "#ddd",
-    alignItems: "center",
+  header: {
+    fontSize: 24,
+    fontWeight: "800",
   },
 });

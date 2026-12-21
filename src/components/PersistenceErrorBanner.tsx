@@ -1,6 +1,8 @@
 import type { ReactElement } from "react";
 import { StyleSheet, Text, View } from "react-native";
 
+import { tokens } from "../ui/tokens.ts";
+
 /**
  * Non-blocking banner for persistence write failures.
  * @param props - Error message, or null to hide.
@@ -27,12 +29,12 @@ export function PersistenceErrorBanner(props: {
 
 const styles = StyleSheet.create({
   banner: {
-    backgroundColor: "#5c3317",
-    paddingVertical: 8,
+    backgroundColor: tokens.color.chipAmber,
     paddingHorizontal: 12,
+    paddingVertical: 8,
   },
   text: {
-    color: "#fff8f0",
+    color: tokens.color.ink,
     textAlign: "center",
   },
 });
