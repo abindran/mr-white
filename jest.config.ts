@@ -10,5 +10,6 @@ export default {
   coverageDirectory: "coverage",
   coverageReporters: ["json", "text"],
   clearMocks: true,
+  setupFilesAfterEnv: ["<rootDir>/tests/jest-setup.ts"],
   modulePathIgnorePatterns: ["<rootDir>/dist/"],
 } satisfies Config;

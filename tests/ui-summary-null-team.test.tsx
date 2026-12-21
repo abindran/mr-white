@@ -6,6 +6,7 @@ import { SummaryScreen } from "../src/screens/SummaryScreen.tsx";
 jest.mock("../src/session/SessionProvider.tsx", () => ({
   useSession: (): {
     session: SessionState;
+    playAgainWithSamePlayers: () => void;
     continueAfterSummary: () => void;
     goScoreboard: () => void;
   } => ({
@@ -28,6 +29,7 @@ jest.mock("../src/session/SessionProvider.tsx", () => ({
       winningTeam: null,
       mrWhiteCorrectGuess: false,
     },
+    playAgainWithSamePlayers: jest.fn(),
     continueAfterSummary: jest.fn(),
     goScoreboard: jest.fn(),
   }),

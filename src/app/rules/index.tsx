@@ -1,51 +1,58 @@
-import { Link } from "expo-router";
+import { Link, router } from "expo-router";
 import Head from "expo-router/head";
 import type { ReactElement } from "react";
-import { StyleSheet, Text } from "react-native";
+import { Pressable, StyleSheet, Text } from "react-native";
 
+import { useSession } from "../../session/SessionProvider.tsx";
 import {
   RULES_DESCRIPTION,
   RULES_TITLE,
   buildRulesJsonLd,
   canonicalUrlFor,
 } from "../../seo/constants.ts";
-import { inkTextStyle, mutedTextStyle } from "../../ui/chrome.ts";
+import {
+  inkTextStyle,
+  mutedTextStyle,
+  onPrimaryTextStyle,
+  primaryPillStyle,
+} from "../../ui/chrome.ts";
 import { GameCard } from "../../ui/GameCard.tsx";
+import { primaryPressOpacity } from "../../ui/motion.ts";
 import { ScreenShell } from "../../ui/ScreenShell.tsx";
 import { tokens } from "../../ui/tokens.ts";
 
 const RULE_SECTIONS = [
   {
     heading: "Setup",
-    body: "Setup: enter 3 to 10 unique player names and a role distribution with Civilians, Undercovers, and at most one Mr. White.",
+    body: "Enter 3 to 10 unique player names and a role distribution with Civilians, Undercovers, and at most one Mr. White.",
   },
   {
     heading: "Roles",
-    body: "Roles: Civilians share one civilian word. Undercovers share a different undercover word. Mr. White has no word.",
+    body: "Civilians share one civilian word. Undercovers share a different undercover word. Mr. White has no word.",
   },
   {
     heading: "Hand-off and reveal",
-    body: "Hand-off and reveal: pass the device so each player privately sees only their own secret, then hide it before the next hand-off.",
+    body: "Pass the device so each player privately sees only their own secret, then hide it before the next hand-off.",
   },
   {
     heading: "Clue rounds",
-    body: "Clue rounds: alive players speak one clue each in the seeded speaking order. Clues are spoken at the table.",
+    body: "Alive players speak one clue each in the seeded speaking order. Clues are spoken at the table.",
   },
   {
     heading: "Voting",
-    body: "Voting: every alive player privately votes for someone else. A tie triggers one revote among the tied players, then a seeded tie-break if needed.",
+    body: "Every alive player privately votes for someone else. A tie triggers one revote among the tied players, then a seeded tie-break if needed.",
   },
   {
     heading: "Elimination",
-    body: "Elimination: the eliminated player's role is revealed to the table as Civilian, Undercover, or Mr. White.",
+    body: "The eliminated player's role is revealed to the table as Civilian, Undercover, or Mr. White.",
   },
   {
     heading: "Mr. White guess",
-    body: "Mr. White guess: an eliminated Mr. White gets one guess at the civilian word.",
+    body: "An eliminated Mr. White gets one guess at the civilian word.",
   },
   {
     heading: "Win conditions",
-    body: "Win conditions: Civilians win when every Undercover and Mr. White is gone. Undercovers win when they meet or beat the alive Civilian count. Mr. White wins with a correct guess or when only two players remain and one is Mr. White.",
+    body: "Civilians win when every Undercover and Mr. White is gone. Undercovers win when they meet or beat the alive Civilian count. Mr. White wins with a correct guess or when only two players remain and one is Mr. White.",
   },
 ] as const;
 
@@ -56,6 +63,7 @@ const RULE_SECTIONS = [
 export default function RulesScreen(): ReactElement {
   const jsonLd = buildRulesJsonLd();
   const canonical = canonicalUrlFor("/rules");
+  const { goSetup } = useSession();
   return (
     <ScreenShell>
       <Head>
@@ -91,6 +99,32 @@ export default function RulesScreen(): ReactElement {
           <Text style={inkTextStyle}>{section.body}</Text>
         </GameCard>
       ))}
+      <GameCard>
+        <Link
+          href="/"
+          accessibilityRole="link"
+          accessibilityLabel="Back to Mr. White from rules footer"
+          style={styles.link}
+        >
+          Back home
+        </Link>
+        <Pressable
+          accessibilityRole="button"
+          accessibilityLabel="Start setup from rules footer"
+          onPress={() => {
+            goSetup();
+            router.replace("/");
+          }}
+          style={({ pressed }) => [
+            primaryPillStyle,
+            { opacity: primaryPressOpacity(pressed) },
+          ]}
+        >
+          <Text accessible={false} style={onPrimaryTextStyle}>
+            Start setup
+          </Text>
+        </Pressable>
+      </GameCard>
     </ScreenShell>
   );
 }

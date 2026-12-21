@@ -34,3 +34,19 @@ export const EMPTY_SCOREBOARD: ScoreboardDocument = {
   version: 1,
   scores: {},
 };
+
+/** Remembered-group document schema (version 1). Never stores a seed. */
+export const rememberedGroupDocumentSchema = z
+  .object({
+    version: z.literal(1),
+    names: z.array(z.string().trim().min(1)).min(3).max(10),
+    civilians: z.number().int(),
+    undercovers: z.number().int(),
+    mrWhites: z.number().int(),
+  })
+  .strict();
+
+/** Parsed remembered-group document. */
+export type RememberedGroupDocument = z.infer<
+  typeof rememberedGroupDocumentSchema
+>;

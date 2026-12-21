@@ -100,3 +100,126 @@ export const onPrimaryTextStyle = StyleSheet.create({
     fontWeight: "700",
   },
 }).text;
+
+/**
+ * Shared destructive pill chrome for irreversible actions.
+ */
+export const destructivePillStyle = StyleSheet.create({
+  pill: {
+    alignItems: "center",
+    backgroundColor: tokens.color.destructive,
+    borderRadius: tokens.radius.pill,
+    justifyContent: "center",
+    minHeight: tokens.size.tapMin,
+    minWidth: tokens.size.tapMin,
+    paddingHorizontal: 16,
+    paddingVertical: 10,
+  },
+}).pill;
+
+/**
+ * Label text that sits on a destructive pill fill.
+ */
+export const onDestructiveTextStyle = StyleSheet.create({
+  text: {
+    color: tokens.color.onDestructive,
+    fontWeight: "700",
+  },
+}).text;
+
+/**
+ * Text-input chrome with the locked error border.
+ */
+export const errorInputStyle = StyleSheet.create({
+  input: {
+    backgroundColor: tokens.color.card,
+    borderColor: tokens.color.errorBorder,
+    borderRadius: 12,
+    borderWidth: tokens.border.cardWidth,
+    color: tokens.color.ink,
+    minHeight: tokens.size.tapMin,
+    minWidth: tokens.size.tapMin,
+    paddingHorizontal: 12,
+    paddingVertical: 10,
+  },
+}).input;
+
+/**
+ * Outlined vote-choice chrome. Never uses the primary fill.
+ */
+export const outlinedChoiceStyle = StyleSheet.create({
+  choice: {
+    alignItems: "center",
+    backgroundColor: tokens.color.card,
+    borderColor: tokens.color.controlBorder,
+    borderRadius: 12,
+    borderWidth: tokens.border.cardWidth,
+    flexDirection: "row",
+    gap: 8,
+    justifyContent: "center",
+    minHeight: tokens.size.tapMin,
+    minWidth: tokens.size.tapMin,
+    paddingHorizontal: 16,
+    paddingVertical: 10,
+  },
+}).choice;
+
+/**
+ * Selected outlined choice with a thicker essential border.
+ */
+export const outlinedChoiceSelectedStyle = StyleSheet.create({
+  choice: {
+    alignItems: "center",
+    backgroundColor: tokens.color.card,
+    borderColor: tokens.color.controlBorder,
+    borderRadius: 12,
+    borderWidth: 3,
+    flexDirection: "row",
+    gap: 8,
+    justifyContent: "center",
+    minHeight: tokens.size.tapMin,
+    minWidth: tokens.size.tapMin,
+    paddingHorizontal: 16,
+    paddingVertical: 10,
+  },
+}).choice;
+
+/**
+ * Role chip fills and matching accent ink.
+ */
+export const roleChipStyles = {
+  Civilian: {
+    backgroundColor: tokens.color.chipIndigo,
+    color: tokens.color.accentIndigo,
+  },
+  Undercover: {
+    backgroundColor: tokens.color.chipTeal,
+    color: tokens.color.accentTeal,
+  },
+  MrWhite: {
+    backgroundColor: tokens.color.chipAmber,
+    color: tokens.color.accentAmber,
+  },
+} as const;
+
+/**
+ * Shared role-chip container chrome.
+ */
+export const roleChipBoxStyle = StyleSheet.create({
+  chip: {
+    alignSelf: "flex-start",
+    borderRadius: tokens.radius.pill,
+    paddingHorizontal: 12,
+    paddingVertical: 6,
+  },
+}).chip;
+
+/**
+ * Error alert copy using the locked error ink.
+ */
+export const errorTextStyle = StyleSheet.create({
+  text: {
+    color: tokens.color.error,
+    fontWeight: "700",
+  },
+}).text;

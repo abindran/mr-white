@@ -48,5 +48,5 @@ jest.mock("../src/session/SessionProvider.tsx", () => ({
 
 test("[REQ-UI-008] PlayRouter maps Reveal stage", async () => {
   await render(<PlayRouter />);
-  expect(screen.getByText("Your secret")).toBeTruthy();
+  expect(screen.getByText("Ada, your secret")).toBeTruthy();
 });

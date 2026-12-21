@@ -11,6 +11,8 @@ import {
 } from "../ui/chrome.ts";
 import { GameCard } from "../ui/GameCard.tsx";
 import { primaryPressOpacity } from "../ui/motion.ts";
+import { RoleChip } from "../ui/RoleChip.tsx";
+import { ThumbZoneFooter } from "../ui/ThumbZoneFooter.tsx";
 
 function winningTeamLabel(team: WinningTeam): string {
   if (team === "MrWhite") {
@@ -24,66 +26,88 @@ function winningTeamLabel(team: WinningTeam): string {
  * @returns Summary screen element.
  */
 export function SummaryScreen(): ReactElement {
-  const { session, continueAfterSummary, goScoreboard } = useSession();
+  const {
+    session,
+    continueAfterSummary,
+    playAgainWithSamePlayers,
+    goScoreboard,
+  } = useSession();
   if (session?.winningTeam == null) {
     return <View />;
   }
   const winner = winningTeamLabel(session.winningTeam);
   return (
-    <GameCard animateEnter>
-      <Text accessibilityRole="header" style={[styles.header, inkTextStyle]}>
-        Session summary
-      </Text>
-      <Text accessibilityLabel={`${winner} won`} style={inkTextStyle}>
-        {winner} won
-      </Text>
-      <Text accessibilityLabel="Players and roles" style={inkTextStyle}>
-        Players and roles
-      </Text>
-      {session.players.map((player) => (
+    <View style={styles.stage}>
+      <GameCard animateEnter>
+        <Text accessibilityRole="header" style={[styles.header, inkTextStyle]}>
+          Session summary
+        </Text>
+        <Text accessibilityLabel={`${winner} won`} style={inkTextStyle}>
+          {winner} won
+        </Text>
+        <Text accessibilityLabel="Players and roles" style={inkTextStyle}>
+          Players and roles
+        </Text>
+        {session.players.map((player) => (
+          <View key={player.name} style={styles.playerRow}>
+            <Text
+              accessibilityLabel={`${player.name} ${roleDisplayLabel(player.role)}`}
+              style={inkTextStyle}
+            >
+              {player.name}: {roleDisplayLabel(player.role)}
+            </Text>
+            <RoleChip role={player.role} />
+          </View>
+        ))}
         <Text
-          key={player.name}
-          accessibilityLabel={`${player.name} ${roleDisplayLabel(player.role)}`}
+          accessibilityLabel={`Civilian word ${session.wordPair.civilianWord}`}
           style={inkTextStyle}
         >
-          {player.name}: {roleDisplayLabel(player.role)}
+          Civilian word: {session.wordPair.civilianWord}
         </Text>
-      ))}
-      <Text
-        accessibilityLabel={`Civilian word ${session.wordPair.civilianWord}`}
-        style={inkTextStyle}
-      >
-        Civilian word: {session.wordPair.civilianWord}
-      </Text>
-      <Text
-        accessibilityLabel={`Undercover word ${session.wordPair.undercoverWord}`}
-        style={inkTextStyle}
-      >
-        Undercover word: {session.wordPair.undercoverWord}
-      </Text>
-      <Pressable
-        accessibilityRole="button"
-        accessibilityLabel="Open scoreboard"
-        onPress={goScoreboard}
-        style={({ pressed }) => [
-          primaryPillStyle,
-          { opacity: primaryPressOpacity(pressed) },
-        ]}
-      >
-        <Text style={onPrimaryTextStyle}>Scoreboard</Text>
-      </Pressable>
-      <Pressable
-        accessibilityRole="button"
-        accessibilityLabel="New setup"
-        onPress={continueAfterSummary}
-        style={({ pressed }) => [
-          secondaryPillStyle,
-          { opacity: primaryPressOpacity(pressed) },
-        ]}
-      >
-        <Text style={inkTextStyle}>New setup</Text>
-      </Pressable>
-    </GameCard>
+        <Text
+          accessibilityLabel={`Undercover word ${session.wordPair.undercoverWord}`}
+          style={inkTextStyle}
+        >
+          Undercover word: {session.wordPair.undercoverWord}
+        </Text>
+        <Pressable
+          accessibilityRole="button"
+          accessibilityLabel="Open scoreboard"
+          onPress={goScoreboard}
+          style={({ pressed }) => [
+            secondaryPillStyle,
+            { opacity: primaryPressOpacity(pressed) },
+          ]}
+        >
+          <Text style={inkTextStyle}>Scoreboard</Text>
+        </Pressable>
+        <Pressable
+          accessibilityRole="button"
+          accessibilityLabel="New setup"
+          onPress={continueAfterSummary}
+          style={({ pressed }) => [
+            secondaryPillStyle,
+            { opacity: primaryPressOpacity(pressed) },
+          ]}
+        >
+          <Text style={inkTextStyle}>New setup</Text>
+        </Pressable>
+      </GameCard>
+      <ThumbZoneFooter>
+        <Pressable
+          accessibilityRole="button"
+          accessibilityLabel="Play again with same players"
+          onPress={playAgainWithSamePlayers}
+          style={({ pressed }) => [
+            primaryPillStyle,
+            { opacity: primaryPressOpacity(pressed) },
+          ]}
+        >
+          <Text style={onPrimaryTextStyle}>Play again with same players</Text>
+        </Pressable>
+      </ThumbZoneFooter>
+    </View>
   );
 }
 
@@ -91,5 +115,13 @@ const styles = StyleSheet.create({
   header: {
     fontSize: 24,
     fontWeight: "800",
+  },
+  playerRow: {
+    gap: 8,
+  },
+  stage: {
+    flexGrow: 1,
+    gap: 12,
+    width: "100%",
   },
 });

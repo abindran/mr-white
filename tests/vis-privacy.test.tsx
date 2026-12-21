@@ -88,7 +88,7 @@ test("[REQ-VIS-004] Clue Round render hides fixture words and role labels", asyn
   await render(<ClueRoundScreen />);
   expect(screen.getByText("Current speaker: Bea")).toBeTruthy();
   expect(screen.getByText("→ Bea")).toBeTruthy();
-  expect(screen.getByText("Ada")).toBeTruthy();
+  expect(screen.getByText("Ada (upcoming)")).toBeTruthy();
   expect(screen.queryByText("Sun")).toBeNull();
   expect(screen.queryByText("Moon")).toBeNull();
   expect(screen.queryByText("Civilian")).toBeNull();

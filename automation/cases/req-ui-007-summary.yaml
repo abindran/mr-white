@@ -20,6 +20,17 @@ steps:
   - name: expectEliminationRole
   - name: continueAfterElimination
   - name: expectSummaryComplete
+  - name: clickPlayAgainWithSamePlayers
+  - name: expectHeading
+    data:
+      name: Setup
+  - name: clickStartSession
+  - name: completeRevealPhase
+  - name: advanceClueRoundToVote
+  - name: voteOutTrackedCivilian
+  - name: expectEliminationRole
+  - name: continueAfterElimination
+  - name: expectSummaryComplete
   - name: clickNewSetup
 checks:
   - name: heading

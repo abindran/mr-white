@@ -7,6 +7,7 @@ jest.mock("../src/session/SessionProvider.tsx", () => ({
   useSession: (): {
     session: SessionState;
     goScoreboard: () => void;
+    playAgainWithSamePlayers: () => void;
     continueAfterSummary: () => void;
   } => ({
     session: {
@@ -32,6 +33,7 @@ jest.mock("../src/session/SessionProvider.tsx", () => ({
       mrWhiteCorrectGuess: true,
     },
     goScoreboard: jest.fn(),
+    playAgainWithSamePlayers: jest.fn(),
     continueAfterSummary: jest.fn(),
   }),
 }));

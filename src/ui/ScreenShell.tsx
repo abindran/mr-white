@@ -1,5 +1,12 @@
 import type { ReactElement, ReactNode } from "react";
-import { ScrollView, StyleSheet, View } from "react-native";
+import {
+  KeyboardAvoidingView,
+  Platform,
+  ScrollView,
+  StyleSheet,
+  View,
+} from "react-native";
+import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 import { tokens } from "./tokens.ts";
 
@@ -11,14 +18,27 @@ import { tokens } from "./tokens.ts";
 export function ScreenShell(props: {
   readonly children: ReactNode;
 }): ReactElement {
+  const insets = useSafeAreaInsets();
   return (
-    <ScrollView
-      contentContainerStyle={styles.content}
-      keyboardShouldPersistTaps="handled"
+    <KeyboardAvoidingView
+      behavior={Platform.OS === "ios" ? "padding" : "height"}
+      keyboardVerticalOffset={insets.top}
       style={styles.page}
     >
-      <View style={styles.column}>{props.children}</View>
-    </ScrollView>
+      <ScrollView
+        automaticallyAdjustKeyboardInsets
+        contentContainerStyle={[
+          styles.content,
+          {
+            paddingTop: insets.top + tokens.space.shellTopFallback,
+          },
+        ]}
+        keyboardShouldPersistTaps="handled"
+        style={styles.page}
+      >
+        <View style={styles.column}>{props.children}</View>
+      </ScrollView>
+    </KeyboardAvoidingView>
   );
 }
 
@@ -30,11 +50,14 @@ const styles = StyleSheet.create({
   content: {
     alignItems: "center",
     flexGrow: 1,
-    padding: 16,
+    paddingBottom: 16,
+    paddingHorizontal: 16,
   },
   column: {
+    flexGrow: 1,
     gap: 12,
     maxWidth: 560,
+    minHeight: "100%",
     width: "100%",
   },
 });

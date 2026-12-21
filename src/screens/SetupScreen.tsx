@@ -1,8 +1,25 @@
 import { useState, type ReactElement } from "react";
-import { Pressable, StyleSheet, Text, TextInput } from "react-native";
+import {
+  KeyboardAvoidingView,
+  Platform,
+  Pressable,
+  StyleSheet,
+  Text,
+  TextInput,
+  View,
+} from "react-native";
 
 import { useSession } from "../session/SessionProvider.tsx";
+import { autoSuggestRoles } from "../setup/autoSuggestRoles.ts";
+import { clampRoleStepper, type RoleKey } from "../setup/clampRoleStepper.ts";
 import {
+  freshDefaults,
+  nextUnusedDefaultName,
+} from "../setup/freshDefaults.ts";
+import { setupErrorTargets } from "../setup/setupErrorTargets.ts";
+import {
+  errorInputStyle,
+  errorTextStyle,
   inkTextStyle,
   inputStyle,
   mutedTextStyle,
@@ -14,21 +31,90 @@ import { GameCard } from "../ui/GameCard.tsx";
 import { primaryPressOpacity } from "../ui/motion.ts";
 
 /**
- * Setup screen for player count, names, and role distribution.
+ * Setup screen for roster names, steppers, and role distribution.
  * @returns Setup screen element.
  */
 export function SetupScreen(): ReactElement {
-  const { startSetup, validationError, goLanding } = useSession();
-  const [playerCount, setPlayerCount] = useState(4);
-  const [namesText, setNamesText] = useState("Ada, Bea, Cal, Deb");
-  const [civilians, setCivilians] = useState(2);
-  const [undercovers, setUndercovers] = useState(1);
-  const [mrWhites, setMrWhites] = useState(1);
+  const {
+    startSetup,
+    validationError,
+    validationCode,
+    goLanding,
+    rememberedGroup,
+    skipRememberedPrefill,
+  } = useSession();
+  const defaults = freshDefaults();
+  const [names, setNames] = useState<string[]>(defaults.names);
+  const [civilians, setCivilians] = useState(defaults.civilians);
+  const [undercovers, setUndercovers] = useState(defaults.undercovers);
+  const [mrWhites, setMrWhites] = useState(defaults.mrWhites);
+  const prefillToken = skipRememberedPrefill
+    ? "skip"
+    : rememberedGroup === null
+      ? "none"
+      : JSON.stringify(rememberedGroup);
+  const [appliedPrefill, setAppliedPrefill] = useState("none");
+  const [dirty, setDirty] = useState(false);
+  if (appliedPrefill !== prefillToken) {
+    setAppliedPrefill(prefillToken);
+    if (!dirty) {
+      if (skipRememberedPrefill || rememberedGroup === null) {
+        const next = freshDefaults();
+        setNames(next.names);
+        setCivilians(next.civilians);
+        setUndercovers(next.undercovers);
+        setMrWhites(next.mrWhites);
+      } else {
+        setNames([...rememberedGroup.names]);
+        setCivilians(rememberedGroup.civilians);
+        setUndercovers(rememberedGroup.undercovers);
+        setMrWhites(rememberedGroup.mrWhites);
+      }
+    }
+  }
+
+  const targets = setupErrorTargets(validationCode, names);
+  const rosterLength = names.length;
+
+  const applySplit = (split: {
+    civilians: number;
+    undercovers: number;
+    mrWhites: number;
+  }): void => {
+    setCivilians(split.civilians);
+    setUndercovers(split.undercovers);
+    setMrWhites(split.mrWhites);
+  };
+
+  const onAddPlayer = (): void => {
+    setDirty(true);
+    const nextNames = [...names, nextUnusedDefaultName(names)];
+    setNames(nextNames);
+    applySplit(autoSuggestRoles(nextNames.length));
+  };
+
+  const onRemovePlayer = (index: number): void => {
+    setDirty(true);
+    const nextNames = names.filter((_name, nameIndex) => nameIndex !== index);
+    setNames(nextNames);
+    applySplit(autoSuggestRoles(nextNames.length));
+  };
+
+  const onStepper = (role: RoleKey, delta: 1 | -1): void => {
+    setDirty(true);
+    applySplit(
+      clampRoleStepper(
+        rosterLength,
+        { civilians, undercovers, mrWhites },
+        role,
+        delta,
+      ),
+    );
+  };
 
   const onStart = (): void => {
-    const names = namesText.split(",").map((name) => name.trim());
     void startSetup({
-      playerCount,
+      playerCount: names.length,
       names,
       civilians,
       undercovers,
@@ -37,117 +123,217 @@ export function SetupScreen(): ReactElement {
   };
 
   return (
-    <GameCard animateEnter>
-      <Text accessibilityRole="header" style={[styles.header, inkTextStyle]}>
-        Setup
-      </Text>
-      <Text style={mutedTextStyle} accessible={false}>
-        Players
-      </Text>
-      <TextInput
-        accessibilityLabel="Player count"
-        keyboardType="number-pad"
-        value={String(playerCount)}
-        onChangeText={(value) => {
-          const next = Number(value);
-          if (Number.isSafeInteger(next)) {
-            setPlayerCount(next);
-          }
-        }}
-        style={inputStyle}
-      />
-      <Text style={mutedTextStyle} accessible={false}>
-        Player names (comma separated)
-      </Text>
-      <TextInput
-        accessibilityLabel="Player names"
-        value={namesText}
-        onChangeText={setNamesText}
-        style={inputStyle}
-      />
-      <Text style={mutedTextStyle} accessible={false}>
-        Civilians
-      </Text>
-      <TextInput
-        accessibilityLabel="Civilian count"
-        keyboardType="number-pad"
-        value={String(civilians)}
-        onChangeText={(value) => {
-          const next = Number(value);
-          if (Number.isSafeInteger(next)) {
-            setCivilians(next);
-          }
-        }}
-        style={inputStyle}
-      />
-      <Text style={mutedTextStyle} accessible={false}>
-        Undercovers
-      </Text>
-      <TextInput
-        accessibilityLabel="Undercover count"
-        keyboardType="number-pad"
-        value={String(undercovers)}
-        onChangeText={(value) => {
-          const next = Number(value);
-          if (Number.isSafeInteger(next)) {
-            setUndercovers(next);
-          }
-        }}
-        style={inputStyle}
-      />
-      <Text style={mutedTextStyle} accessible={false}>
-        Mr. White
-      </Text>
-      <TextInput
-        accessibilityLabel="Mr White count"
-        keyboardType="number-pad"
-        value={String(mrWhites)}
-        onChangeText={(value) => {
-          const next = Number(value);
-          if (Number.isSafeInteger(next)) {
-            setMrWhites(next);
-          }
-        }}
-        style={inputStyle}
-      />
-      {validationError === null ? null : (
-        <Text accessibilityRole="alert" style={inkTextStyle}>
-          {validationError}
+    <KeyboardAvoidingView
+      behavior={Platform.OS === "ios" ? "padding" : "height"}
+      style={styles.avoid}
+    >
+      <GameCard animateEnter>
+        <Text accessibilityRole="header" style={[styles.header, inkTextStyle]}>
+          Setup
         </Text>
-      )}
-      <Pressable
-        accessibilityRole="button"
-        accessibilityLabel="Start session"
-        onPress={onStart}
-        style={({ pressed }) => [
-          primaryPillStyle,
-          { opacity: primaryPressOpacity(pressed) },
-        ]}
+        {names.map((name, index) => {
+          const ordinal = index + 1;
+          const nameInvalid = targets.nameIndexes.includes(index);
+          return (
+            <View key={`player-${String(ordinal)}`} style={styles.row}>
+              <Text style={mutedTextStyle} accessible={false}>
+                {`Player ${String(ordinal)}`}
+              </Text>
+              <TextInput
+                accessibilityLabel={`Player name ${String(ordinal)}`}
+                value={name}
+                onChangeText={(value) => {
+                  setDirty(true);
+                  setNames((current) =>
+                    current.map((entry, entryIndex) =>
+                      entryIndex === index ? value : entry,
+                    ),
+                  );
+                }}
+                style={[
+                  nameInvalid ? errorInputStyle : inputStyle,
+                  styles.grow,
+                ]}
+              />
+              <Pressable
+                accessibilityRole="button"
+                accessibilityLabel={`Remove player ${String(ordinal)}`}
+                accessibilityState={{ disabled: rosterLength <= 3 }}
+                disabled={rosterLength <= 3}
+                onPress={() => {
+                  onRemovePlayer(index);
+                }}
+                style={({ pressed }) => [
+                  secondaryPillStyle,
+                  { opacity: primaryPressOpacity(pressed) },
+                ]}
+              >
+                <Text accessible={false} style={inkTextStyle}>
+                  Remove
+                </Text>
+              </Pressable>
+            </View>
+          );
+        })}
+        <Pressable
+          accessibilityRole="button"
+          accessibilityLabel="Add player"
+          accessibilityState={{ disabled: rosterLength >= 10 }}
+          disabled={rosterLength >= 10}
+          onPress={onAddPlayer}
+          style={({ pressed }) => [
+            secondaryPillStyle,
+            { opacity: primaryPressOpacity(pressed) },
+          ]}
+        >
+          <Text accessible={false} style={inkTextStyle}>
+            Add player
+          </Text>
+        </Pressable>
+        <RoleStepper
+          caption="Civilians"
+          valueLabel="Civilian count"
+          value={civilians}
+          increaseLabel="Increase Civilian count"
+          decreaseLabel="Decrease Civilian count"
+          invalid={targets.civilians}
+          onIncrease={() => {
+            onStepper("civilians", 1);
+          }}
+          onDecrease={() => {
+            onStepper("civilians", -1);
+          }}
+        />
+        <RoleStepper
+          caption="Undercovers"
+          valueLabel="Undercover count"
+          value={undercovers}
+          increaseLabel="Increase Undercover count"
+          decreaseLabel="Decrease Undercover count"
+          invalid={targets.undercovers}
+          onIncrease={() => {
+            onStepper("undercovers", 1);
+          }}
+          onDecrease={() => {
+            onStepper("undercovers", -1);
+          }}
+        />
+        <RoleStepper
+          caption="Mr. White"
+          valueLabel="Mr White count"
+          value={mrWhites}
+          increaseLabel="Increase Mr White count"
+          decreaseLabel="Decrease Mr White count"
+          invalid={targets.mrWhites}
+          onIncrease={() => {
+            onStepper("mrWhites", 1);
+          }}
+          onDecrease={() => {
+            onStepper("mrWhites", -1);
+          }}
+        />
+        {validationError === null ? null : (
+          <Text accessibilityRole="alert" style={errorTextStyle}>
+            {`! ${validationError}`}
+          </Text>
+        )}
+        <Pressable
+          accessibilityRole="button"
+          accessibilityLabel="Start session"
+          onPress={onStart}
+          style={({ pressed }) => [
+            primaryPillStyle,
+            { opacity: primaryPressOpacity(pressed) },
+          ]}
+        >
+          <Text style={onPrimaryTextStyle} accessible={false}>
+            Start session
+          </Text>
+        </Pressable>
+        <Pressable
+          accessibilityRole="button"
+          accessibilityLabel="Back to home"
+          onPress={goLanding}
+          style={({ pressed }) => [
+            secondaryPillStyle,
+            { opacity: primaryPressOpacity(pressed) },
+          ]}
+        >
+          <Text accessible={false} style={inkTextStyle}>
+            Back to home
+          </Text>
+        </Pressable>
+      </GameCard>
+    </KeyboardAvoidingView>
+  );
+}
+
+function RoleStepper(props: {
+  readonly caption: string;
+  readonly valueLabel: string;
+  readonly value: number;
+  readonly increaseLabel: string;
+  readonly decreaseLabel: string;
+  readonly invalid: boolean;
+  readonly onIncrease: () => void;
+  readonly onDecrease: () => void;
+}): ReactElement {
+  return (
+    <View style={props.invalid ? [styles.row, errorInputStyle] : styles.row}>
+      <Text style={mutedTextStyle} accessible={false}>
+        {props.caption}
+      </Text>
+      <Text
+        accessibilityLabel={props.valueLabel}
+        style={props.invalid ? errorTextStyle : inkTextStyle}
       >
-        <Text style={onPrimaryTextStyle} accessible={false}>
-          Start session
-        </Text>
-      </Pressable>
+        {String(props.value)}
+      </Text>
       <Pressable
         accessibilityRole="button"
-        accessibilityLabel="Back to home"
-        onPress={goLanding}
+        accessibilityLabel={props.decreaseLabel}
+        onPress={props.onDecrease}
         style={({ pressed }) => [
           secondaryPillStyle,
           { opacity: primaryPressOpacity(pressed) },
         ]}
       >
         <Text accessible={false} style={inkTextStyle}>
-          Back to home
+          −
         </Text>
       </Pressable>
-    </GameCard>
+      <Pressable
+        accessibilityRole="button"
+        accessibilityLabel={props.increaseLabel}
+        onPress={props.onIncrease}
+        style={({ pressed }) => [
+          secondaryPillStyle,
+          { opacity: primaryPressOpacity(pressed) },
+        ]}
+      >
+        <Text accessible={false} style={inkTextStyle}>
+          +
+        </Text>
+      </Pressable>
+    </View>
   );
 }
 
 const styles = StyleSheet.create({
+  avoid: {
+    flexGrow: 1,
+    width: "100%",
+  },
   header: {
     fontSize: 24,
     fontWeight: "800",
+  },
+  row: {
+    alignItems: "center",
+    flexDirection: "row",
+    gap: 8,
+  },
+  grow: {
+    flex: 1,
   },
 });

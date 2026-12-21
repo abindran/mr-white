@@ -39,7 +39,11 @@ export const stepRegistry = {
     page.openGuessWithoutCivilianWord(),
   submitGuess: (page: PlayPage, data: { guess: string }): Promise<void> =>
     page.submitGuess(data),
+  clickPlayAgainWithSamePlayers: (page: PlayPage): Promise<void> =>
+    page.clickPlayAgainWithSamePlayers(),
   clickNewSetup: (page: PlayPage): Promise<void> => page.clickNewSetup(),
+  expectRulesFooterExits: (page: PlayPage): Promise<void> =>
+    page.expectRulesFooterExits(),
   clickOpenScoreboard: (page: HomePage): Promise<void> =>
     page.clickOpenScoreboard(),
   clickSummaryScoreboard: (page: PlayPage): Promise<void> =>

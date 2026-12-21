@@ -109,9 +109,21 @@ const submitGuessStepSchema = z
   })
   .strict();
 
+const clickPlayAgainWithSamePlayersStepSchema = z
+  .object({
+    name: z.literal("clickPlayAgainWithSamePlayers"),
+  })
+  .strict();
+
 const clickNewSetupStepSchema = z
   .object({
     name: z.literal("clickNewSetup"),
+  })
+  .strict();
+
+const expectRulesFooterExitsStepSchema = z
+  .object({
+    name: z.literal("expectRulesFooterExits"),
   })
   .strict();
 
@@ -393,7 +405,9 @@ const stepSchema = z.discriminatedUnion("name", [
   expectEliminationRoleStepSchema,
   openGuessWithoutCivilianWordStepSchema,
   submitGuessStepSchema,
+  clickPlayAgainWithSamePlayersStepSchema,
   clickNewSetupStepSchema,
+  expectRulesFooterExitsStepSchema,
   clickOpenScoreboardStepSchema,
   clickSummaryScoreboardStepSchema,
   clickResetScoreboardStepSchema,

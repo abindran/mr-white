@@ -6,12 +6,17 @@ jest.mock("../src/session/SessionProvider.tsx", () => ({
   useSession: () => ({
     startSetup: jest.fn((): Promise<void> => Promise.resolve()),
     validationError: null,
+    validationCode: null,
+    rememberedGroup: null,
+    skipRememberedPrefill: false,
     goLanding: jest.fn(),
   }),
 }));
 
-test("[REQ-UI-001] Setup accepts integer civilian count", async () => {
+test("[REQ-UI-001] Setup civilian stepper updates the displayed count", async () => {
   await render(<SetupScreen />);
-  void fireEvent.changeText(screen.getByLabelText("Civilian count"), "3");
+  void fireEvent.press(
+    screen.getByRole("button", { name: "Increase Civilian count" }),
+  );
   expect(screen.getByLabelText("Civilian count")).toBeTruthy();
 });

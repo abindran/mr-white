@@ -6,12 +6,15 @@ jest.mock("../src/session/SessionProvider.tsx", () => ({
   useSession: () => ({
     startSetup: jest.fn((): Promise<void> => Promise.resolve()),
     validationError: null,
+    validationCode: null,
+    rememberedGroup: null,
+    skipRememberedPrefill: false,
     goLanding: jest.fn(),
   }),
 }));
 
-test("[REQ-UI-001] Setup accepts integer player count", async () => {
+test("[REQ-UI-001] Setup roster length grows with Add player", async () => {
   await render(<SetupScreen />);
-  void fireEvent.changeText(screen.getByLabelText("Player count"), "5");
-  expect(screen.getByLabelText("Player count")).toBeTruthy();
+  void fireEvent.press(screen.getByRole("button", { name: "Add player" }));
+  await expect(screen.findByLabelText("Player name 5")).resolves.toBeTruthy();
 });

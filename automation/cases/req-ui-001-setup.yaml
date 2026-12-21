@@ -16,7 +16,7 @@ steps:
   - name: clickStartSession
   - name: expectAlert
     data:
-      text: The number of names must equal the player count.
+      text: Each name must be non-empty and at most 20 characters after trim.
   - name: fillSetup
     data:
       playerCount: "3"

@@ -17,7 +17,7 @@ steps:
   - name: confirmHandOff
   - name: expectHeading
     data:
-      name: Your secret
+      name: your secret
   - name: expectTextAbsent
     data:
       text: Civilian
@@ -27,7 +27,7 @@ steps:
 checks:
   - name: heading
     expected:
-      name: Your secret
+      name: your secret
   - name: buttonVisible
     expected:
       name: Hide secret

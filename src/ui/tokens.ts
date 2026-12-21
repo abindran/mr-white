@@ -17,6 +17,10 @@ export const tokens = {
     chipIndigo: "#EEF0FF",
     chipTeal: "#E6F7F4",
     chipAmber: "#FEF3C7",
+    error: "#B91C1C",
+    errorBorder: "#B91C1C",
+    destructive: "#B91C1C",
+    onDestructive: "#FFFFFF",
   },
   radius: {
     card: 20,
@@ -24,6 +28,7 @@ export const tokens = {
   },
   space: {
     cardPadding: 20,
+    shellTopFallback: 16,
   },
   border: {
     cardWidth: 1.5,

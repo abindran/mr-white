@@ -8,14 +8,14 @@ import {
 import { ScoreboardScreen } from "../src/screens/ScoreboardScreen.tsx";
 
 const mockGoLanding = jest.fn();
-const mockGoSetup = jest.fn();
+const mockContinueAfterSummary = jest.fn();
 const mockConfirmReset = jest.fn((): Promise<boolean> => Promise.resolve(true));
 
 jest.mock("../src/session/SessionProvider.tsx", () => ({
   useSession: (): {
     scoreRows: { name: string; score: number }[];
     goLanding: typeof mockGoLanding;
-    goSetup: typeof mockGoSetup;
+    continueAfterSummary: typeof mockContinueAfterSummary;
     confirmResetScoreboard: typeof mockConfirmReset;
     persistenceError: null;
   } => ({
@@ -24,7 +24,7 @@ jest.mock("../src/session/SessionProvider.tsx", () => ({
       { name: "Bea", score: 1 },
     ],
     goLanding: mockGoLanding,
-    goSetup: mockGoSetup,
+    continueAfterSummary: mockContinueAfterSummary,
     confirmResetScoreboard: mockConfirmReset,
     persistenceError: null,
   }),
@@ -50,5 +50,5 @@ test("[REQ-SCR-002] Scoreboard lists rows reset and navigation", async () => {
   void fireEvent.press(screen.getByRole("button", { name: "Back to home" }));
   expect(mockGoLanding).toHaveBeenCalledWith(expect.anything());
   void fireEvent.press(screen.getByRole("button", { name: "New setup" }));
-  expect(mockGoSetup).toHaveBeenCalledWith(expect.anything());
+  expect(mockContinueAfterSummary).toHaveBeenCalledWith(expect.anything());
 });

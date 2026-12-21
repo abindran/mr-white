@@ -45,7 +45,9 @@ export function PlayRouter(): ReactElement {
       }
       case "Vote":
       case "Revote": {
-        screen = <VoteScreen />;
+        screen = (
+          <VoteScreen key={`${session.stage}-${String(session.voterIndex)}`} />
+        );
         break;
       }
       case "Elimination": {
@@ -67,7 +69,7 @@ export function PlayRouter(): ReactElement {
     : persistenceError;
   return (
     <ScreenShell>
-      <View style={{ backgroundColor: tokens.color.page }}>
+      <View style={{ backgroundColor: tokens.color.page, flexGrow: 1 }}>
         <PersistenceErrorBanner message={bannerMessage} />
         {screen}
       </View>

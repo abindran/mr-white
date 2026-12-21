@@ -4,12 +4,14 @@ import type { SessionState } from "../src/engine/types.ts";
 import { SummaryScreen } from "../src/screens/SummaryScreen.tsx";
 
 const mockGoScoreboard = jest.fn();
+const mockPlayAgain = jest.fn();
 const mockContinueAfterSummary = jest.fn();
 
 jest.mock("../src/session/SessionProvider.tsx", () => ({
   useSession: (): {
     session: SessionState;
     goScoreboard: typeof mockGoScoreboard;
+    playAgainWithSamePlayers: typeof mockPlayAgain;
     continueAfterSummary: typeof mockContinueAfterSummary;
   } => ({
     session: {
@@ -36,6 +38,7 @@ jest.mock("../src/session/SessionProvider.tsx", () => ({
       mrWhiteCorrectGuess: false,
     },
     goScoreboard: mockGoScoreboard,
+    playAgainWithSamePlayers: mockPlayAgain,
     continueAfterSummary: mockContinueAfterSummary,
   }),
 }));
@@ -47,6 +50,10 @@ test("[REQ-UI-007] Summary lists winner roles and both words", async () => {
   expect(screen.getByText("Undercover word: Moon")).toBeTruthy();
   void fireEvent.press(screen.getByRole("button", { name: "Open scoreboard" }));
   expect(mockGoScoreboard).toHaveBeenCalledWith(expect.anything());
+  void fireEvent.press(
+    screen.getByRole("button", { name: "Play again with same players" }),
+  );
+  expect(mockPlayAgain).toHaveBeenCalledWith(expect.anything());
   void fireEvent.press(screen.getByRole("button", { name: "New setup" }));
   expect(mockContinueAfterSummary).toHaveBeenCalledWith(expect.anything());
 });
