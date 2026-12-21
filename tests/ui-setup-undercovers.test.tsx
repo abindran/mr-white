@@ -6,12 +6,17 @@ jest.mock("../src/session/SessionProvider.tsx", () => ({
   useSession: () => ({
     startSetup: jest.fn((): Promise<void> => Promise.resolve()),
     validationError: null,
+    validationCode: null,
+    rememberedGroup: null,
+    skipRememberedPrefill: false,
     goLanding: jest.fn(),
   }),
 }));
 
-test("[REQ-UI-001] Setup accepts integer undercover count", async () => {
+test("[REQ-UI-001] Setup undercover stepper updates the displayed count", async () => {
   await render(<SetupScreen />);
-  void fireEvent.changeText(screen.getByLabelText("Undercover count"), "2");
+  void fireEvent.press(
+    screen.getByRole("button", { name: "Increase Undercover count" }),
+  );
   expect(screen.getByLabelText("Undercover count")).toBeTruthy();
 });

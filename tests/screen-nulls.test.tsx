@@ -12,6 +12,7 @@ jest.mock("../src/session/SessionProvider.tsx", () => ({
     session: null,
     dispatch: jest.fn(),
     goScoreboard: jest.fn(),
+    playAgainWithSamePlayers: jest.fn(),
     continueAfterSummary: jest.fn(),
   }),
 }));

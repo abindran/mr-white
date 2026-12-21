@@ -1,4 +1,9 @@
-import { render, screen, fireEvent } from "@testing-library/react-native";
+import {
+  render,
+  screen,
+  fireEvent,
+  waitFor,
+} from "@testing-library/react-native";
 
 import type { SessionState } from "../src/engine/types.ts";
 import { VoteScreen } from "../src/screens/VoteScreen.tsx";
@@ -45,6 +50,15 @@ test("[REQ-UI-005] Vote lists legal targets and no secrets", async () => {
   expect(screen.queryByText(/^Undercover$/u)).toBeNull();
   expect(screen.queryByText(/^Mr\. White$/u)).toBeNull();
   void fireEvent.press(screen.getByRole("button", { name: "Vote for Bea" }));
+  expect(mockDispatch).not.toHaveBeenCalled();
+  await waitFor(() => {
+    expect(
+      screen.getByRole("button", { name: "Vote for Bea" }).props[
+        "accessibilityState"
+      ],
+    ).toEqual(expect.objectContaining({ selected: true }));
+  });
+  void fireEvent.press(screen.getByRole("button", { name: "Confirm vote" }));
   expect(mockDispatch).toHaveBeenCalledWith({
     type: "castVote",
     target: "Bea",

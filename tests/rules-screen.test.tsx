@@ -18,8 +18,15 @@ jest.mock("expo-router", () => {
   return {
     Link: ({ children }: { children?: ReactNode }): ReactElement =>
       React.createElement(Text, null, children),
+    router: { replace: jest.fn() },
   };
 });
+
+jest.mock("../src/session/SessionProvider.tsx", () => ({
+  useSession: () => ({
+    goSetup: jest.fn(),
+  }),
+}));
 
 test("[REQ-SEO-002] rules screen renders how-to-play content", async () => {
   await render(<RulesScreen />);

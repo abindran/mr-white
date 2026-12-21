@@ -46,6 +46,7 @@ test("[REQ-VIS-003] redesigned screens import tokens or chrome and card styles",
   expect(readSrc("src/screens/RevealScreen.tsx")).toContain(
     "secondaryPillStyle",
   );
+  expect(readSrc("src/screens/RevealScreen.tsx")).toContain("primaryPillStyle");
   expect(readSrc("src/screens/ClueRoundScreen.tsx")).toContain(
     "primaryPillStyle",
   );

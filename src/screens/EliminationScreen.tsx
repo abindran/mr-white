@@ -10,6 +10,8 @@ import {
 } from "../ui/chrome.ts";
 import { GameCard } from "../ui/GameCard.tsx";
 import { primaryPressOpacity } from "../ui/motion.ts";
+import { RoleChip } from "../ui/RoleChip.tsx";
+import { ThumbZoneFooter } from "../ui/ThumbZoneFooter.tsx";
 
 /**
  * Public elimination screen naming the eliminated player and role.
@@ -22,30 +24,35 @@ export function EliminationScreen(): ReactElement {
   }
   const roleLabel = roleDisplayLabel(session.eliminatedRole);
   return (
-    <GameCard animateEnter>
-      <Text accessibilityRole="header" style={[styles.header, inkTextStyle]}>
-        Eliminated
-      </Text>
-      <Text
-        accessibilityLabel={`${session.eliminatedName} was ${roleLabel}`}
-        style={inkTextStyle}
-      >
-        {session.eliminatedName} was {roleLabel}
-      </Text>
-      <Pressable
-        accessibilityRole="button"
-        accessibilityLabel="Continue after elimination"
-        onPress={() => {
-          dispatch({ type: "continueElimination" });
-        }}
-        style={({ pressed }) => [
-          primaryPillStyle,
-          { opacity: primaryPressOpacity(pressed) },
-        ]}
-      >
-        <Text style={onPrimaryTextStyle}>Continue</Text>
-      </Pressable>
-    </GameCard>
+    <View style={styles.stage}>
+      <GameCard animateEnter>
+        <Text accessibilityRole="header" style={[styles.header, inkTextStyle]}>
+          Eliminated
+        </Text>
+        <Text
+          accessibilityLabel={`${session.eliminatedName} was ${roleLabel}`}
+          style={[styles.name, inkTextStyle]}
+        >
+          {session.eliminatedName} was {roleLabel}
+        </Text>
+        <RoleChip role={session.eliminatedRole} />
+      </GameCard>
+      <ThumbZoneFooter>
+        <Pressable
+          accessibilityRole="button"
+          accessibilityLabel="Continue after elimination"
+          onPress={() => {
+            dispatch({ type: "continueElimination" });
+          }}
+          style={({ pressed }) => [
+            primaryPillStyle,
+            { opacity: primaryPressOpacity(pressed) },
+          ]}
+        >
+          <Text style={onPrimaryTextStyle}>Continue</Text>
+        </Pressable>
+      </ThumbZoneFooter>
+    </View>
   );
 }
 
@@ -53,5 +60,14 @@ const styles = StyleSheet.create({
   header: {
     fontSize: 24,
     fontWeight: "800",
+  },
+  name: {
+    fontSize: 22,
+    fontWeight: "700",
+  },
+  stage: {
+    flexGrow: 1,
+    gap: 12,
+    width: "100%",
   },
 });

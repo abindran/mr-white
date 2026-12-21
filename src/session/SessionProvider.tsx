@@ -21,6 +21,11 @@ import {
 } from "../engine/index.ts";
 import { readLastPair, writeLastPair } from "../persistence/last-pair.ts";
 import {
+  readRememberedGroup,
+  writeRememberedGroup,
+  type RememberedGroup,
+} from "../persistence/remembered-group.ts";
+import {
   awardPoints,
   listScoreRows,
   readScoreboard,
@@ -39,7 +44,10 @@ export type SessionContextValue = {
   view: AppView;
   session: SessionState | null;
   validationError: string | null;
+  validationCode: string | null;
   persistenceError: string | null;
+  rememberedGroup: RememberedGroup | null;
+  skipRememberedPrefill: boolean;
   scoreboardReady: boolean;
   scoreboard: ScoreboardDocument;
   scoreRows: { name: string; score: number }[];
@@ -49,6 +57,7 @@ export type SessionContextValue = {
   startSetup: (input: Omit<SetupInput, "seed">) => Promise<void>;
   dispatch: (action: SessionAction) => void;
   continueAfterSummary: () => void;
+  playAgainWithSamePlayers: () => void;
   confirmResetScoreboard: () => Promise<boolean>;
 };
 
@@ -65,6 +74,10 @@ export function SessionProvider(props: {
   const [view, setView] = useState<AppView>("landing");
   const [session, setSession] = useState<SessionState | null>(null);
   const [validationError, setValidationError] = useState<string | null>(null);
+  const [validationCode, setValidationCode] = useState<string | null>(null);
+  const [rememberedGroup, setRememberedGroup] =
+    useState<RememberedGroup | null>(null);
+  const [skipRememberedPrefill, setSkipRememberedPrefill] = useState(false);
   const [persistenceError, setPersistenceError] = useState<string | null>(null);
   const [scoreboardReady, setScoreboardReady] = useState(false);
   const [scoreboard, setScoreboard] = useState<ScoreboardDocument>({
@@ -101,6 +114,10 @@ export function SessionProvider(props: {
       setScoreboard(document);
       setScoreboardReady(true);
       setDirtyScores(false);
+      const remembered = await readRememberedGroup();
+      if (!cancelled) {
+        setRememberedGroup(remembered);
+      }
     })();
     return () => {
       cancelled = true;
@@ -111,6 +128,7 @@ export function SessionProvider(props: {
     setView("landing");
     setSession(null);
     setValidationError(null);
+    setValidationCode(null);
     scoredKeyRef.current = null;
   }, []);
 
@@ -118,6 +136,8 @@ export function SessionProvider(props: {
     setView("setup");
     setSession(null);
     setValidationError(null);
+    setValidationCode(null);
+    setSkipRememberedPrefill(false);
     scoredKeyRef.current = null;
   }, []);
 
@@ -196,9 +216,24 @@ export function SessionProvider(props: {
       if (!created.ok) {
         const error: ValidationError = created.error;
         setValidationError(error.message);
+        setValidationCode(error.code);
         return;
       }
       setValidationError(null);
+      setValidationCode(null);
+      const nextGroup: RememberedGroup = {
+        names: input.names.map((name) => name.trim()),
+        civilians: input.civilians,
+        undercovers: input.undercovers,
+        mrWhites: input.mrWhites,
+      };
+      setRememberedGroup(nextGroup);
+      setSkipRememberedPrefill(false);
+      try {
+        await writeRememberedGroup(nextGroup);
+      } catch {
+        setPersistenceError("remembered group write failed");
+      }
       setSession(created.state);
       setView("play");
       scoredKeyRef.current = null;
@@ -219,6 +254,15 @@ export function SessionProvider(props: {
   }, []);
 
   const continueAfterSummary = useCallback((): void => {
+    setView("setup");
+    setSession(null);
+    setValidationError(null);
+    setValidationCode(null);
+    setSkipRememberedPrefill(true);
+    scoredKeyRef.current = null;
+  }, []);
+
+  const playAgainWithSamePlayers = useCallback((): void => {
     goSetup();
   }, [goSetup]);
 
@@ -242,7 +286,10 @@ export function SessionProvider(props: {
       view,
       session,
       validationError,
+      validationCode,
       persistenceError,
+      rememberedGroup,
+      skipRememberedPrefill,
       scoreboardReady,
       scoreboard,
       scoreRows,
@@ -252,13 +299,17 @@ export function SessionProvider(props: {
       startSetup,
       dispatch,
       continueAfterSummary,
+      playAgainWithSamePlayers,
       confirmResetScoreboard,
     }),
     [
       view,
       session,
       validationError,
+      validationCode,
       persistenceError,
+      rememberedGroup,
+      skipRememberedPrefill,
       scoreboardReady,
       scoreboard,
       scoreRows,
@@ -268,6 +319,7 @@ export function SessionProvider(props: {
       startSetup,
       dispatch,
       continueAfterSummary,
+      playAgainWithSamePlayers,
       confirmResetScoreboard,
     ],
   );

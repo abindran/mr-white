@@ -12,6 +12,7 @@ import AsyncStorage from "@react-native-async-storage/async-storage";
 
 import type { SessionAction } from "../src/engine/session.ts";
 import type { SessionState } from "../src/engine/types.ts";
+import * as rememberedGroup from "../src/persistence/remembered-group.ts";
 import {
   SessionProvider,
   useSession,
@@ -106,6 +107,13 @@ function Probe(): ReactElement {
       <Pressable testID="go-scoreboard" onPress={session.goScoreboard}>
         <Text>go scoreboard</Text>
       </Pressable>
+      <Pressable testID="play-again" onPress={session.playAgainWithSamePlayers}>
+        <Text>play again</Text>
+      </Pressable>
+      <Text testID="skip">{session.skipRememberedPrefill ? "yes" : "no"}</Text>
+      <Text testID="remembered">
+        {session.rememberedGroup?.names.join(",") ?? "none"}
+      </Text>
       <Pressable
         testID="start-valid"
         onPress={() => {
@@ -256,6 +264,25 @@ test("[REQ-SCR-002] SessionProvider reset scoreboard success and failure", async
   });
 });
 
+test("[REQ-UI-008] SessionProvider ignores remembered-group reads after unmount", async () => {
+  await resetTestState();
+  const deferred =
+    Promise.withResolvers<rememberedGroup.RememberedGroup | null>();
+  const spy = jest
+    .spyOn(rememberedGroup, "readRememberedGroup")
+    .mockImplementation(() => deferred.promise);
+  const view = await render(
+    <SessionProvider>
+      <Probe />
+    </SessionProvider>,
+  );
+  await view.unmount();
+  deferred.resolve(null);
+  await deferred.promise;
+  expect(spy).toHaveBeenCalledWith();
+  spy.mockRestore();
+});
+
 function BrokenSessionConsumer(): ReactElement {
   useSession();
   return <Text>broken</Text>;
@@ -291,6 +318,55 @@ test("[REQ-SCR-001] SessionProvider awards scores on Summary", async () => {
   });
   await waitFor(() => {
     expect(screen.queryAllByTestId(/^score-/u).length).toBeGreaterThan(0);
+  });
+});
+
+test("[REQ-UX-013] SessionProvider remembers the group and supports play again", async () => {
+  await resetTestState();
+  await render(
+    <SessionProvider>
+      <Probe />
+    </SessionProvider>,
+  );
+  void fireEvent.press(screen.getByTestId("start-valid"));
+  await waitFor(() => {
+    expect(testIdText("remembered")).toBe("Ada,Bea,Cal,Deb,Eve");
+  });
+  void fireEvent.press(screen.getByTestId("continue-summary"));
+  await waitFor(() => {
+    expect(testIdText("skip")).toBe("yes");
+  });
+  void fireEvent.press(screen.getByTestId("play-again"));
+  await waitFor(() => {
+    expect(testIdText("view")).toBe("setup");
+    expect(testIdText("skip")).toBe("no");
+  });
+});
+
+test("[REQ-UX-013] SessionProvider keeps playing when remembered-group write fails", async () => {
+  await resetTestState();
+  const setItem = jest.mocked(AsyncStorage.setItem);
+  setItem.mockImplementation((key: string, value: string): Promise<void> => {
+    if (key === "@mrwhite/rememberedGroup") {
+      return Promise.reject(new Error("denied"));
+    }
+    const storage = (
+      AsyncStorage as unknown as {
+        __INTERNAL_MOCK_STORAGE__: Record<string, string>;
+      }
+    ).__INTERNAL_MOCK_STORAGE__;
+    storage[key] = value;
+    return Promise.resolve();
+  });
+  await render(
+    <SessionProvider>
+      <Probe />
+    </SessionProvider>,
+  );
+  void fireEvent.press(screen.getByTestId("start-valid"));
+  await waitFor(() => {
+    expect(testIdText("view")).toBe("play");
+    expect(testIdText("persist")).toBe("remembered group write failed");
   });
 });
 

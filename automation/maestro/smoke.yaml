@@ -1,6 +1,7 @@
 appId: org.uyil.mrwhite
 ---
-- launchApp
+- launchApp:
+    clearState: true
 - assertVisible: "Mr. White"
 - assertVisible: "Start setup"
 - takeScreenshot: 01-home
@@ -11,35 +12,23 @@ appId: org.uyil.mrwhite
 - tapOn: "Start setup"
 - assertVisible: "Setup"
 - takeScreenshot: 03-setup
-- tapOn: "Player count"
-- eraseText
-- inputText: "3"
-- tapOn: "Player names"
-- eraseText
-- inputText: "Ada, Bea, Cal"
-- tapOn: "Civilian count"
-- eraseText
-- inputText: "2"
-- tapOn: "Undercover count"
-- eraseText
-- inputText: "0"
-- tapOn: "Mr White count"
-- eraseText
-- inputText: "1"
+- tapOn: "Remove player 4"
+- scrollUntilVisible:
+    element: "Start session"
 - tapOn: "Start session"
 - assertVisible: "Pass the device"
 - takeScreenshot: 04-handoff
 - tapOn: ".*is ready"
-- assertVisible: "Your secret"
+- assertVisible: "Hold to reveal"
 - takeScreenshot: 05-reveal
 - tapOn: "Hide secret"
 - assertVisible: "Pass the device"
 - tapOn: ".*is ready"
-- assertVisible: "Your secret"
+- assertVisible: "Hold to reveal"
 - tapOn: "Hide secret"
 - assertVisible: "Pass the device"
 - tapOn: ".*is ready"
-- assertVisible: "Your secret"
+- assertVisible: "Hold to reveal"
 - tapOn: "Hide secret"
 - assertVisible: "Clue round.*"
 - assertVisible: "Speaking order"

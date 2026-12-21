@@ -1,6 +1,7 @@
 import { expect, type Locator } from "@playwright/test";
 
 import { HomePage } from "./home.ts";
+import { RulesPage } from "./rules.ts";
 
 /**
  * Page object for in-app pass-and-play session flows on `/`.
@@ -29,6 +30,7 @@ export class PlayPage extends HomePage {
       });
       if (await this.locatorVisible(preferredButton)) {
         await preferredButton.click();
+        await this.page.getByRole("button", { name: "Confirm vote" }).click();
         return;
       }
     }
@@ -36,6 +38,48 @@ export class PlayPage extends HomePage {
       .getByRole("button", { name: /^Vote for /u })
       .first()
       .click();
+    await this.page.getByRole("button", { name: "Confirm vote" }).click();
+  }
+
+  private async readCount(label: string): Promise<number> {
+    const raw = await this.page.getByLabel(label, { exact: true }).innerText();
+    return Number(raw.trim());
+  }
+
+  private async setCount(
+    valueLabel: string,
+    increaseLabel: string,
+    decreaseLabel: string,
+    target: number,
+  ): Promise<void> {
+    for (let guard = 0; guard < 12; guard += 1) {
+      const current = await this.readCount(valueLabel);
+      if (current === target) {
+        return;
+      }
+      if (current < target) {
+        await this.page.getByRole("button", { name: increaseLabel }).click();
+      } else {
+        await this.page.getByRole("button", { name: decreaseLabel }).click();
+      }
+    }
+  }
+
+  private async setRosterLength(target: number): Promise<void> {
+    for (let guard = 0; guard < 12; guard += 1) {
+      const nameFields = this.page.getByLabel(/^Player name /u);
+      const current = await nameFields.count();
+      if (current === target) {
+        return;
+      }
+      if (current < target) {
+        await this.page.getByRole("button", { name: "Add player" }).click();
+      } else {
+        await this.page
+          .getByRole("button", { name: `Remove player ${String(current)}` })
+          .click();
+      }
+    }
   }
 
   private async completeBallotsUntilElimination(
@@ -85,15 +129,40 @@ export class PlayPage extends HomePage {
     undercovers: string;
     mrWhites: string;
   }): Promise<void> {
-    await this.page.getByLabel("Player count").fill(data.playerCount);
-    await this.page.getByLabel("Player names").fill(data.names);
-    await this.page.getByLabel("Civilian count").fill(data.civilians);
-    await this.page.getByLabel("Undercover count").fill(data.undercovers);
-    await this.page.getByLabel("Mr White count").fill(data.mrWhites);
+    const names = data.names.split(",").map((name) => name.trim());
+    const rosterLength = Number(data.playerCount);
+    await this.setRosterLength(rosterLength);
+    for (let index = 0; index < rosterLength; index += 1) {
+      await this.page
+        .getByLabel(`Player name ${String(index + 1)}`)
+        .fill(names[index] ?? "");
+    }
+    await this.setCount(
+      "Civilian count",
+      "Increase Civilian count",
+      "Decrease Civilian count",
+      Number(data.civilians),
+    );
+    await this.setCount(
+      "Undercover count",
+      "Increase Undercover count",
+      "Decrease Undercover count",
+      Number(data.undercovers),
+    );
+    await this.setCount(
+      "Mr White count",
+      "Increase Mr White count",
+      "Decrease Mr White count",
+      Number(data.mrWhites),
+    );
   }
 
   public async clickStartSession(): Promise<void> {
     await this.page.getByRole("button", { name: "Start session" }).click();
+  }
+
+  public async expectRulesFooterExits(): Promise<void> {
+    await new RulesPage(this.page).expectRulesFooterExits();
   }
 
   public async confirmHandOff(): Promise<void> {
@@ -127,8 +196,9 @@ export class PlayPage extends HomePage {
       ).replace(/^Pass the device to /u, "");
       await this.confirmHandOff();
       await expect(
-        this.page.getByRole("heading", { name: "Your secret" }),
+        this.page.getByRole("heading", { name: /your secret$/u }),
       ).toBeVisible();
+      await this.page.getByRole("button", { name: "Show secret" }).click();
       await expect(
         this.page.getByText("Civilian", { exact: true }),
       ).toHaveCount(0);
@@ -279,6 +349,12 @@ export class PlayPage extends HomePage {
   public async submitGuess(data: { guess: string }): Promise<void> {
     await this.page.getByLabel("Civilian word guess").fill(data.guess);
     await this.page.getByRole("button", { name: "Submit guess" }).click();
+  }
+
+  public async clickPlayAgainWithSamePlayers(): Promise<void> {
+    await this.page
+      .getByRole("button", { name: "Play again with same players" })
+      .click();
   }
 
   public async clickNewSetup(): Promise<void> {

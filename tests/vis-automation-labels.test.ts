@@ -25,15 +25,14 @@ test("[REQ-VIS-007] live src still exposes Maestro smoke pins", () => {
     "How to play",
     "Back to Mr. White",
     "Setup",
-    "Player count",
-    "Player names",
+    "Player name",
     "Civilian count",
     "Undercover count",
     "Mr White count",
     "Start session",
     "Pass the device",
     "is ready",
-    "Your secret",
+    "Hold to reveal",
     "Hide secret",
     "Clue round",
     "Speaking order",
@@ -41,14 +40,12 @@ test("[REQ-VIS-007] live src still exposes Maestro smoke pins", () => {
   ]) {
     expect(LIVE_SRC).toContain(pin);
   }
-  expect(LIVE_SRC).toContain('accessibilityLabel="Player count"');
   expect(LIVE_SRC).toContain("accessible={false}");
-  expect(LIVE_SRC).toContain("Players");
 });
 
 test("[REQ-VIS-007] Playwright page-object labels still resolve in live src", () => {
   const pages = readAll("automation/pages");
-  expect(pages).toContain('getByLabel("Player count")');
+  expect(pages).toContain("Player name");
   for (const pin of [
     "Open scoreboard",
     "Next speaker",
@@ -56,6 +53,7 @@ test("[REQ-VIS-007] Playwright page-object labels still resolve in live src", ()
     "Revote",
     "Voter ",
     "Vote for ",
+    "Confirm vote",
     "Eliminated",
     "Continue after elimination",
     "Mr. White guess",
@@ -68,6 +66,7 @@ test("[REQ-VIS-007] Playwright page-object labels still resolve in live src", ()
     "Confirm reset scoreboard",
     "Cancel reset scoreboard",
     "New setup",
+    "Play again with same players",
     "Players and roles",
     "Pass the device to ",
     "Civilian word ",

@@ -35,6 +35,7 @@ jest.mock("../src/session/SessionProvider.tsx", () => ({
     goLanding: jest.fn(),
     goSetup: jest.fn(),
     goScoreboard: jest.fn(),
+    playAgainWithSamePlayers: jest.fn(),
     continueAfterSummary: jest.fn(),
     confirmResetScoreboard: jest.fn((): Promise<boolean> =>
       Promise.resolve(true),

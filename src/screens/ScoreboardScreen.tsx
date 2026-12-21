@@ -3,7 +3,9 @@ import { Pressable, StyleSheet, Text, View } from "react-native";
 
 import { useSession } from "../session/SessionProvider.tsx";
 import {
+  destructivePillStyle,
   inkTextStyle,
+  onDestructiveTextStyle,
   onPrimaryTextStyle,
   primaryPillStyle,
   secondaryPillStyle,
@@ -20,7 +22,7 @@ export function ScoreboardScreen(): ReactElement {
     scoreRows,
     confirmResetScoreboard,
     goLanding,
-    goSetup,
+    continueAfterSummary,
     persistenceError,
   } = useSession();
   const [confirming, setConfirming] = useState(false);
@@ -68,16 +70,17 @@ export function ScoreboardScreen(): ReactElement {
       )}
       {confirming ? (
         <View style={styles.row}>
+          <Text style={inkTextStyle}>This clears all scores.</Text>
           <Pressable
             accessibilityRole="button"
             accessibilityLabel="Confirm reset scoreboard"
             onPress={onReset}
             style={({ pressed }) => [
-              secondaryPillStyle,
+              destructivePillStyle,
               { opacity: primaryPressOpacity(pressed) },
             ]}
           >
-            <Text style={inkTextStyle}>Confirm reset</Text>
+            <Text style={onDestructiveTextStyle}>Confirm reset</Text>
           </Pressable>
           <Pressable
             accessibilityRole="button"
@@ -123,7 +126,7 @@ export function ScoreboardScreen(): ReactElement {
       <Pressable
         accessibilityRole="button"
         accessibilityLabel="New setup"
-        onPress={goSetup}
+        onPress={continueAfterSummary}
         style={({ pressed }) => [
           primaryPillStyle,
           { opacity: primaryPressOpacity(pressed) },

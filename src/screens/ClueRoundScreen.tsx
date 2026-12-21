@@ -9,6 +9,7 @@ import {
 } from "../ui/chrome.ts";
 import { GameCard } from "../ui/GameCard.tsx";
 import { primaryPressOpacity } from "../ui/motion.ts";
+import { ThumbZoneFooter } from "../ui/ThumbZoneFooter.tsx";
 import { tokens } from "../ui/tokens.ts";
 
 /**
@@ -21,51 +22,78 @@ export function ClueRoundScreen(): ReactElement {
     return <View />;
   }
   const current = session.speakingOrder[session.speakerIndex] ?? "";
+  const speakerNumber = session.speakerIndex + 1;
+  const speakerTotal = session.speakingOrder.length;
   return (
-    <GameCard animateEnter>
-      <Text accessibilityRole="header" style={[styles.header, inkTextStyle]}>
-        Clue round {session.round}
-      </Text>
-      <Text
-        accessibilityLabel={`Current speaker ${current}`}
-        style={inkTextStyle}
-      >
-        Current speaker: {current}
-      </Text>
-      <Text accessibilityLabel="Speaking order" style={inkTextStyle}>
-        Speaking order
-      </Text>
-      {session.speakingOrder.map((name) => (
+    <View style={styles.stage}>
+      <GameCard animateEnter>
+        <Text accessibilityRole="header" style={[styles.header, inkTextStyle]}>
+          Clue round {session.round}
+        </Text>
+        <Text style={inkTextStyle}>
+          {`Speaker ${String(speakerNumber)} of ${String(speakerTotal)}`}
+        </Text>
         <Text
-          key={name}
-          accessibilityLabel={
-            name === current ? `${name} current speaker` : name
-          }
-          style={
-            name === current
-              ? [styles.current, { color: tokens.color.accentTeal }]
-              : inkTextStyle
-          }
+          accessibilityLabel={`Current speaker ${current}`}
+          style={inkTextStyle}
         >
-          {name === current ? `→ ${name}` : name}
+          Current speaker: {current}
         </Text>
-      ))}
-      <Pressable
-        accessibilityRole="button"
-        accessibilityLabel="Next speaker"
-        onPress={() => {
-          dispatch({ type: "advanceClue" });
-        }}
-        style={({ pressed }) => [
-          primaryPillStyle,
-          { opacity: primaryPressOpacity(pressed) },
-        ]}
-      >
-        <Text accessible={false} style={onPrimaryTextStyle}>
-          Next speaker
+        <Text accessibilityLabel="Speaking order" style={inkTextStyle}>
+          Speaking order
         </Text>
-      </Pressable>
-    </GameCard>
+        {session.speakingOrder.map((name, index) => {
+          const spoken = index < session.speakerIndex;
+          const isCurrent = name === current;
+          return (
+            <Text
+              key={name}
+              accessibilityLabel={
+                isCurrent
+                  ? `${name} current speaker`
+                  : spoken
+                    ? `${name} already spoken`
+                    : `${name} upcoming`
+              }
+              style={
+                isCurrent
+                  ? [
+                      styles.current,
+                      {
+                        backgroundColor: tokens.color.chipAmber,
+                        color: tokens.color.accentAmber,
+                      },
+                    ]
+                  : inkTextStyle
+              }
+            >
+              {isCurrent
+                ? `→ ${name}`
+                : spoken
+                  ? `${name} (spoken)`
+                  : `${name} (upcoming)`}
+            </Text>
+          );
+        })}
+      </GameCard>
+      <ThumbZoneFooter>
+        <Pressable
+          accessibilityRole="button"
+          accessibilityLabel="Next speaker"
+          onPress={() => {
+            dispatch({ type: "advanceClue" });
+          }}
+          style={({ pressed }) => [
+            primaryPillStyle,
+            { opacity: primaryPressOpacity(pressed) },
+          ]}
+        >
+          <Text accessible={false} style={onPrimaryTextStyle}>
+            Next speaker
+          </Text>
+        </Pressable>
+      </ThumbZoneFooter>
+    </View>
   );
 }
 
@@ -76,5 +104,10 @@ const styles = StyleSheet.create({
   },
   current: {
     fontWeight: "800",
+  },
+  stage: {
+    flexGrow: 1,
+    gap: 12,
+    width: "100%",
   },
 });
