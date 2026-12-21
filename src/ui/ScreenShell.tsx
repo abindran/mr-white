@@ -57,7 +57,6 @@ const styles = StyleSheet.create({
     flexGrow: 1,
     gap: 12,
     maxWidth: 560,
-    minHeight: "100%",
     width: "100%",
   },
 });

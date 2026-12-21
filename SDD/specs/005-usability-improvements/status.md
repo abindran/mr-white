@@ -215,10 +215,20 @@ Nit leftover (optional; not re-reviewed):
   ScreenShell source text rather than the rendered wrap of the
   roster and `Start session`.
 
+### Native preview
+
+2026-12-21 `ios-simulator-maestro` failed on
+`cursor/feature-005-usability-improvements-f3d1` (`f49fc6d`):
+Hand-off `Ada is ready` sat below the visible shell because
+`ScreenShell` column `minHeight: "100%"` plus safe-area padding made
+the play column taller than the viewport. The column now uses
+`flexGrow: 1` only so the thumb-zone CTA stays on screen.
+
 ### Pending
 
 Tasks, Implement, Tests, and both code review rounds are complete.
-The Implementation pull request is the Verify gate.
+The Implementation pull request is the Verify gate. Maestro is
+re-running after the ScreenShell thumb-zone overflow fix.
 
 ## Validation
 

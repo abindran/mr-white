@@ -33,4 +33,10 @@ test("[REQ-UX-014] thumb-zone footer keeps card surface and tap minimum", async 
     expect(source).toContain("ThumbZoneFooter");
     expect(source).toContain("primaryPillStyle");
   }
+  const shell = readFileSync(
+    join(process.cwd(), "src/ui/ScreenShell.tsx"),
+    "utf8",
+  );
+  expect(shell).toContain("flexGrow: 1");
+  expect(shell).not.toContain('minHeight: "100%"');
 });
