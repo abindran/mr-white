@@ -29,6 +29,7 @@ import {
 } from "../ui/chrome.ts";
 import { GameCard } from "../ui/GameCard.tsx";
 import { primaryPressOpacity } from "../ui/motion.ts";
+import { tokens } from "../ui/tokens.ts";
 
 /**
  * Setup screen for roster names, steppers, and role distribution.
@@ -280,41 +281,48 @@ function RoleStepper(props: {
 }): ReactElement {
   return (
     <View style={props.invalid ? [styles.row, errorInputStyle] : styles.row}>
-      <Text style={mutedTextStyle} accessible={false}>
+      <Text style={[mutedTextStyle, styles.grow]} accessible={false}>
         {props.caption}
       </Text>
-      <Text
-        accessibilityLabel={props.valueLabel}
-        style={props.invalid ? errorTextStyle : inkTextStyle}
-      >
-        {String(props.value)}
-      </Text>
-      <Pressable
-        accessibilityRole="button"
-        accessibilityLabel={props.decreaseLabel}
-        onPress={props.onDecrease}
-        style={({ pressed }) => [
-          secondaryPillStyle,
-          { opacity: primaryPressOpacity(pressed) },
-        ]}
-      >
-        <Text accessible={false} style={inkTextStyle}>
-          −
+      <View style={styles.stepperControls}>
+        <Pressable
+          accessibilityRole="button"
+          accessibilityLabel={props.decreaseLabel}
+          onPress={props.onDecrease}
+          style={({ pressed }) => [
+            secondaryPillStyle,
+            styles.stepperButton,
+            { opacity: primaryPressOpacity(pressed) },
+          ]}
+        >
+          <Text accessible={false} style={inkTextStyle}>
+            −
+          </Text>
+        </Pressable>
+        <Text
+          accessibilityLabel={props.valueLabel}
+          style={[
+            props.invalid ? errorTextStyle : inkTextStyle,
+            styles.stepperValue,
+          ]}
+        >
+          {String(props.value)}
         </Text>
-      </Pressable>
-      <Pressable
-        accessibilityRole="button"
-        accessibilityLabel={props.increaseLabel}
-        onPress={props.onIncrease}
-        style={({ pressed }) => [
-          secondaryPillStyle,
-          { opacity: primaryPressOpacity(pressed) },
-        ]}
-      >
-        <Text accessible={false} style={inkTextStyle}>
-          +
-        </Text>
-      </Pressable>
+        <Pressable
+          accessibilityRole="button"
+          accessibilityLabel={props.increaseLabel}
+          onPress={props.onIncrease}
+          style={({ pressed }) => [
+            secondaryPillStyle,
+            styles.stepperButton,
+            { opacity: primaryPressOpacity(pressed) },
+          ]}
+        >
+          <Text accessible={false} style={inkTextStyle}>
+            +
+          </Text>
+        </Pressable>
+      </View>
     </View>
   );
 }
@@ -335,5 +343,18 @@ const styles = StyleSheet.create({
   },
   grow: {
     flex: 1,
+  },
+  stepperControls: {
+    alignItems: "center",
+    flexDirection: "row",
+    gap: 8,
+  },
+  stepperButton: {
+    paddingHorizontal: 0,
+    width: tokens.size.tapMin,
+  },
+  stepperValue: {
+    minWidth: 24,
+    textAlign: "center",
   },
 });

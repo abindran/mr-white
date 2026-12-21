@@ -61,6 +61,16 @@ test("[REQ-UX-012] Setup steppers, labels, and add/remove bounds", async () => {
       1,
     ),
   ).toEqual({ civilians: 3, undercovers: 0, mrWhites: 1 });
+  const source = readFileSync(
+    join(process.cwd(), "src/screens/SetupScreen.tsx"),
+    "utf8",
+  );
+  const decreaseAt = source.indexOf("accessibilityLabel={props.decreaseLabel}");
+  const valueAt = source.indexOf("accessibilityLabel={props.valueLabel}");
+  const increaseAt = source.indexOf("accessibilityLabel={props.increaseLabel}");
+  expect(decreaseAt).toBeGreaterThan(-1);
+  expect(valueAt).toBeGreaterThan(decreaseAt);
+  expect(increaseAt).toBeGreaterThan(valueAt);
   await render(<SetupScreen />);
   expect(screen.getByLabelText("Player name 1")).toBeTruthy();
   expect(screen.getByLabelText("Increase Civilian count")).toBeTruthy();

@@ -224,11 +224,15 @@ Hand-off `Ada is ready` sat below the visible shell because
 the play column taller than the viewport. The column now uses
 `flexGrow: 1` only so the thumb-zone CTA stays on screen.
 
+Owner feedback on Setup (`03-setup.png`): place each role count
+between the minus and plus steppers (`[ − ]  N  [ + ]`) with the
+role label on the left.
+
 ### Pending
 
 Tasks, Implement, Tests, and both code review rounds are complete.
 The Implementation pull request is the Verify gate. Maestro is
-re-running after the ScreenShell thumb-zone overflow fix.
+re-running after the Setup stepper layout tweak.
 
 ## Validation
 
