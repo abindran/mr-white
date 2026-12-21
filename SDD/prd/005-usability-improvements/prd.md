@@ -1,5 +1,5 @@
 ---
-status: Ready
+status: Approved
 supersedes: []
 ---
 
@@ -489,7 +489,7 @@ On Summary, "Play again with same players" from
 [`REQ-UX-013`](#req-ux-013-remember-group-and-fast-replay-r13) shall
 be the single primary-styled CTA. "New setup" shall be secondary.
 There is no separate equal-weight "Play again" control beside the
-same-players action unless Open question 3 replaces this default.
+same-players action.
 
 - Given Bea is eliminated as Undercover,
   When Elimination renders,
@@ -664,7 +664,7 @@ Inputs.
 | Confirm vote (R6)   | Adds a confirm step for mis-tap prevention; amends Feature `004` `REQ-VIS-005` for Vote/Revote only.                                                                                 |
 | Hold to reveal      | Hold shows secret while pressed; visible non-hold control also required; both re-cover on dismiss/background; Done advances either path. Same-PR automation updates.                 |
 | Setup model         | Roster-derived count, role steppers, one name field per player. Amends Feature `002` `REQ-UI-001` entry model.                                                                       |
-| Summary CTA         | Single primary: Play again with same players. New setup secondary. Open question 3 may replace this default.                                                                         |
+| Summary CTA         | Single primary: Play again with same players. New setup secondary. Locked at PRD approval.                                                                                           |
 | Thumb zone (R14)    | Prefer bottom-anchored primary CTA on phone-width play screens; short cards may center if the CTA stays thumb-reachable and >=44x44.                                                 |
 | Remember group      | Persist last roster and role split with existing offline storage; Summary primary is Play again with same players.                                                                   |
 | Priority bundle     | P0 (R1-R10), P1 (R11-R15), and P2 (R16-R18) are all in this feature unless the owner defers a named P2 item at approval.                                                             |
@@ -675,21 +675,17 @@ Inputs.
 
 ## Open questions
 
-Answer at the PRD gate or Spec gate. Locked values live in Spec Shared
-contracts after Spec approval. Owner words are logged in
+Answered at the PRD gate on 2026-12-20. Locked values live in
+[spec](../../specs/005-usability-improvements/spec.md) Shared
+contracts. Owner words are logged in
 [status](../../specs/005-usability-improvements/status.md) under
 Inputs.
 
-1. **P2 deferrals.** Keep R16–R18 in this feature, or defer any named
-   item to a later PRD?
-2. **Default Mr. White count.** Confirm fresh default of 0 Mr. White
-   for four players (3 Civilians, 1 Undercover), or prefer a valid
-   split that still includes 1 Mr. White (which needs at least 5
-   players under current validation)?
-3. **Play again primary.** Proposed default (also in Decisions and
-   `REQ-UX-015`): "Play again with same players" is the single
-   primary CTA; "New setup" is secondary. Confirm or replace with
-   equal-weight actions.
-4. **Hold-to-reveal on web.** Should web use the same press-and-hold
-   behavior (pointer down/up), or may Spec allow a web-only tap
-   toggle that still re-covers on blur/navigation?
+1. **P2 deferrals.** Closed. Keep R16–R18 in this feature.
+2. **Default Mr. White count.** Closed. Fresh four-player default is
+   3 Civilians, 1 Undercover, 0 Mr. White.
+3. **Play again primary.** Closed. Play again with same players is
+   the single primary CTA; New setup is secondary.
+4. **Hold-to-reveal on web.** Closed. Web matches native
+   press-and-hold, with the same visible non-hold Show secret
+   fallback.
