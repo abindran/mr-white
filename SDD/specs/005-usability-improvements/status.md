@@ -9,12 +9,13 @@ File: `SDD/specs/005-usability-improvements/status.md`.
 Feature: `005` Pass-and-play usability improvements.
 PRD: [prd](../../prd/005-usability-improvements/prd.md).
 Spec: [spec](spec.md).
+Plan: [plan](plan.md).
 
 `status` values and transitions: [workflow](../../_shared/workflow.md).
 
 ## Phase
 
-Current phase: `Spec`
+Current phase: `Plan`
 
 ## Inputs
 
@@ -24,17 +25,21 @@ Owner decisions that are not gate approvals. Quotes only.
 | ---------- | --------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | 2026-12-20 | Cloud agent PRD ask   | Draft the SDD PRD for Feature `005` (`005-usability-improvements`) … STOP at the PRD gate for owner approval.                                                                                                                                                                                                                                                                                              |
 | 2026-12-20 | PRD approval defaults | Approved 005 PRD … with all proposed defaults (keep P0 R1–R10, P1 R11–R15, P2 R16–R18; Confirm vote; hold-to-reveal + accessible non-hold control; Setup steppers + one name field per player with synced Maestro/Playwright updates; 4-player default 3 Civ / 1 UC / 0 MW; Summary primary CTA = Play again with same players; web hold-to-reveal matching native with the accessible non-hold fallback). |
+| 2026-12-21 | Spec approval         | Approved 005 Spec                                                                                                                                                                                                                                                                                                                                                                                          |
+| 2026-12-21 | Plan phase ask        | Owner approved the 005 Spec ("Approved 005 Spec") and confirmed proceeding to the **Plan** phase. … Stop at the Plan gate for owner approval.                                                                                                                                                                                                                                                              |
 
 ## Approvals
 
-| Date       | Gate | Owner's words    |
-| ---------- | ---- | ---------------- |
-| 2026-12-20 | PRD  | Approved 005 PRD |
-|            |      |                  |
+| Date       | Gate | Owner's words     |
+| ---------- | ---- | ----------------- |
+| 2026-12-20 | PRD  | Approved 005 PRD  |
+| 2026-12-21 | Spec | Approved 005 Spec |
+|            |      |                   |
 
 The PRD row was recorded from the owner's reply `Approved 005 PRD` on
 2026-12-20, which approved the Feature `005` PRD and all proposed
-defaults listed under Inputs.
+defaults listed under Inputs. The Spec row was recorded from the
+owner's reply `Approved 005 Spec` on 2026-12-21.
 
 ## Findings
 
@@ -99,9 +104,65 @@ Nit leftovers (optional; not re-reviewed):
 - Default names are Spec-locked; not restated in PRD Decisions.
 - Status Spec-review rows updated in this edit.
 
+### Plan reviews
+
+Artifact: `SDD/specs/005-usability-improvements/plan.md`.
+Source Spec: `SDD/specs/005-usability-improvements/spec.md`.
+
+#### 2026-12-21, Plan review 1
+
+Blockers: 4. Should-Fix: 5. Nit: 4. Verdict: `Changes needed`.
+
+Blocker and Should-Fix findings, fixed before round 2:
+
+- Mount `SafeAreaProvider` with web `initialMetrics` in
+  `_layout.tsx`; ScreenShell inset + Jest wrap/mock strategy.
+- ScreenShell column `flexGrow` so `ThumbZoneFooter` can sink to
+  the lower third on short screens.
+- Maestro Reveal asserts + four-player pass count; Rules footer via
+  `rules.ts` / registry; `[REQ-UX-017]` verification row.
+- Reveal pointer leave + Show secret label lock; Add/Remove disable
+  (not hide) at bounds; Setup `!` error cue + offending outline map;
+  `[REQ-UX-013]` `.tsx` + New setup skip flag; drop
+  PersistenceErrorBanner from File map.
+
+Nits fixed before round 2:
+
+- Vote outlined radius `12`, check-mark + thicker border, ink text.
+- `paddingTop: insetTop + shellTopFallback`.
+- Distinct Rules footer visible text for Maestro uniqueness.
+- Broaden existing-test update globs (summary/clue/elimination/
+  rules/play-router).
+
+#### 2026-12-21, Plan review 2 (last round)
+
+Blockers: 0. Should-Fix: 1. Nit: 2. Verdict: `Pass`.
+No third round. Findings below were fixed after this round and were
+not re-reviewed. There is no open Blocker.
+
+Prior round topics checked independently: SafeAreaProvider + web
+`initialMetrics` + Jest strategy; ScreenShell flexGrow +
+ThumbZoneFooter; Maestro Reveal/pass count + `rules.ts` +
+`REQ-UX-017` Verification; pointer leave / Show secret lock;
+Add/Remove disabled; `!` cue; remembered-group `.tsx` +
+`skipRememberedPrefill`; PersistenceErrorBanner absent from Edit.
+
+Should-Fix leftover, fixed after round 2:
+
+- Setup error cue map used invented `names` code; remapped to live
+  `validateSetup` codes including `namesLength`, `name`,
+  `duplicateName`, `rolesInteger`, `rolesSum`, `opposingRoles`,
+  `civilianMajority`, and `seed`.
+
+Nit leftovers, fixed after round 2:
+
+- Maestro/Playwright verification row now names Confirm vote,
+  Summary CTAs, and Guess `Civilian word`.
+- Risks now call out Vote two-step / `castPreferring` breakage.
+
 ### Pending
 
-Owner Spec approval is next. Example words: `Approved 005 Spec`.
+Owner Plan approval is next. Example words: `Approved 005 Plan`.
 
 ## Validation
 
@@ -113,7 +174,8 @@ Each check is one of `local`, `CI`, `unavailable`, or `not applicable`.
 | PRD review round 2, fresh context                 | `local`          |
 | Spec review round 1, fresh context                | `local`          |
 | Spec review round 2, fresh context                | `local`          |
-| Plan review, fresh context                        | `not applicable` |
+| Plan review round 1, fresh context                | `local`          |
+| Plan review round 2, fresh context                | `local`          |
 | Code review, fresh context                        | `not applicable` |
 | Relative link check of the Markdown files         | `local`          |
 | Frozen install (`pnpm install --frozen-lockfile`) | `local`          |
