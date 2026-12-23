@@ -9,12 +9,13 @@ File: `SDD/specs/006-ui-polish/status.md`.
 Feature: `006` UI polish for key play screens.
 PRD: [prd](../../prd/006-ui-polish/prd.md).
 Spec: [spec](spec.md).
+Plan: [plan](plan.md).
 
 `status` values and transitions: [workflow](../../_shared/workflow.md).
 
 ## Phase
 
-Current phase: `Spec`
+Current phase: `Plan`
 
 ## Inputs
 
@@ -25,17 +26,24 @@ Owner decisions that are not gate approvals. Quotes only.
 | 2026-12-21 | Cloud agent PRD ask | You are working on feature `006-ui-polish` … **This turn's scope: PRD gate ONLY.** … Author the PRD for `006-ui-polish` covering all five polish upgrades … Preserve all `005` usability, privacy, and accessibility guarantees … Run `pnpm check` … commit … push, and open a PR targeting `main` (auto-merge OFF). … Wait for CI checks on the PR to pass, then report back the PR URL, CI check status, and a crisp summary of the PRD for owner review. |
 | 2026-12-22 | PRD approval        | The owner approved the `006-ui-polish` PRD (including the four Open questions defaults) and PR #29 has been squash-merged into `main` (`afdf7df7f3c7a914745ecd1674b29d6b1f811e86`, branch deleted).                                                                                                                                                                                                                                                         |
 | 2026-12-22 | Spec phase ask      | **This turn's scope: Spec gate ONLY.** … Author the Spec for `006-ui-polish` … Lock exact visual tokens, layout rules, spacing, typography, states, and accessibility behavior for all five polish areas … Do NOT write the Plan or implementation code yet. Do NOT merge or enable auto-merge on the PR.                                                                                                                                                   |
+| 2026-12-23 | Spec approval       | The owner approved the `006-ui-polish` Spec and PR #30 has been squash-merged into `main` (`7a3afbcc0665d63d74acb82ed18e3aa1ff583192`, branch deleted).                                                                                                                                                                                                                                                                                                     |
+| 2026-12-23 | Plan phase ask      | **This turn's scope: Plan gate ONLY.** Do NOT write implementation code yet. Do NOT merge or enable auto-merge on the PR. … Author the Plan for `006-ui-polish` … Map every requirement (`REQ-POL-001`–`011`) to concrete file edits …                                                                                                                                                                                                                      |
 
 ## Approvals
 
 | Date       | Gate | Owner's words                                                                           |
 | ---------- | ---- | --------------------------------------------------------------------------------------- |
 | 2026-12-22 | PRD  | The owner approved the `006-ui-polish` PRD (including the four Open questions defaults) |
+| 2026-12-23 | Spec | The owner approved the `006-ui-polish` Spec                                             |
 
 The PRD row was recorded from the owner's Spec-gate ask on
 2026-12-22, which states that the owner approved the Feature `006`
 PRD including the four Open questions defaults, and that PR #29 was
 squash-merged to `main` as `afdf7df7f3c7a914745ecd1674b29d6b1f811e86`.
+The Spec row was recorded from the owner's Plan-gate ask on
+2026-12-23, which states that the owner approved the Feature `006`
+Spec, and that PR #30 was squash-merged to `main` as
+`7a3afbcc0665d63d74acb82ed18e3aa1ff583192`.
 
 ## Findings
 
@@ -133,6 +141,56 @@ Nit leftovers, fixed after round 2:
 - `REQ-POL-008` GWT says How to play remains a link named
   `How to play`.
 
+### Plan reviews
+
+Artifact: `SDD/specs/006-ui-polish/plan.md`.
+Source Spec: `SDD/specs/006-ui-polish/spec.md`.
+
+#### 2026-12-23, Plan review 1
+
+Blockers: 0. Should-Fix: 5. Nit: 5. Verdict: `Changes needed`.
+
+Should-Fix findings, fixed before round 2:
+
+- `PlayStage` API now names `focal` and `footer` slots, and
+  `PlayStage` always wraps `footer` in `ThumbZoneFooter`.
+- `tests/ux-thumb-zone.test.tsx` is a required edit because live
+  `[REQ-UX-014]` asserts `ThumbZoneFooter` in screen source.
+- `tests/vis-tokens.test.ts` is a required edit for additive tokens
+  and `chipCoral` contrast pairs.
+- Clue Round rows lock `minHeight` `size.tapMin`.
+- `[REQ-UX-007]` amber assert retargets to the spotlight panel.
+
+Nits fixed before round 2: `tokens.ts` screen-map IDs; contrast
+verification no longer assigns `chipCoral` pairs to `[REQ-POL-009]`;
+phase 1 no longer claims full `[REQ-POL-001]` screen wiring;
+`tests/vis-screens.test.ts` stays conditional; Spec front-matter
+rule stays explicit.
+
+#### 2026-12-23, Plan review 2 (last round)
+
+Blockers: 0. Should-Fix: 0. Nit: 4. Verdict: `Pass`.
+No third round. Nit leftovers below were fixed after this round and
+were not re-reviewed. There is no open Blocker.
+
+Prior round topics checked independently: `PlayStage` focal/footer
+API and `ThumbZoneFooter` ownership; `[REQ-UX-014]` /
+`tests/ux-thumb-zone.test.tsx` retarget; required
+`tests/vis-tokens.test.ts` token and `chipCoral` edits; Clue row
+`minHeight` `size.tapMin`; `[REQ-UX-007]` amber retarget to the
+spotlight panel.
+
+Nit leftovers, fixed after round 2:
+
+- `tokens.ts` screen-map IDs now include `REQ-POL-002` for
+  `type.hero`.
+- `[REQ-UX-007]` amber retarget now requires amber on the spotlight
+  panel.
+- Phase 3 now names completion of remaining `[REQ-POL-001]` screen
+  asserts after Clue Round and Vote adopt `PlayStage`.
+- Contrast verification now cites the Feature `004` pairs already
+  encoded in `tests/vis-tokens.test.ts`.
+
 ## Validation
 
 Each check is one of `local`, `CI`, `unavailable`, or `not applicable`.
@@ -143,7 +201,8 @@ Each check is one of `local`, `CI`, `unavailable`, or `not applicable`.
 | PRD review round 2, fresh context                 | `local`          |
 | Spec review round 1, fresh context                | `local`          |
 | Spec review round 2, fresh context                | `local`          |
-| Plan review, fresh context                        | `not applicable` |
+| Plan review round 1, fresh context                | `local`          |
+| Plan review round 2, fresh context                | `local`          |
 | Code review, fresh context                        | `not applicable` |
 | Relative link check of the Markdown files         | `local`          |
 | Frozen install (`pnpm install --frozen-lockfile`) | `local`          |
@@ -159,4 +218,4 @@ Each check is one of `local`, `CI`, `unavailable`, or `not applicable`.
 | Traceability check (`pnpm traceability`)          | `local`          |
 | Docs (`pnpm run docs`)                            | `local`          |
 | All checks (`pnpm check`)                         | `local`          |
-| CI                                                | `CI`             |
+| CI                                                | `unavailable`    |
