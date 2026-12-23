@@ -218,4 +218,4 @@ Each check is one of `local`, `CI`, `unavailable`, or `not applicable`.
 | Traceability check (`pnpm traceability`)          | `local`          |
 | Docs (`pnpm run docs`)                            | `local`          |
 | All checks (`pnpm check`)                         | `local`          |
-| CI                                                | `unavailable`    |
+| CI                                                | `CI`             |
