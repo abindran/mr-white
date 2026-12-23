@@ -1,5 +1,5 @@
 ---
-status: Ready
+status: Approved
 supersedes: []
 ---
 
@@ -559,27 +559,18 @@ Inputs.
 
 ## Open questions
 
-Proposed defaults above. Owner may confirm or replace at PRD
-approval. Spec will lock hex values, exact copy, and control
-arrangement after approval.
+Answered at the Spec gate on 2026-12-22. Locked values live in
+[spec](../../specs/006-ui-polish/spec.md) Shared contracts. Owner
+words are logged in
+[status](../../specs/006-ui-polish/status.md) under Inputs.
 
-1. **Reveal control arrangement.** Keep both Hold to reveal and Show
-   secret visible inside the spotlight card, or collapse Show secret
-   into a single cleaner control chrome while preserving both
-   interaction paths? Recommendation: keep both paths visible; Spec
-   locks hierarchy so Hold is primary reveal affordance and Show is
-   secondary.
-2. **Eliminated hero copy.** Prefer "`\<Name\>`" as hero with role
-   badge + short "Eliminated" outcome, or keep "`\<Name\> was
-\<Role\>`" accessibility string while visually promoting name +
-   badge only once? Recommendation: keep the live accessibility pin
-   "`\<Name\> was \<Role\>`" and visually structure name + badge
-   without a second chip that only repeats the role.
-3. **Home How to play chrome.** Secondary pill matching Scoreboard,
-   or text-button secondary style distinct from Scoreboard?
-   Recommendation: secondary pill consistent with Scoreboard so Home
-   actions share one control family.
-4. **Vote coral tint token.** Reuse `color.primary` coral at a light
-   translucent fill, or add a Spec-locked `chipCoral` / selection
-   fill? Recommendation: Spec-lock a light coral selection fill that
-   meets contrast with ink on the selected row.
+1. **Reveal control arrangement.** Closed. Keep both Hold to reveal
+   and Show secret visible; Hold is primary pill chrome; Show is
+   secondary pill chrome.
+2. **Eliminated hero copy.** Closed. Keep accessibility label
+   "`<Name> was <Role>`"; visually show name plus one role badge
+   without a second visible role prose line.
+3. **Home How to play chrome.** Closed. Secondary pill matching
+   Scoreboard; remains a link named `How to play`.
+4. **Vote coral tint token.** Closed. Spec-lock `color.chipCoral`
+   `#FFE4DC` with ink text on the selected row.
