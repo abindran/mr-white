@@ -55,7 +55,9 @@ test("[REQ-UX-015] Elimination chips cover all roles and Summary primary CTA", a
     roleBox.role = entry.role;
     roleBox.name = entry.name;
     const view = await render(<EliminationScreen />);
-    expect(screen.getByText(`${entry.name} was ${entry.label}`)).toBeTruthy();
+    expect(
+      screen.getByLabelText(`${entry.name} was ${entry.label}`),
+    ).toBeTruthy();
     expect(screen.getByText(entry.label)).toBeTruthy();
     expect(screen.getByLabelText(`${entry.label} role chip`)).toBeTruthy();
     const chip = screen.getByLabelText(`${entry.label} role chip`);

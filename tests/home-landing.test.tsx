@@ -21,8 +21,16 @@ jest.mock("expo-router", () => {
     jest.requireActual<typeof import("react-native")>("react-native");
   return {
     Stack: (): null => null,
-    Link: ({ children }: { children?: ReactNode }): ReactElement =>
-      React.createElement(Text, null, children),
+    Link: ({
+      children,
+      asChild,
+    }: {
+      children?: ReactNode;
+      asChild?: boolean;
+    }): ReactElement =>
+      asChild === true && React.isValidElement(children)
+        ? children
+        : React.createElement(Text, null, children),
   };
 });
 

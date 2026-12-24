@@ -25,14 +25,23 @@ test("[REQ-UX-014] thumb-zone footer keeps card surface and tap minimum", async 
     "src/screens/RevealScreen.tsx",
     "src/screens/ClueRoundScreen.tsx",
     "src/screens/VoteScreen.tsx",
-    "src/screens/GuessScreen.tsx",
     "src/screens/EliminationScreen.tsx",
+  ]) {
+    const source = readFileSync(join(process.cwd(), file), "utf8");
+    expect(source).toContain("PlayStage");
+    expect(source).toContain("primaryPillStyle");
+  }
+  for (const file of [
+    "src/screens/GuessScreen.tsx",
     "src/screens/SummaryScreen.tsx",
   ]) {
     const source = readFileSync(join(process.cwd(), file), "utf8");
     expect(source).toContain("ThumbZoneFooter");
     expect(source).toContain("primaryPillStyle");
   }
+  expect(
+    readFileSync(join(process.cwd(), "src/ui/PlayStage.tsx"), "utf8"),
+  ).toContain("ThumbZoneFooter");
   const shell = readFileSync(
     join(process.cwd(), "src/ui/ScreenShell.tsx"),
     "utf8",

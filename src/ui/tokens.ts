@@ -17,6 +17,7 @@ export const tokens = {
     chipIndigo: "#EEF0FF",
     chipTeal: "#E6F7F4",
     chipAmber: "#FEF3C7",
+    chipCoral: "#FFE4DC",
     error: "#B91C1C",
     errorBorder: "#B91C1C",
     destructive: "#B91C1C",
@@ -25,13 +26,23 @@ export const tokens = {
   radius: {
     card: 20,
     pill: 999,
+    spotlight: 16,
   },
   space: {
     cardPadding: 20,
+    row: 12,
     shellTopFallback: 16,
+    spotlight: 16,
   },
   border: {
     cardWidth: 1.5,
+    selected: 3,
+  },
+  type: {
+    header: { fontSize: 24, fontWeight: "800" },
+    hero: { fontSize: 28, fontWeight: "800" },
+    homeTitle: { fontSize: 32, fontWeight: "800" },
+    secret: { fontSize: 36, fontWeight: "800" },
   },
   shadow: {
     card: {
@@ -43,6 +54,7 @@ export const tokens = {
     },
   },
   size: {
+    homeAccent: { width: 48, height: 4 },
     tapMin: 44,
   },
 } as const;

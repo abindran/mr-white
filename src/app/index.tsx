@@ -1,7 +1,7 @@
 import { Link } from "expo-router";
 import Head from "expo-router/head";
 import type { ReactElement } from "react";
-import { Pressable, StyleSheet, Text } from "react-native";
+import { Pressable, StyleSheet, Text, View } from "react-native";
 
 import { PlayRouter } from "../screens/PlayRouter.tsx";
 import { useSession } from "../session/SessionProvider.tsx";
@@ -51,7 +51,7 @@ export default function HomeScreen(): ReactElement {
   }
 
   return (
-    <ScreenShell>
+    <ScreenShell centerColumn>
       <Head>
         <title>{HOME_TITLE}</title>
         <meta name="description" content={HOME_DESCRIPTION} />
@@ -66,6 +66,7 @@ export default function HomeScreen(): ReactElement {
         <Text accessibilityRole="header" style={[styles.header, inkTextStyle]}>
           {HOME_TITLE}
         </Text>
+        <View accessible={false} style={styles.accent} />
         <Text style={inkTextStyle}>{HOME_BODY}</Text>
         <Pressable
           accessibilityRole="button"
@@ -80,8 +81,16 @@ export default function HomeScreen(): ReactElement {
             Start setup
           </Text>
         </Pressable>
-        <Link href="/rules" accessibilityRole="link" style={styles.link}>
-          How to play
+        <Link href="/rules" asChild>
+          <Pressable
+            accessibilityRole="link"
+            accessibilityLabel="How to play"
+            style={secondaryPillStyle}
+          >
+            <Text accessible={false} style={inkTextStyle}>
+              How to play
+            </Text>
+          </Pressable>
         </Link>
         <Pressable
           accessibilityRole="button"
@@ -102,14 +111,15 @@ export default function HomeScreen(): ReactElement {
 }
 
 const styles = StyleSheet.create({
-  header: {
-    fontSize: 28,
-    fontWeight: "800",
+  accent: {
+    alignSelf: "center",
+    backgroundColor: tokens.color.primary,
+    height: tokens.size.homeAccent.height,
+    width: tokens.size.homeAccent.width,
   },
-  link: {
-    color: tokens.color.accentIndigo,
-    fontWeight: "700",
-    minHeight: tokens.size.tapMin,
-    paddingVertical: 10,
+  header: {
+    fontSize: tokens.type.homeTitle.fontSize,
+    fontWeight: tokens.type.homeTitle.fontWeight,
+    textAlign: "center",
   },
 });
