@@ -15,7 +15,7 @@ Plan: [plan](plan.md).
 
 ## Phase
 
-Current phase: `Plan`
+Current phase: `Verify`
 
 ## Inputs
 
@@ -28,6 +28,8 @@ Owner decisions that are not gate approvals. Quotes only.
 | 2026-12-22 | Spec phase ask      | **This turn's scope: Spec gate ONLY.** … Author the Spec for `006-ui-polish` … Lock exact visual tokens, layout rules, spacing, typography, states, and accessibility behavior for all five polish areas … Do NOT write the Plan or implementation code yet. Do NOT merge or enable auto-merge on the PR.                                                                                                                                                   |
 | 2026-12-23 | Spec approval       | The owner approved the `006-ui-polish` Spec and PR #30 has been squash-merged into `main` (`7a3afbcc0665d63d74acb82ed18e3aa1ff583192`, branch deleted).                                                                                                                                                                                                                                                                                                     |
 | 2026-12-23 | Plan phase ask      | **This turn's scope: Plan gate ONLY.** Do NOT write implementation code yet. Do NOT merge or enable auto-merge on the PR. … Author the Plan for `006-ui-polish` … Map every requirement (`REQ-POL-001`–`011`) to concrete file edits …                                                                                                                                                                                                                      |
+| 2026-12-24 | Plan approval       | The owner approved the `006-ui-polish` Plan (`t90u`) and PR #31 has been squash-merged into `main` (`9bac2d7ecbe2171be267d0acdab14d41da267813`, branch deleted).                                                                                                                                                                                                                                                                                            |
+| 2026-12-24 | Implement ask       | **This turn's scope: Full Implementation PR for `006-ui-polish`** … Implement all 5 phases of `SDD/specs/006-ui-polish/plan.md` cleanly (`REQ-POL-001`–`011`) … Do NOT merge or enable auto-merge on the PR.                                                                                                                                                                                                                                                |
 
 ## Approvals
 
@@ -35,6 +37,7 @@ Owner decisions that are not gate approvals. Quotes only.
 | ---------- | ---- | --------------------------------------------------------------------------------------- |
 | 2026-12-22 | PRD  | The owner approved the `006-ui-polish` PRD (including the four Open questions defaults) |
 | 2026-12-23 | Spec | The owner approved the `006-ui-polish` Spec                                             |
+| 2026-12-24 | Plan | The owner approved the `006-ui-polish` Plan                                             |
 
 The PRD row was recorded from the owner's Spec-gate ask on
 2026-12-22, which states that the owner approved the Feature `006`
@@ -44,6 +47,10 @@ The Spec row was recorded from the owner's Plan-gate ask on
 2026-12-23, which states that the owner approved the Feature `006`
 Spec, and that PR #30 was squash-merged to `main` as
 `7a3afbcc0665d63d74acb82ed18e3aa1ff583192`.
+The Plan row was recorded from the owner's Implement-gate ask on
+2026-12-24, which states that the owner approved the Feature `006`
+Plan, and that PR #31 was squash-merged to `main` as
+`9bac2d7ecbe2171be267d0acdab14d41da267813`.
 
 ## Findings
 
@@ -191,31 +198,92 @@ Nit leftovers, fixed after round 2:
 - Contrast verification now cites the Feature `004` pairs already
   encoded in `tests/vis-tokens.test.ts`.
 
+### Code reviews
+
+Artifact: Feature `006` implementation diff on branch
+`cursor/feature-006-ui-polish-b88d`.
+Source Spec: `SDD/specs/006-ui-polish/spec.md`.
+
+#### 2026-12-24, Code review 1
+
+Blockers: 0. Should-Fix: 3. Nit: 5. Verdict: `Changes needed`.
+
+Should-Fix findings, fixed before round 2:
+
+- Home `How to play` now uses Expo Router `Link` `asChild` around a
+  `Pressable` with `accessibilityRole="link"`, accessible name
+  `How to play`, and `secondaryPillStyle`.
+- `[REQ-POL-003]` now asserts holder cue, Hold, and Show parent
+  surfaces are `color.card`, and covered/revealed secret parent
+  surfaces are `color.chipCoral`.
+- `[REQ-POL-011]` now checks the approved direct dependency set in
+  addition to exact tech-stack version pins.
+
+Nits, fixed before round 2:
+
+- Summary header uses `tokens.type.header` and player rows use
+  `tokens.space.row`.
+- Clue Round amber ink styles merged.
+- `[REQ-POL-004]` asserts rendered Speaking and Upcoming pill tokens.
+- `[REQ-POL-010]` checks Setup, Pass the device, and Clue round
+  Maestro pins.
+- `tasks.md` T1–T5 marked complete before round 2; T6 marked complete
+  after this last round.
+
+#### 2026-12-24, Code review 2 (last round)
+
+Blockers: 0. Should-Fix: 2. Nit: 4. Verdict: `Changes needed`.
+No third round. Findings below were fixed after this round and were
+not re-reviewed. There is no open Blocker.
+
+Prior round topics checked independently: Home How to play named
+link with secondary pill chrome; `[REQ-POL-003]` parent-surface
+asserts; `[REQ-POL-011]` approved dependency pins; Summary header
+token and row gap; `[REQ-POL-010]` Maestro pins; `tasks.md`
+checkbox state.
+
+Should-Fix leftovers, fixed after round 2 and not re-reviewed:
+
+- `tasks.md` T1–T6 are marked complete.
+- `[REQ-POL-004]` now asserts rendered Upcoming and Spoken pill
+  fill, ink, border, `radius.pill`, and padding.
+
+Nit leftovers, fixed after round 2 and not re-reviewed:
+
+- `PlayStage` stage gap uses `tokens.space.row`.
+- `[REQ-POL-006]` asserts Summary `tokens.type.header` and player-row
+  `tokens.space.row`.
+- `[REQ-POL-011]` binds each approved package name to its exact pin.
+- `[REQ-POL-010]` also checks Maestro `Back to Mr. White`.
+
 ## Validation
 
 Each check is one of `local`, `CI`, `unavailable`, or `not applicable`.
 
-| Check                                             | Record           |
-| ------------------------------------------------- | ---------------- |
-| PRD review round 1, fresh context                 | `local`          |
-| PRD review round 2, fresh context                 | `local`          |
-| Spec review round 1, fresh context                | `local`          |
-| Spec review round 2, fresh context                | `local`          |
-| Plan review round 1, fresh context                | `local`          |
-| Plan review round 2, fresh context                | `local`          |
-| Code review, fresh context                        | `not applicable` |
-| Relative link check of the Markdown files         | `local`          |
-| Frozen install (`pnpm install --frozen-lockfile`) | `local`          |
-| Install check (`pnpm install:check`)              | `local`          |
-| Lint (`pnpm lint`)                                | `local`          |
-| Format check (`pnpm format:check`)                | `local`          |
-| Type check (`pnpm typecheck`)                     | `local`          |
-| Unit tests (`pnpm test`)                          | `local`          |
-| Web export (`pnpm export:web`)                    | `local`          |
-| Determinism (`pnpm determinism`)                  | `local`          |
-| End-to-end tests (`pnpm test:e2e`)                | `local`          |
-| SEO tests (`pnpm test:seo`)                       | `local`          |
-| Traceability check (`pnpm traceability`)          | `local`          |
-| Docs (`pnpm run docs`)                            | `local`          |
-| All checks (`pnpm check`)                         | `local`          |
-| CI                                                | `CI`             |
+| Check                                             | Record        |
+| ------------------------------------------------- | ------------- |
+| PRD review round 1, fresh context                 | `local`       |
+| PRD review round 2, fresh context                 | `local`       |
+| Spec review round 1, fresh context                | `local`       |
+| Spec review round 2, fresh context                | `local`       |
+| Plan review round 1, fresh context                | `local`       |
+| Plan review round 2, fresh context                | `local`       |
+| Code review round 1, fresh context                | `local`       |
+| Code review round 2, fresh context                | `local`       |
+| Relative link check of the Markdown files         | `local`       |
+| Frozen install (`pnpm install --frozen-lockfile`) | `local`       |
+| Install check (`pnpm install:check`)              | `local`       |
+| Lint (`pnpm lint`)                                | `local`       |
+| Format check (`pnpm format:check`)                | `local`       |
+| Type check (`pnpm typecheck`)                     | `local`       |
+| Unit tests (`pnpm test`)                          | `local`       |
+| Web export (`pnpm export:web`)                    | `local`       |
+| Determinism (`pnpm determinism`)                  | `local`       |
+| End-to-end tests (`pnpm test:e2e`)                | `local`       |
+| SEO tests (`pnpm test:seo`)                       | `local`       |
+| Traceability check (`pnpm traceability`)          | `local`       |
+| Docs (`pnpm run docs`)                            | `local`       |
+| All checks (`pnpm check`)                         | `local`       |
+| Live Maestro Simulator                            | `unavailable` |
+| Native screenshots (`native-preview`)             | `unavailable` |
+| CI                                                | `CI`          |

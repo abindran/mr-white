@@ -170,10 +170,10 @@ export const outlinedChoiceStyle = StyleSheet.create({
 export const outlinedChoiceSelectedStyle = StyleSheet.create({
   choice: {
     alignItems: "center",
-    backgroundColor: tokens.color.card,
+    backgroundColor: tokens.color.chipCoral,
     borderColor: tokens.color.controlBorder,
     borderRadius: 12,
-    borderWidth: 3,
+    borderWidth: tokens.border.selected,
     flexDirection: "row",
     gap: 8,
     justifyContent: "center",
@@ -223,3 +223,88 @@ export const errorTextStyle = StyleSheet.create({
     fontWeight: "700",
   },
 }).text;
+
+/**
+ * Card-child spotlight panel using locked polish spacing and radius.
+ */
+export const spotlightPanelStyle = StyleSheet.create({
+  panel: {
+    alignItems: "center",
+    borderRadius: tokens.radius.spotlight,
+    gap: tokens.space.row,
+    padding: tokens.space.spotlight,
+    width: "100%",
+  },
+}).panel;
+
+/**
+ * Clue Round current-speaker spotlight fill.
+ */
+export const clueSpotlightStyle = StyleSheet.create({
+  panel: {
+    backgroundColor: tokens.color.chipAmber,
+  },
+}).panel;
+
+/**
+ * Reveal secret spotlight fill.
+ */
+export const revealSpotlightStyle = StyleSheet.create({
+  panel: {
+    backgroundColor: tokens.color.chipCoral,
+  },
+}).panel;
+
+/**
+ * Current-speaker status pill chrome with no essential border.
+ */
+export const speakingPillStyle = StyleSheet.create({
+  pill: {
+    backgroundColor: tokens.color.chipAmber,
+    borderRadius: tokens.radius.pill,
+    paddingHorizontal: 12,
+    paddingVertical: 6,
+  },
+}).pill;
+
+/**
+ * Already-spoken status pill chrome with an essential control border.
+ */
+export const spokenPillStyle = StyleSheet.create({
+  pill: {
+    backgroundColor: tokens.color.card,
+    borderColor: tokens.color.controlBorder,
+    borderRadius: tokens.radius.pill,
+    borderWidth: tokens.border.cardWidth,
+    paddingHorizontal: 12,
+    paddingVertical: 6,
+  },
+}).pill;
+
+/**
+ * Upcoming-speaker status pill chrome with an essential control border.
+ */
+export const upcomingPillStyle = StyleSheet.create({
+  pill: {
+    backgroundColor: tokens.color.card,
+    borderColor: tokens.color.controlBorder,
+    borderRadius: tokens.radius.pill,
+    borderWidth: tokens.border.cardWidth,
+    paddingHorizontal: 12,
+    paddingVertical: 6,
+  },
+}).pill;
+
+/**
+ * Summary words-pair panel using page fill and spotlight spacing.
+ */
+export const summaryWordsPairStyle = StyleSheet.create({
+  panel: {
+    backgroundColor: tokens.color.page,
+    borderColor: tokens.color.border,
+    borderRadius: tokens.radius.spotlight,
+    borderWidth: tokens.border.cardWidth,
+    gap: tokens.space.row,
+    padding: tokens.space.spotlight,
+  },
+}).panel;

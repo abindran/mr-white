@@ -10,8 +10,9 @@ import {
 } from "../ui/chrome.ts";
 import { GameCard } from "../ui/GameCard.tsx";
 import { primaryPressOpacity } from "../ui/motion.ts";
+import { PlayStage } from "../ui/PlayStage.tsx";
 import { RoleChip } from "../ui/RoleChip.tsx";
-import { ThumbZoneFooter } from "../ui/ThumbZoneFooter.tsx";
+import { tokens } from "../ui/tokens.ts";
 
 /**
  * Public elimination screen naming the eliminated player and role.
@@ -24,20 +25,25 @@ export function EliminationScreen(): ReactElement {
   }
   const roleLabel = roleDisplayLabel(session.eliminatedRole);
   return (
-    <View style={styles.stage}>
-      <GameCard animateEnter>
-        <Text accessibilityRole="header" style={[styles.header, inkTextStyle]}>
-          Eliminated
-        </Text>
-        <Text
-          accessibilityLabel={`${session.eliminatedName} was ${roleLabel}`}
-          style={[styles.name, inkTextStyle]}
-        >
-          {session.eliminatedName} was {roleLabel}
-        </Text>
-        <RoleChip role={session.eliminatedRole} />
-      </GameCard>
-      <ThumbZoneFooter>
+    <PlayStage
+      focal={
+        <GameCard animateEnter>
+          <Text
+            accessibilityRole="header"
+            style={[styles.header, inkTextStyle]}
+          >
+            Eliminated
+          </Text>
+          <Text
+            accessibilityLabel={`${session.eliminatedName} was ${roleLabel}`}
+            style={[styles.hero, inkTextStyle]}
+          >
+            {session.eliminatedName}
+          </Text>
+          <RoleChip centered role={session.eliminatedRole} />
+        </GameCard>
+      }
+      footer={
         <Pressable
           accessibilityRole="button"
           accessibilityLabel="Continue after elimination"
@@ -51,23 +57,19 @@ export function EliminationScreen(): ReactElement {
         >
           <Text style={onPrimaryTextStyle}>Continue</Text>
         </Pressable>
-      </ThumbZoneFooter>
-    </View>
+      }
+    />
   );
 }
 
 const styles = StyleSheet.create({
   header: {
-    fontSize: 24,
-    fontWeight: "800",
+    fontSize: tokens.type.header.fontSize,
+    fontWeight: tokens.type.header.fontWeight,
   },
-  name: {
-    fontSize: 22,
-    fontWeight: "700",
-  },
-  stage: {
-    flexGrow: 1,
-    gap: 12,
-    width: "100%",
+  hero: {
+    fontSize: tokens.type.hero.fontSize,
+    fontWeight: tokens.type.hero.fontWeight,
+    textAlign: "center",
   },
 });

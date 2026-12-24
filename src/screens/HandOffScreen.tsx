@@ -11,7 +11,8 @@ import {
 } from "../ui/chrome.ts";
 import { GameCard } from "../ui/GameCard.tsx";
 import { primaryPressOpacity } from "../ui/motion.ts";
-import { ThumbZoneFooter } from "../ui/ThumbZoneFooter.tsx";
+import { PlayStage } from "../ui/PlayStage.tsx";
+import { tokens } from "../ui/tokens.ts";
 
 function handOffCopy(session: SessionState): {
   purpose: string;
@@ -53,21 +54,26 @@ export function HandOffScreen(): ReactElement {
   const holder = currentHolder(session) ?? "Unknown";
   const copy = handOffCopy(session);
   return (
-    <View style={styles.stage}>
-      <GameCard>
-        <Text accessibilityRole="header" style={[styles.header, inkTextStyle]}>
-          Pass the device
-        </Text>
-        <Text
-          accessibilityLabel={`Pass the device to ${holder}`}
-          style={inkTextStyle}
-        >
-          Pass the device to {holder}
-        </Text>
-        <Text style={inkTextStyle}>{copy.purpose}</Text>
-        <Text style={inkTextStyle}>{copy.progress}</Text>
-      </GameCard>
-      <ThumbZoneFooter>
+    <PlayStage
+      focal={
+        <GameCard>
+          <Text
+            accessibilityRole="header"
+            style={[styles.header, inkTextStyle]}
+          >
+            Pass the device
+          </Text>
+          <Text
+            accessibilityLabel={`Pass the device to ${holder}`}
+            style={[styles.hero, inkTextStyle]}
+          >
+            Pass the device to {holder}
+          </Text>
+          <Text style={inkTextStyle}>{copy.purpose}</Text>
+          <Text style={inkTextStyle}>{copy.progress}</Text>
+        </GameCard>
+      }
+      footer={
         <Pressable
           accessibilityRole="button"
           accessibilityLabel={`${holder} is ready`}
@@ -83,19 +89,19 @@ export function HandOffScreen(): ReactElement {
             {holder} is ready
           </Text>
         </Pressable>
-      </ThumbZoneFooter>
-    </View>
+      }
+    />
   );
 }
 
 const styles = StyleSheet.create({
   header: {
-    fontSize: 24,
-    fontWeight: "800",
+    fontSize: tokens.type.header.fontSize,
+    fontWeight: tokens.type.header.fontWeight,
   },
-  stage: {
-    flexGrow: 1,
-    gap: 12,
-    width: "100%",
+  hero: {
+    fontSize: tokens.type.hero.fontSize,
+    fontWeight: tokens.type.hero.fontWeight,
+    textAlign: "center",
   },
 });

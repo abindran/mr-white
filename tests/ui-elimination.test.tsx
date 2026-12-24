@@ -36,7 +36,8 @@ jest.mock("../src/session/SessionProvider.tsx", () => ({
 
 test("[REQ-UI-006] Elimination shows public role label", async () => {
   await render(<EliminationScreen />);
-  expect(screen.getByText("Bea was Undercover")).toBeTruthy();
+  expect(screen.getByLabelText("Bea was Undercover")).toBeTruthy();
+  expect(screen.getByText("Bea")).toBeTruthy();
   void fireEvent.press(
     screen.getByRole("button", { name: "Continue after elimination" }),
   );

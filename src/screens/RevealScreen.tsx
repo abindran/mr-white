@@ -5,13 +5,17 @@ import { currentHolder } from "../engine/index.ts";
 import { useSession } from "../session/SessionProvider.tsx";
 import {
   inkTextStyle,
+  mutedTextStyle,
   onPrimaryTextStyle,
   primaryPillStyle,
+  revealSpotlightStyle,
   secondaryPillStyle,
+  spotlightPanelStyle,
 } from "../ui/chrome.ts";
 import { GameCard } from "../ui/GameCard.tsx";
 import { primaryPressOpacity } from "../ui/motion.ts";
-import { ThumbZoneFooter } from "../ui/ThumbZoneFooter.tsx";
+import { PlayStage } from "../ui/PlayStage.tsx";
+import { tokens } from "../ui/tokens.ts";
 
 /**
  * Private reveal screen for the device holder only.
@@ -44,64 +48,71 @@ export function RevealScreen(): ReactElement {
   const revealed = holding || shown;
   const holderCue = `${holder}, your secret`;
   return (
-    <View style={styles.stage}>
-      <GameCard animateEnter>
-        <Text accessibilityRole="header" style={[styles.header, inkTextStyle]}>
-          {holderCue}
-        </Text>
-        {revealed ? (
+    <PlayStage
+      focal={
+        <GameCard animateEnter>
           <Text
-            accessibilityLabel={`Your secret is ${secret}`}
-            style={[styles.secret, inkTextStyle]}
+            accessibilityRole="header"
+            style={[styles.header, inkTextStyle]}
           >
-            {secret}
+            {holderCue}
           </Text>
-        ) : (
-          <Text accessibilityLabel="Secret covered" style={inkTextStyle}>
-            Secret covered
-          </Text>
-        )}
-        <Pressable
-          accessibilityRole="button"
-          accessibilityLabel="Hold to reveal"
-          onPressIn={() => {
-            setHolding(true);
-          }}
-          onPressOut={() => {
-            setHolding(false);
-          }}
-          onTouchCancel={() => {
-            setHolding(false);
-          }}
-          onHoverOut={() => {
-            setHolding(false);
-          }}
-          style={({ pressed }) => [
-            secondaryPillStyle,
-            { opacity: primaryPressOpacity(pressed) },
-          ]}
-        >
-          <Text accessible={false} style={inkTextStyle}>
-            Hold to reveal
-          </Text>
-        </Pressable>
-        <Pressable
-          accessibilityRole="button"
-          accessibilityLabel="Show secret"
-          onPress={() => {
-            setShown((current) => !current);
-          }}
-          style={({ pressed }) => [
-            secondaryPillStyle,
-            { opacity: primaryPressOpacity(pressed) },
-          ]}
-        >
-          <Text accessible={false} style={inkTextStyle}>
-            Show secret
-          </Text>
-        </Pressable>
-      </GameCard>
-      <ThumbZoneFooter>
+          <View style={[spotlightPanelStyle, revealSpotlightStyle]}>
+            {revealed ? (
+              <Text
+                accessibilityLabel={`Your secret is ${secret}`}
+                style={[styles.secret, inkTextStyle]}
+              >
+                {secret}
+              </Text>
+            ) : (
+              <Text accessibilityLabel="Secret covered" style={mutedTextStyle}>
+                Secret covered
+              </Text>
+            )}
+          </View>
+          <Pressable
+            accessibilityRole="button"
+            accessibilityLabel="Hold to reveal"
+            onPressIn={() => {
+              setHolding(true);
+            }}
+            onPressOut={() => {
+              setHolding(false);
+            }}
+            onTouchCancel={() => {
+              setHolding(false);
+            }}
+            onHoverOut={() => {
+              setHolding(false);
+            }}
+            style={({ pressed }) => [
+              primaryPillStyle,
+              { opacity: primaryPressOpacity(pressed) },
+            ]}
+          >
+            <Text accessible={false} style={onPrimaryTextStyle}>
+              Hold to reveal
+            </Text>
+          </Pressable>
+          <Pressable
+            accessibilityRole="button"
+            accessibilityLabel="Show secret"
+            onPress={() => {
+              setShown((current) => !current);
+            }}
+            style={({ pressed }) => [
+              secondaryPillStyle,
+              { opacity: primaryPressOpacity(pressed) },
+            ]}
+          >
+            <Text accessible={false} style={inkTextStyle}>
+              Show secret
+            </Text>
+          </Pressable>
+        </GameCard>
+      }
+      footer={
         <Pressable
           accessibilityRole="button"
           accessibilityLabel="Hide secret"
@@ -119,23 +130,20 @@ export function RevealScreen(): ReactElement {
             Hide secret
           </Text>
         </Pressable>
-      </ThumbZoneFooter>
-    </View>
+      }
+    />
   );
 }
 
 const styles = StyleSheet.create({
   header: {
-    fontSize: 24,
-    fontWeight: "800",
+    fontSize: tokens.type.header.fontSize,
+    fontWeight: tokens.type.header.fontWeight,
+    textAlign: "center",
   },
   secret: {
-    fontSize: 22,
-    fontWeight: "700",
-  },
-  stage: {
-    flexGrow: 1,
-    gap: 12,
-    width: "100%",
+    fontSize: tokens.type.secret.fontSize,
+    fontWeight: tokens.type.secret.fontWeight,
+    textAlign: "center",
   },
 });

@@ -12,11 +12,12 @@ import { tokens } from "./tokens.ts";
 
 /**
  * Page shell with cream surface, vertical scroll, and a single play column.
- * @param props - Screen children.
+ * @param props - Screen children and optional Home column centering.
  * @returns Screen shell element.
  */
 export function ScreenShell(props: {
   readonly children: ReactNode;
+  readonly centerColumn?: boolean;
 }): ReactElement {
   const insets = useSafeAreaInsets();
   return (
@@ -36,7 +37,14 @@ export function ScreenShell(props: {
         keyboardShouldPersistTaps="handled"
         style={styles.page}
       >
-        <View style={styles.column}>{props.children}</View>
+        <View
+          style={[
+            styles.column,
+            props.centerColumn === true ? styles.centered : null,
+          ]}
+        >
+          {props.children}
+        </View>
       </ScrollView>
     </KeyboardAvoidingView>
   );
@@ -58,5 +66,8 @@ const styles = StyleSheet.create({
     gap: 12,
     maxWidth: 560,
     width: "100%",
+  },
+  centered: {
+    justifyContent: "center",
   },
 });

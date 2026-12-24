@@ -8,11 +8,13 @@ import {
   onPrimaryTextStyle,
   primaryPillStyle,
   secondaryPillStyle,
+  summaryWordsPairStyle,
 } from "../ui/chrome.ts";
 import { GameCard } from "../ui/GameCard.tsx";
 import { primaryPressOpacity } from "../ui/motion.ts";
 import { RoleChip } from "../ui/RoleChip.tsx";
 import { ThumbZoneFooter } from "../ui/ThumbZoneFooter.tsx";
+import { tokens } from "../ui/tokens.ts";
 
 function winningTeamLabel(team: WinningTeam): string {
   if (team === "MrWhite") {
@@ -49,28 +51,31 @@ export function SummaryScreen(): ReactElement {
           Players and roles
         </Text>
         {session.players.map((player) => (
-          <View key={player.name} style={styles.playerRow}>
-            <Text
-              accessibilityLabel={`${player.name} ${roleDisplayLabel(player.role)}`}
-              style={inkTextStyle}
-            >
-              {player.name}: {roleDisplayLabel(player.role)}
-            </Text>
+          <View
+            key={player.name}
+            accessibilityLabel={`${player.name} ${roleDisplayLabel(player.role)}`}
+            style={styles.playerRow}
+          >
+            <Text style={inkTextStyle}>{player.name}</Text>
             <RoleChip role={player.role} />
           </View>
         ))}
-        <Text
-          accessibilityLabel={`Civilian word ${session.wordPair.civilianWord}`}
-          style={inkTextStyle}
-        >
-          Civilian word: {session.wordPair.civilianWord}
-        </Text>
-        <Text
-          accessibilityLabel={`Undercover word ${session.wordPair.undercoverWord}`}
-          style={inkTextStyle}
-        >
-          Undercover word: {session.wordPair.undercoverWord}
-        </Text>
+        <View style={summaryWordsPairStyle}>
+          <Text
+            accessibilityLabel={`Civilian word ${session.wordPair.civilianWord}`}
+            style={inkTextStyle}
+          >
+            Civilian word:{" "}
+            <Text style={styles.word}>{session.wordPair.civilianWord}</Text>
+          </Text>
+          <Text
+            accessibilityLabel={`Undercover word ${session.wordPair.undercoverWord}`}
+            style={inkTextStyle}
+          >
+            Undercover word:{" "}
+            <Text style={styles.word}>{session.wordPair.undercoverWord}</Text>
+          </Text>
+        </View>
         <Pressable
           accessibilityRole="button"
           accessibilityLabel="Open scoreboard"
@@ -113,11 +118,17 @@ export function SummaryScreen(): ReactElement {
 
 const styles = StyleSheet.create({
   header: {
-    fontSize: 24,
-    fontWeight: "800",
+    fontSize: tokens.type.header.fontSize,
+    fontWeight: tokens.type.header.fontWeight,
   },
   playerRow: {
-    gap: 8,
+    alignItems: "center",
+    flexDirection: "row",
+    gap: tokens.space.row,
+    justifyContent: "space-between",
+  },
+  word: {
+    fontWeight: "700",
   },
   stage: {
     flexGrow: 1,
